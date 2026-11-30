@@ -6,6 +6,7 @@ import { authOptions } from '@/lib/auth'
 import { getVehicleBySlug } from '@/lib/vehicle-cache'
 import { enrichVehicleIfNeeded } from '@/lib/vehicle-enrichment'
 import { getVehicleGalleryUrls } from '@/lib/vehicle-images'
+import { getUploadedGalleryImages } from '@/lib/vehicle-media'
 import { VehicleImageGallery } from '@/components/vehicle/VehicleImageGallery'
 import { VehicleDriveSection } from '@/components/viewer/VehicleDriveSection'
 import { SaveComparisonButton } from '@/components/vehicle/SaveComparisonButton'
@@ -61,7 +62,9 @@ export default async function VehicleDetailPage({ params }: PageProps) {
 
   // Derive display values
   const fuelLabel = v.engine?.fuelType ?? 'N/A'
-  const galleryImages = getVehicleGalleryUrls(v.make, v.model, v.year)
+  // Real photos an admin uploaded come first, then the stock renders
+  const uploaded = await getUploadedGalleryImages(v.id)
+  const galleryImages = [...uploaded, ...getVehicleGalleryUrls(v.make, v.model, v.year)]
   const vehicleTitle = `${v.year} ${v.make} ${v.model}`
   const assignment = await prisma.vehicleModel.findUnique({ where: { vehicleId: v.id }, select: { assetId: true } })
   const studioModel = resolveStudioModel(v, assignment)

@@ -20,6 +20,7 @@ import { userRoutes } from './routes/users/me.js'
 import { subscriptionRoutes } from './routes/subscriptions/index.js'
 import { comparisonRoutes } from './routes/comparisons/index.js'
 import { buildRoutes } from './routes/builds/index.js'
+import { mediaRoutes } from './routes/media/index.js'
 import { checkStorage } from './lib/s3.js'
 
 const app = Fastify({
@@ -72,6 +73,7 @@ async function registerRoutes() {
   await app.register(subscriptionRoutes, { prefix: '/subscriptions' })
   await app.register(comparisonRoutes, { prefix: '/comparisons' })
   await app.register(buildRoutes, { prefix: '/builds' })
+  await app.register(mediaRoutes, { prefix: '/media' })
   app.get('/health', () => ({ status: 'ok' }))
   // Says only whether the media bucket answers, never why not (that is in the logs)
   app.get('/health/storage', {

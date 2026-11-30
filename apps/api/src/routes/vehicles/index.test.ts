@@ -127,13 +127,27 @@ describe('GET /vehicles/:id', () => {
 describe('GET /vehicles/:id/media', () => {
   beforeEach(() => vi.clearAllMocks())
 
-  it('should return 401 when no token is provided', async () => {
+  it('should serve free media to anonymous visitors at the FREE tier', async () => {
+    vi.mocked(getVehicleMedia).mockResolvedValue([])
     const { app } = buildApp()
     await app.ready()
 
     const res = await app.inject({ method: 'GET', url: '/vehicles/veh_1/media?type=EXTERIOR_IMAGE' })
 
+    expect(res.statusCode).toBe(200)
+    expect(getVehicleMedia).toHaveBeenCalledWith(expect.anything(), 'veh_1', 'EXTERIOR_IMAGE', 'FREE')
+  })
+
+  it('should return 401 for a forged token instead of treating it as anonymous', async () => {
+    const { app } = buildApp()
+    await app.ready()
+
+    const res = await app.inject({
+      method: 'GET', url: '/vehicles/veh_1/media?type=EXTERIOR_IMAGE', headers: { authorization: 'Bearer forged' },
+    })
+
     expect(res.statusCode).toBe(401)
+    expect(getVehicleMedia).not.toHaveBeenCalled()
   })
 
   it('should return 400 when type query param is missing', async () => {

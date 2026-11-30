@@ -1,7 +1,10 @@
-import { GetObjectCommand, HeadBucketCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import {
+  DeleteObjectCommand, GetObjectCommand, HeadBucketCommand, HeadObjectCommand, PutObjectCommand, S3Client,
+} from '@aws-sdk/client-s3'
 import { getSignedUrl as awsGetSignedUrl } from '@aws-sdk/s3-request-presigner'
 
 export const SIGNED_URL_TTL = 900 // 15 minutes
+export const UPLOAD_URL_TTL = 600 // 10 minutes to start the upload
 
 let _client: S3Client | null = null
 
@@ -66,4 +69,34 @@ export async function uploadMedia(
 /** Canonical storage key for a vehicle media file. */
 export function buildStorageKey(vehicleId: string, mediaType: string, filename: string): string {
   return `vehicles/${vehicleId}/${mediaType.toLowerCase()}/${filename}`
+}
+
+/**
+ * Presigned PUT for a browser upload. Content type and length are part of the signature,
+ * so the browser can only send a file of the type and size it declared.
+ */
+export async function createUploadUrl(storageKey: string, contentType: string, contentLength: number): Promise<string> {
+  const command = new PutObjectCommand({
+    Bucket: process.env.S3_BUCKET!,
+    Key: storageKey,
+    ContentType: contentType,
+    ContentLength: contentLength,
+  })
+  return awsGetSignedUrl(getS3Client(), command, { expiresIn: UPLOAD_URL_TTL })
+}
+
+/** Size and type of a stored object, or null when it doesn't exist. */
+export async function statObject(storageKey: string): Promise<{ size: number; contentType: string | null } | null> {
+  try {
+    const head = await getS3Client().send(new HeadObjectCommand({ Bucket: process.env.S3_BUCKET!, Key: storageKey }))
+    return { size: head.ContentLength ?? 0, contentType: head.ContentType ?? null }
+  } catch (err) {
+    const status = (err as { $metadata?: { httpStatusCode?: number } }).$metadata?.httpStatusCode
+    if (status === 404) return null
+    throw err
+  }
+}
+
+export async function deleteObject(storageKey: string): Promise<void> {
+  await getS3Client().send(new DeleteObjectCommand({ Bucket: process.env.S3_BUCKET!, Key: storageKey }))
 }
