@@ -34,6 +34,8 @@ export interface StudioConfig {
 export interface ModelEntry {
   id: string
   path: string
+  // Real-size copy for AR viewers; studio models only
+  arPath: string | null
   title: string
   credit: Credit
   match: string[]

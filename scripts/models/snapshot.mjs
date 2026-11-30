@@ -13,7 +13,7 @@ const { chromium } = require('@playwright/test')
 
 const BASE_URL = process.env.SNAPSHOT_BASE_URL ?? 'http://localhost:3000'
 const OUT_DIR = path.join(REPO_ROOT, 'artifacts', 'model-snapshots')
-const VIEWS = ['front34', 'side', 'rear34', 'front']
+const VIEWS = ['front34', 'side', 'rear34', 'front', 'interior']
 
 async function main() {
   const registry = JSON.parse(await readFile(REGISTRY_FILE, 'utf8'))

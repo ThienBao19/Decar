@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url'
 
 // Bump when the optimization steps change so every model rebuilds
 export const PIPELINE_VERSION = 3
+// The real-size copy studio models get for AR (scripts/models/ar.mjs); bump when it changes
+export const AR_VERSION = 1
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const ASSETS_DIR = path.join(REPO_ROOT, 'assets')
@@ -184,7 +186,9 @@ export function modelConfigHash(manifest) {
   const fixes = manifest.textureFixes?.map(({ material, rect, color }) => ({ material, rect, color }))
   // parts.mjs reads only forward from studio
   const parts = manifest.parts ? { ...manifest.parts, forward: manifest.studio?.forward } : undefined
-  return sha256(stableJson({ ...config, ...(fixes?.length && { textureFixes: fixes }), ...(parts && { parts }) }))
+  // The AR copy depends on the real length and nose direction
+  const ar = manifest.studio ? { version: AR_VERSION, lengthM: manifest.studio.lengthM, forward: manifest.studio.forward } : undefined
+  return sha256(stableJson({ ...config, ...(fixes?.length && { textureFixes: fixes }), ...(parts && { parts }), ...(ar && { ar }) }))
 }
 
 // Bump when environment processing changes so every environment rebuilds
@@ -193,6 +197,8 @@ export const envConfigHash = (manifest) => sha256(stableJson({ pipeline: ENV_PIP
 
 export const maxTrianglesFor = (manifest) => manifest.budgetException?.maxTriangles ?? MAX_TRIANGLES
 export const modelPublicPath = (id) => `/models/${id}.glb`
+export const modelArPublicPath = (id) => `/models/${id}.ar.glb`
+export const arOutputPath = (id) => path.join(MODELS_OUT_DIR, `${id}.ar.glb`)
 export const envPublicPath = (id) => `/environments/${id}.hdr`
 
 export function renderRegistry({ models, environments }) {
@@ -201,7 +207,7 @@ export function renderRegistry({ models, environments }) {
     models: Object.fromEntries(
       models.map(({ manifest: m }) => [
         m.id,
-        { path: modelPublicPath(m.id), title: m.title, credit: m.credit, match: m.match ?? [], years: m.years ?? null, studio: m.studio ?? null },
+        { path: modelPublicPath(m.id), arPath: m.studio ? modelArPublicPath(m.id) : null, title: m.title, credit: m.credit, match: m.match ?? [], years: m.years ?? null, studio: m.studio ?? null },
       ]),
     ),
     environments: Object.fromEntries(

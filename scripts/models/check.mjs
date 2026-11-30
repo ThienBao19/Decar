@@ -6,7 +6,7 @@ import { readFile, readdir } from 'node:fs/promises'
 import path from 'node:path'
 
 import {
-  ENVS_OUT_DIR, LOCK_FILE, MAX_BYTES, MODELS_OUT_DIR, REGISTRY_FILE, envConfigHash, isLfsPointer, loadAssets, maxTrianglesFor,
+  arOutputPath, ENVS_OUT_DIR, LOCK_FILE, MAX_BYTES, MODELS_OUT_DIR, REGISTRY_FILE, envConfigHash, isLfsPointer, loadAssets, maxTrianglesFor,
   modelConfigHash, readGlbJson, renderRegistry, sha256,
 } from './lib.mjs'
 import { CORNERS, axesFor, cornerOf } from './parts.mjs'
@@ -68,6 +68,17 @@ function checkParts(manifest, json, errors) {
   }
 }
 
+// Studio models ship a real-size copy for AR, built from the same output
+async function checkAr(manifest, entry, errors) {
+  if (!manifest.studio) return
+  const id = manifest.id
+  const arPath = arOutputPath(id)
+  if (!existsSync(arPath)) return errors.push(`${id}: missing AR copy ${id}.ar.glb, run pnpm models:build`)
+  const buf = await readFile(arPath)
+  if (sha256(buf) !== entry.arOutputHash) errors.push(`${id}: ${id}.ar.glb differs from the lock, run pnpm models:build`)
+  if (buf.length > MAX_BYTES) errors.push(`${id}: ${id}.ar.glb is ${Math.round(buf.length / 1024)}KB, over ${MAX_BYTES / 1024}KB`)
+}
+
 // Automated half of the realism checklist; the visual half is the snapshot review
 function checkRealism(manifest, json, entry, errors) {
   const studio = manifest.studio
@@ -106,6 +117,7 @@ async function checkModel({ manifest, source }, entry, errors, warnings) {
   if (entry.triangles > maxTrianglesFor(manifest)) errors.push(`${id}: ${entry.triangles} triangles exceeds ${maxTrianglesFor(manifest)}`)
   checkStudioNames(manifest, (json.materials ?? []).map((m) => m.name ?? ''), errors)
   checkParts(manifest, json, errors)
+  await checkAr(manifest, entry, errors)
   checkRealism(manifest, json, entry, errors)
   if (manifest.credit.license === 'UNVERIFIED') warnings.push(`${id}: license not verified yet`)
 }
@@ -134,7 +146,8 @@ async function main() {
       errors.push(`${manifest.id}: environment config changed, run pnpm models:build`)
     }
   }
-  await checkOrphans(MODELS_OUT_DIR, '.glb', new Set(assets.models.map((m) => m.manifest.id)), errors)
+  const outputs = assets.models.flatMap(({ manifest: m }) => (m.studio ? [m.id, `${m.id}.ar`] : [m.id]))
+  await checkOrphans(MODELS_OUT_DIR, '.glb', new Set(outputs), errors)
   await checkOrphans(ENVS_OUT_DIR, '.hdr', new Set(assets.environments.map((e) => e.manifest.id)), errors)
 
   const registry = existsSync(REGISTRY_FILE) ? await readFile(REGISTRY_FILE, 'utf8') : ''

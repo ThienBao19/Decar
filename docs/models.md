@@ -66,7 +66,7 @@ screenshots as the `model-snapshots` artifact for review.
    - `textureFixes`: `[{ "material": "interior7", "rect": [0, 0, 1, 0.0625], "color": "#262628", "reason": "…" }]` paints a rectangle (`[left, top, right, bottom]`, 0..1) of a material's base colour texture before compression, for atlas regions the author left as a placeholder. Prefer fixing the source; use this when the source is a third-party download.
    - `budgetException`: `{ "maxTriangles": n, "reason": "…" }` when a model legitimately exceeds 250k triangles.
 4. Run `pnpm models:build`, then `pnpm models:check`.
-5. Start the web app and run `pnpm models:snapshot`; open `artifacts/model-snapshots/index.html` and go through the **Realism checklist** on all four views.
+5. Start the web app and run `pnpm models:snapshot`; open `artifacts/model-snapshots/index.html` and go through the **Realism checklist** on all five views (four outside, one from the driver's seat).
 6. Commit `assets/`, `apps/web/public/models/`, `apps/web/public/environments/` and `apps/web/src/generated/` together.
 
 ## Parts contract
@@ -103,6 +103,19 @@ Checked by eye in the four snapshots:
 - [ ] Tyres have sidewalls and the rims have depth; brakes visible behind the spokes
 - [ ] Paint reads as clear-coated: sharp reflections, no blotchy or faceted highlights
 - [ ] No holes, flipped faces, floating parts, or z-fighting
+
+## AR copy
+
+Every studio model also gets `apps/web/public/models/<id>.ar.glb`: the same optimized
+geometry and textures, forked before Draco compression, scaled to `studio.lengthM` in
+metres, turned so the nose faces +z, and standing on the ground at the origin, which is
+what phone AR viewers expect. The studio's "View in AR" button (phones and tablets only)
+opens it with `<model-viewer>`: WebXR or Scene Viewer on Android, Quick Look on iOS, where
+model-viewer converts it to USDZ. `models:check` verifies it against the lock and the 3 MB
+budget. Changes to `scripts/models/ar.mjs` must bump `AR_VERSION` in `lib.mjs`.
+
+The interior camera sits at a left-hand-drive driver's eye (a fraction of the body size,
+`EYE` in `components/viewer/studio/views.ts`); check it in the `interior` snapshot.
 
 ## Which vehicles show a model
 
