@@ -143,7 +143,6 @@ async function checkModel({ manifest, source }, entry, errors, warnings) {
   checkParts(manifest, json, errors)
   await checkAr(manifest, entry, errors)
   checkRealism(manifest, json, entry, errors)
-  if (manifest.credit.license === 'UNVERIFIED') warnings.push(`${id}: license not verified yet`)
 }
 
 async function checkOrphans(dir, ext, ids, errors) {

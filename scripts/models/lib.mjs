@@ -28,7 +28,8 @@ export const REGISTRY_FILE = path.join(REPO_ROOT, 'apps', 'web', 'src', 'generat
 export const MAX_TRIANGLES = 250_000
 export const MAX_BYTES = 3 * 1024 * 1024
 export const MAX_TEXTURE_SIZE = 2048
-export const ALLOWED_LICENSES = new Set(['CC0-1.0', 'CC-BY-4.0', 'Proprietary', 'Purchased', 'UNVERIFIED'])
+// Every model needs a known, commercial-use license: one we cannot trace is not published
+export const ALLOWED_LICENSES = new Set(['CC0-1.0', 'CC-BY-4.0', 'Proprietary', 'Purchased'])
 
 const OVERRIDE_KEYS = new Set(['color', 'metalness', 'roughness', 'clearcoat', 'clearcoatRoughness', 'opacity'])
 const ID_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -69,7 +70,7 @@ function validateCredit(credit, where, errors) {
   if (!credit || typeof credit !== 'object') return errors.push(`${where}.credit: required`)
   checkKeys(credit, ['author', 'license', 'source'], `${where}.credit`, errors)
   if (!ALLOWED_LICENSES.has(credit.license)) errors.push(`${where}.credit.license: "${credit.license}" is not allowed (NC/ND and unknown licenses are rejected)`)
-  if (credit.license !== 'UNVERIFIED' && !credit.author) errors.push(`${where}.credit.author: required once the license is verified`)
+  if (!credit.author) errors.push(`${where}.credit.author: required`)
 }
 
 function validateStudio(studio, where, errors) {
@@ -148,7 +149,6 @@ export function validateModel(m, folder) {
     validateStudio(m.studio, `${where}.studio`, errors)
     if (!m.years) errors.push(`${where}.years: required with studio, so the model is only shown for its own generation`)
     if (!m.parts) errors.push(`${where}.parts: required with studio, so wheels can spin and steer (see "Parts contract")`)
-    if (m.credit?.license === 'UNVERIFIED') errors.push(`${where}.credit.license: a studio model must have a verified license`)
   }
   return errors
 }
