@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest'
+import * as shared from '@decar/shared'
 import { defaultStudioBuild } from '@decar/shared'
 
+import * as local from './build-schema.js'
 import { buildConfigSchema, createBuildSchema, updateBuildSchema } from './build-schema.js'
 
 const studio = defaultStudioBuild('bmw-m4-g82', '#f1f1ef')
@@ -45,5 +47,15 @@ describe('createBuildSchema / updateBuildSchema', () => {
     expect(updateBuildSchema.safeParse({ thumbnail: 'data:image/webp;base64,AAAA' }).success).toBe(true)
     expect(updateBuildSchema.safeParse({ thumbnail: 'javascript:alert(1)' }).success).toBe(false)
     expect(updateBuildSchema.safeParse({ thumbnail: `data:image/png;base64,${'A'.repeat(200_001)}` }).success).toBe(false)
+  })
+})
+
+describe('option lists', () => {
+  it('returns the same values as @decar/shared, which the builder UI offers', () => {
+    const keys = ['STUDIO_BUILD_VERSION', 'PAINT_FINISHES', 'WHEEL_FINISHES', 'LIGHT_TINTS', 'GLASS_TINT_RANGE', 'RIDE_HEIGHT_RANGE',
+      'TRACK_RANGE', 'BUILD_NAME_MAX'] as const
+    for (const k of keys) expect(local[k]).toEqual(shared[k])
+    expect(local.HEX_COLOR_PATTERN.source).toBe(shared.HEX_COLOR_PATTERN.source)
+    expect([...local.VEHICLE_CATEGORY_KEYS].sort()).toEqual(Object.keys(shared.VEHICLE_CATEGORIES).sort())
   })
 })
