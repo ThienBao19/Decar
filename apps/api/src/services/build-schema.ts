@@ -1,8 +1,18 @@
 import { z } from 'zod'
-import {
-  BUILD_NAME_MAX, GLASS_TINT_RANGE, HEX_COLOR_PATTERN, LIGHT_TINTS, PAINT_FINISHES, RIDE_HEIGHT_RANGE, STUDIO_BUILD_VERSION,
-  TRACK_RANGE, WHEEL_FINISHES, VEHICLE_CATEGORIES,
-} from '@decar/shared'
+
+// @decar/shared ships TypeScript source only, which the deployed API cannot load at runtime
+// (type imports are fine, they vanish on compile). These copies of its option lists are
+// checked against it in build-schema.test.ts, so the two cannot drift apart.
+export const STUDIO_BUILD_VERSION = 2
+export const PAINT_FINISHES = ['gloss', 'metallic', 'pearl', 'satin', 'matte', 'chrome'] as const
+export const WHEEL_FINISHES = ['oem', 'gloss-black', 'satin-black', 'silver', 'gunmetal', 'bronze', 'chrome'] as const
+export const LIGHT_TINTS = ['oem', 'warm', 'cool', 'yellow'] as const
+export const GLASS_TINT_RANGE = { min: 0, max: 80 } as const
+export const RIDE_HEIGHT_RANGE = { min: -50, max: 30 } as const
+export const TRACK_RANGE = { min: 0, max: 40 } as const
+export const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i
+export const BUILD_NAME_MAX = 48
+export const VEHICLE_CATEGORY_KEYS = ['sedan', 'suv', 'sports', 'muscle', 'truck', 'electric'] as const
 
 // Saved build configs are rendered for anyone a build is shared with, so every field is
 // checked against the same option lists the builder offers
@@ -28,7 +38,7 @@ const studioBuild = z.object({
 const partId = z.string().max(64)
 const classicBuild = z.object({
   name,
-  baseBodyCategory: z.enum(Object.keys(VEHICLE_CATEGORIES) as [string, ...string[]]),
+  baseBodyCategory: z.enum(VEHICLE_CATEGORY_KEYS),
   parts: z.record(z.string().max(32), partId).refine((p) => Object.keys(p).length <= 16),
   paint: z.object({
     bodyColor: z.number().int().min(0).max(0xffffff),
