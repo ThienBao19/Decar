@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url'
 export const PIPELINE_VERSION = 3
 // The real-size copy studio models get for AR (scripts/models/ar.mjs); bump when it changes
 export const AR_VERSION = 1
+// The parts contract step (scripts/models/parts.mjs); bump when it changes
+export const PARTS_VERSION = 2
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const ASSETS_DIR = path.join(REPO_ROOT, 'assets')
@@ -115,10 +117,12 @@ function validateTextureFixes(fixes, where, errors) {
 }
 
 function validateParts(parts, where, errors) {
-  checkKeys(parts, ['wheels', 'brakes'], where, errors)
+  checkKeys(parts, ['wheels', 'brakes', 'glass'], where, errors)
   checkStringArray(parts.wheels ?? [], `${where}.wheels`, errors)
   if (!parts.wheels?.length) errors.push(`${where}.wheels: material substrings of the wheel and tyre geometry are required`)
   if (parts.brakes !== undefined) checkStringArray(parts.brakes, `${where}.brakes`, errors)
+  checkStringArray(parts.glass ?? [], `${where}.glass`, errors)
+  if (!parts.glass?.length) errors.push(`${where}.glass: material substrings of the window glass are required`)
 }
 
 export function validateModel(m, folder) {
@@ -184,8 +188,10 @@ export function modelConfigHash(manifest) {
   const config = { pipeline: PIPELINE_VERSION, maxTriangles: maxTrianglesFor(manifest), maxTexture: MAX_TEXTURE_SIZE }
   // Only hashed when present, so adding the field left every other model's build untouched
   const fixes = manifest.textureFixes?.map(({ material, rect, color }) => ({ material, rect, color }))
-  // parts.mjs reads only forward from studio
-  const parts = manifest.parts ? { ...manifest.parts, forward: manifest.studio?.forward } : undefined
+  // parts.mjs reads forward and the light materials from studio
+  const parts = manifest.parts
+    ? { ...manifest.parts, version: PARTS_VERSION, forward: manifest.studio?.forward, lights: manifest.studio?.lights ?? null }
+    : undefined
   // The AR copy depends on the real length and nose direction
   const ar = manifest.studio ? { version: AR_VERSION, lengthM: manifest.studio.lengthM, forward: manifest.studio.forward } : undefined
   return sha256(stableJson({ ...config, ...(fixes?.length && { textureFixes: fixes }), ...(parts && { parts }), ...(ar && { ar }) }))

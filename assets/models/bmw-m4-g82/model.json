@@ -32,6 +32,9 @@
     ],
     "brakes": [
       "caliper"
+    ],
+    "glass": [
+      "windows"
     ]
   },
   "studio": {

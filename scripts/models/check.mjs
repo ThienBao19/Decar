@@ -34,6 +34,29 @@ function checkStudioNames(manifest, materialNames, errors) {
   }
 }
 
+// glass, light_head_L/R at the front, light_tail_L/R at the rear, each on its own side
+function checkGlassAndLights(manifest, byName, roots, mid, axes, errors) {
+  const id = manifest.id
+  const lights = manifest.studio.lights ?? {}
+  const expected = [
+    ...(manifest.parts.glass?.length ? [['glass', null]] : []),
+    ...(lights.head?.length ? [['light_head_L', 'FL'], ['light_head_R', 'FR']] : []),
+    ...(lights.tail?.length ? [['light_tail_L', 'RL'], ['light_tail_R', 'RR']] : []),
+  ]
+  for (const [name, corner] of expected) {
+    const found = byName.get(name)
+    if (!found) {
+      errors.push(`${id}: parts contract: node ${name} is missing`)
+      continue
+    }
+    if (!roots.has(found.index) || found.node.rotation || found.node.matrix || found.node.scale) {
+      errors.push(`${id}: parts contract: ${name} must be a scene root node with translation only`)
+    } else if (corner && cornerOf(found.node.translation, mid, axes) !== corner) {
+      errors.push(`${id}: parts contract: ${name} is not at the ${corner} corner (check studio.lights or studio.forward)`)
+    }
+  }
+}
+
 // Wheel and brake nodes must exist at the right corners, sit at the scene root with
 // their origin at the wheel centre and no rotation, and have plausible proportions
 function checkParts(manifest, json, errors) {
@@ -59,6 +82,7 @@ function checkParts(manifest, json, errors) {
   CORNERS.forEach((c, i) => {
     if (cornerOf(centers[i], mid, axes) !== c) errors.push(`${id}: parts contract: wheel_${c} is not at the ${c} corner (check studio.forward)`)
   })
+  checkGlassAndLights(manifest, byName, roots, mid, axes, errors)
   const wheelbase = Math.hypot(...[0, 1, 2].map((k) => centers[0][k] - centers[2][k]))
   const pos = json.accessors[json.meshes[wheels[0].mesh].primitives[0].attributes.POSITION]
   const diameter = Math.max(...pos.max.map((v, k) => v - pos.min[k]))
