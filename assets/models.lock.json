@@ -9,8 +9,10 @@
   },
   "models": {
     "bmw-m4-g82": {
+      "arBytes": 2012540,
+      "arOutputHash": "cf2eb0152c60eb248638a1863d7bca2570aa9cce87a05327da335933746a5df7",
       "bytes": 2012356,
-      "configHash": "ec9b6c89fba74c4af4a2d85f056a96fe3516197bbd22c074be27c8fe4bcd2786",
+      "configHash": "0368a552f569a16b03ef765f0db0913ba3958c48264946e230cbcf73abe73f77",
       "outputHash": "26f300af33067273564acdf1b007ff1bdf9dedd9b303571cd6f610e2515733da",
       "sourceHash": "913ac951ba2645777c91393b86aed2def2433a807e57e626b203908aa474b8fb",
       "textures": 9,

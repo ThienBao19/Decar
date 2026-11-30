@@ -2,6 +2,7 @@
 
 import type { PaintPreset } from '@/lib/model-registry'
 
+import { ArButton } from './ArButton'
 import { VIEWS, type ViewName } from './views'
 
 interface Props {
@@ -13,13 +14,14 @@ interface Props {
   hasLights: boolean
   isLightsOn: boolean
   onLights: () => void
+  ar: { path: string; title: string } | null
 }
 
 const CHIP = 'rounded-full border px-3 py-1 text-[11px] backdrop-blur-sm transition-colors'
 const chipState = (isActive: boolean) =>
   isActive ? 'border-[#3ecf8e]/60 bg-[#3ecf8e]/15 text-[#3ecf8e]' : 'border-[#2e2e2e] bg-[#0f0f0f]/70 text-[#898989] hover:text-[#fafafa]'
 
-export function StudioControls({ view, onView, presets, paint, onPaint, hasLights, isLightsOn, onLights }: Props) {
+export function StudioControls({ view, onView, presets, paint, onPaint, hasLights, isLightsOn, onLights, ar }: Props) {
   return (
     <>
       <div className="absolute left-4 top-4 flex flex-wrap gap-1.5">
@@ -51,8 +53,11 @@ export function StudioControls({ view, onView, presets, paint, onPaint, hasLight
         </div>
       )}
 
-      <div className="absolute bottom-4 right-4 flex items-center gap-3">
-        <span className="hidden text-[11px] text-[#4d4d4d] md:inline">Drag to rotate · Scroll to zoom</span>
+      <div className="absolute bottom-16 right-4 flex items-center gap-3 md:bottom-4">
+        <span className="hidden text-[11px] text-[#4d4d4d] md:inline">
+          {view === 'interior' ? 'Drag to look around' : 'Drag to rotate · Scroll to zoom'}
+        </span>
+        {ar && <ArButton arPath={ar.path} title={ar.title} className={`${CHIP} ${chipState(false)} disabled:opacity-60`} />}
         {hasLights && (
           <button onClick={onLights} className={`${CHIP} ${chipState(isLightsOn)}`}>
             Lights {isLightsOn ? 'on' : 'off'}

@@ -13,7 +13,7 @@ import {
   buildStage, createComposer, createRenderer, degradeQuality, detectQuality, disposeScene, loadEnvironment,
 } from './studio/stage'
 import { StudioControls } from './studio/StudioControls'
-import { poseFor, stepToward, type CameraPose, type ViewName } from './studio/views'
+import { INTERIOR_LOOK_M, poseFor, stepToward, type CameraPose, type ViewName } from './studio/views'
 
 declare global {
   interface Window {
@@ -38,6 +38,7 @@ interface Rig {
   handles: CarHandles
   studio: StudioConfig
   goal: CameraPose | null
+  view: ViewName
 }
 
 interface Props {
@@ -60,11 +61,26 @@ async function loadCar(path: string): Promise<THREE.Group> {
   }
 }
 
+// A long lens flatters the body from outside; inside, a person's view is much wider
+const FOV = { exterior: 30, interior: 60 }
+const fovFor = (view: ViewName) => (view === 'interior' ? FOV.interior : FOV.exterior)
+
+const EXTERIOR_LIMITS = { minDistance: 3.5, maxDistance: 13, minPolarAngle: 0.2, maxPolarAngle: Math.PI / 2 - 0.05, enableZoom: true }
+// Look around from the seat: fixed distance to a point just ahead, most of the sphere
+const INTERIOR_LIMITS = {
+  minDistance: INTERIOR_LOOK_M, maxDistance: INTERIOR_LOOK_M, minPolarAngle: 0.35, maxPolarAngle: Math.PI - 0.35, enableZoom: false,
+}
+// While the camera eases between views nothing may clamp it, or it would jump
+const MOVING_LIMITS = { minDistance: 0, maxDistance: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI, enableZoom: false }
+
+function applyLimits(controls: OrbitControls, view: ViewName, isMoving: boolean) {
+  Object.assign(controls, isMoving ? MOVING_LIMITS : view === 'interior' ? INTERIOR_LIMITS : EXTERIOR_LIMITS)
+}
+
 function createControls(camera: THREE.PerspectiveCamera, dom: HTMLElement, isSnapshot: boolean): OrbitControls {
   const controls = new OrbitControls(camera, dom)
   Object.assign(controls, {
-    enableDamping: true, dampingFactor: 0.06, enablePan: false, autoRotate: !isSnapshot, autoRotateSpeed: 0.5,
-    minDistance: 3.5, maxDistance: 13, minPolarAngle: 0.2, maxPolarAngle: Math.PI / 2 - 0.05,
+    enableDamping: true, dampingFactor: 0.06, enablePan: false, autoRotate: !isSnapshot, autoRotateSpeed: 0.5, ...EXTERIOR_LIMITS,
   })
   return controls
 }
@@ -88,7 +104,8 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
     const renderer = createRenderer(el, quality)
     const scene = new THREE.Scene()
     const parts = buildStage(scene, el, quality)
-    const camera = new THREE.PerspectiveCamera(30, el.clientWidth / el.clientHeight, 0.1, 100)
+    // Near plane close enough for the steering wheel in the interior view
+    const camera = new THREE.PerspectiveCamera(fovFor(initialView), el.clientWidth / el.clientHeight, 0.03, 100)
     const controls = createControls(camera, renderer.domElement, isSnapshot)
     controls.addEventListener('start', () => { controls.autoRotate = false })
     const { composer, ao } = createComposer(renderer, scene, camera, el, quality)
@@ -112,7 +129,9 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
       const pose = poseFor(initialView, size, studio.forward)
       camera.position.copy(pose.position)
       controls.target.copy(pose.target)
-      rigRef.current = { camera, controls, handles: { ...handles, size }, studio, goal: null }
+      applyLimits(controls, initialView, false)
+      if (initialView === 'interior') controls.autoRotate = false
+      rigRef.current = { camera, controls, handles: { ...handles, size }, studio, goal: null, view: initialView }
       setStatus('ready')
     }
     setup().catch(() => !isDisposed && setStatus('error'))
@@ -159,7 +178,15 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
       timer.update(time)
       const dt = timer.getDelta()
       const rig = rigRef.current
-      if (rig?.goal && stepToward(camera, controls.target, rig.goal, dt)) rig.goal = null
+      const fovGoal = rig ? fovFor(rig.view) : camera.fov
+      if (Math.abs(camera.fov - fovGoal) > 0.05) {
+        camera.fov += (fovGoal - camera.fov) * (1 - Math.exp(-dt * 5))
+        camera.updateProjectionMatrix()
+      }
+      if (rig?.goal && stepToward(camera, controls.target, rig.goal, dt)) {
+        rig.goal = null
+        applyLimits(controls, rig.view, false)
+      }
       controls.update()
       composer.render()
       const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)
@@ -204,7 +231,9 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
     const rig = rigRef.current
     if (!rig) return
     rig.controls.autoRotate = false
+    applyLimits(rig.controls, next, true)
     rig.goal = poseFor(next, rig.handles.size, rig.studio.forward)
+    rig.view = next
     setView(next)
   }, [])
 
@@ -244,6 +273,7 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
           hasLights={hasLights}
           isLightsOn={isLightsOn}
           onLights={handleLights}
+          ar={model.arPath ? { path: model.arPath, title } : null}
         />
       )}
     </div>

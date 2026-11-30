@@ -13,6 +13,7 @@
   "generatedBy": "scripts/models/build.mjs — edit assets/*/ manifests, then run pnpm models:build",
   "models": {
     "bmw-m4-g82": {
+      "arPath": "/models/bmw-m4-g82.ar.glb",
       "credit": {
         "author": "SRT Performance (TheRealSRT)",
         "license": "CC-BY-4.0",
@@ -137,6 +138,7 @@
       }
     },
     "ferrari-488": {
+      "arPath": null,
       "credit": {
         "author": null,
         "license": "UNVERIFIED",
@@ -151,6 +153,7 @@
       "years": null
     },
     "honda-civic": {
+      "arPath": null,
       "credit": {
         "author": null,
         "license": "UNVERIFIED",
@@ -165,6 +168,7 @@
       "years": null
     },
     "lamborghini-urus": {
+      "arPath": null,
       "credit": {
         "author": null,
         "license": "UNVERIFIED",
@@ -179,6 +183,7 @@
       "years": null
     },
     "mclaren-720s": {
+      "arPath": null,
       "credit": {
         "author": null,
         "license": "UNVERIFIED",
@@ -193,6 +198,7 @@
       "years": null
     },
     "mclaren-p1": {
+      "arPath": null,
       "credit": {
         "author": null,
         "license": "UNVERIFIED",
@@ -207,6 +213,7 @@
       "years": null
     },
     "mercedes-amg-g63": {
+      "arPath": null,
       "credit": {
         "author": null,
         "license": "UNVERIFIED",
@@ -222,6 +229,7 @@
       "years": null
     },
     "porsche-911-992": {
+      "arPath": null,
       "credit": {
         "author": "Decar",
         "license": "Proprietary",
@@ -234,6 +242,7 @@
       "years": null
     },
     "porsche-911-gt3": {
+      "arPath": null,
       "credit": {
         "author": null,
         "license": "UNVERIFIED",
@@ -249,6 +258,7 @@
       "years": null
     },
     "tesla-model-3": {
+      "arPath": null,
       "credit": {
         "author": null,
         "license": "UNVERIFIED",
@@ -263,6 +273,7 @@
       "years": null
     },
     "toyota-camry": {
+      "arPath": null,
       "credit": {
         "author": null,
         "license": "UNVERIFIED",
@@ -277,6 +288,7 @@
       "years": null
     },
     "toyota-land-cruiser": {
+      "arPath": null,
       "credit": {
         "author": null,
         "license": "UNVERIFIED",

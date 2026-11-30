@@ -6,17 +6,18 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
-import { dedup, draco, prune, simplify, textureCompress, weld } from '@gltf-transform/functions'
+import { cloneDocument, dedup, draco, prune, simplify, textureCompress, weld } from '@gltf-transform/functions'
 import draco3d from 'draco3dgltf'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import sharp from 'sharp'
 
 import {
-  ENVS_OUT_DIR, LOCK_FILE, MAX_TEXTURE_SIZE, MODELS_OUT_DIR, REGISTRY_FILE, countTrianglesFromJson, envConfigHash, isLfsPointer,
+  arOutputPath, ENVS_OUT_DIR, LOCK_FILE, MAX_TEXTURE_SIZE, MODELS_OUT_DIR, REGISTRY_FILE, countTrianglesFromJson, envConfigHash, isLfsPointer,
   loadAssets, maxTrianglesFor, modelConfigHash, prettyJson, readGlbJson, renderRegistry, sha256,
 } from './lib.mjs'
 import { decodeHdr, encodeHdr, softenHighlights } from './hdr.mjs'
 import { splitParts } from './parts.mjs'
+import { toArSpace } from './ar.mjs'
 
 const SIMPLIFY_ERRORS = [0.002, 0.005, 0.01]
 
@@ -64,12 +65,26 @@ async function optimizeModel(io, sourcePath, outPath, manifest) {
     await doc.transform(simplify({ simplifier: MeshoptSimplifier, ratio: (maxTriangles * 0.95) / tris, error }))
     tris = await triangles()
   }
-  await doc.transform(
-    textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [MAX_TEXTURE_SIZE, MAX_TEXTURE_SIZE] }),
-    draco(),
-  )
+  await doc.transform(textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [MAX_TEXTURE_SIZE, MAX_TEXTURE_SIZE] }))
+  // The AR copy forks here, before Draco: compressing the decoded output a second time
+  // merges more vertices and drops triangles
+  const ar = manifest.studio ? await writeAr(io, cloneDocument(doc), manifest) : {}
+  await doc.transform(draco())
   await io.write(outPath, doc)
+  return ar
 }
+
+async function writeAr(io, doc, manifest) {
+  toArSpace(doc, manifest.studio)
+  await doc.transform(draco())
+  const arPath = arOutputPath(manifest.id)
+  await io.write(arPath, doc)
+  const buf = await readFile(arPath)
+  return { arOutputHash: sha256(buf), arBytes: buf.length }
+}
+
+const isArFresh = async (manifest, prev) => !manifest.studio
+  || (existsSync(arOutputPath(manifest.id)) && sha256(await readFile(arOutputPath(manifest.id))) === prev.arOutputHash)
 
 function describe(buf) {
   const json = readGlbJson(buf)
@@ -86,15 +101,15 @@ async function buildModels(models, lock, force) {
     const entry = { sourceHash: sha256(sourceBuf), configHash: modelConfigHash(manifest) }
     const prev = lock[manifest.id]
     const isFresh = prev && prev.sourceHash === entry.sourceHash && prev.configHash === entry.configHash
-      && existsSync(outPath) && sha256(await readFile(outPath)) === prev.outputHash
+      && existsSync(outPath) && sha256(await readFile(outPath)) === prev.outputHash && await isArFresh(manifest, prev)
     if (isFresh && !force) {
       next[manifest.id] = prev
       console.log(`fresh  ${manifest.id}`)
       continue
     }
-    await optimizeModel(io, source, outPath, manifest)
+    const ar = await optimizeModel(io, source, outPath, manifest)
     const outBuf = await readFile(outPath)
-    next[manifest.id] = { ...entry, outputHash: sha256(outBuf), ...describe(outBuf) }
+    next[manifest.id] = { ...entry, outputHash: sha256(outBuf), ...describe(outBuf), ...ar }
     const kb = (n) => `${Math.round(n / 1024)}KB`
     console.log(`built  ${manifest.id}: ${kb(sourceBuf.length)} -> ${kb(outBuf.length)}, ${next[manifest.id].triangles} tris`)
   }
@@ -140,7 +155,8 @@ async function main() {
   const lock = existsSync(LOCK_FILE) ? JSON.parse(await readFile(LOCK_FILE, 'utf8')) : { models: {}, environments: {} }
   const models = await buildModels(assets.models, lock.models ?? {}, force)
   const environments = await buildEnvironments(assets.environments)
-  await removeOrphans(MODELS_OUT_DIR, '.glb', new Set(Object.keys(models)))
+  const outputs = Object.entries(models).flatMap(([id, e]) => (e.arOutputHash ? [id, `${id}.ar`] : [id]))
+  await removeOrphans(MODELS_OUT_DIR, '.glb', new Set(outputs))
   await removeOrphans(ENVS_OUT_DIR, '.hdr', new Set(Object.keys(environments)))
 
   await writeFile(LOCK_FILE, prettyJson({ models, environments }))
