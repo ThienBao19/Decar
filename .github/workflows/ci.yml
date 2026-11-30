@@ -58,6 +58,39 @@ jobs:
           STRIPE_WEBHOOK_SECRET: whsec_placeholder
           STRIPE_PRO_PRICE_ID: price_placeholder
 
+      # Unit tests and tsc read TypeScript, so they miss failures that only happen in the
+      # compiled API (PR #40 imported values from @decar/shared, which ships .ts source, and
+      # every production route returned 500). Start it the way production does.
+      - name: Start the compiled API
+        run: |
+          pnpm --filter @decar/api build
+          cd apps/api
+          node dist/src/server.js > api.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3999/health > /dev/null && break
+            sleep 1
+          done
+          if ! curl -sf http://localhost:3999/health; then
+            echo "::error::The compiled API did not answer /health"
+            cat api.log
+            exit 1
+          fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:3999/builds -H 'content-type: application/json' -d '{}')
+          if [ "$code" != "401" ]; then
+            echo "::error::POST /builds without a token returned $code, expected 401"
+            cat api.log
+            exit 1
+          fi
+          echo "Compiled API is up: /health 200, unauthenticated POST /builds 401"
+        env:
+          PORT: '3999'
+          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/decar_test
+          JWT_SECRET: test-secret-32-chars-minimum-xx
+          API_INTERNAL_SECRET: test-internal-secret
+          STRIPE_SECRET_KEY: sk_test_placeholder
+          STRIPE_WEBHOOK_SECRET: whsec_placeholder
+          STRIPE_PRO_PRICE_ID: price_placeholder
+
     services:
       postgres:
         image: postgres:16
