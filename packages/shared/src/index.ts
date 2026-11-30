@@ -48,3 +48,9 @@ export type {
 
 export type { VehicleCategory, VehicleCategoryMeta } from './types/vehicle-base.types'
 export { VEHICLE_CATEGORIES } from './types/vehicle-base.types'
+
+export type { StudioBuildConfig, StudioPaintFinish, StudioWheelFinish, StudioLightTint } from './types/studio-build'
+export {
+  STUDIO_BUILD_VERSION, PAINT_FINISHES, WHEEL_FINISHES, LIGHT_TINTS, GLASS_TINT_RANGE, RIDE_HEIGHT_RANGE, TRACK_RANGE,
+  HEX_COLOR_PATTERN, BUILD_NAME_MAX, isStudioBuild, defaultStudioBuild,
+} from './types/studio-build'

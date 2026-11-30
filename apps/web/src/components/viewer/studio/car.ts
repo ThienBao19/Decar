@@ -15,7 +15,7 @@ export interface CarHandles {
 const matches = (material: THREE.Material, keys: string[] = []) =>
   keys.some((k) => material.name.toLowerCase().includes(k.toLowerCase()))
 
-function toPhysical(mat: THREE.MeshStandardMaterial, o: MaterialOverride): THREE.MeshPhysicalMaterial {
+export function toPhysical(mat: THREE.MeshStandardMaterial, o: MaterialOverride): THREE.MeshPhysicalMaterial {
   const phys = new THREE.MeshPhysicalMaterial()
   THREE.MeshStandardMaterial.prototype.copy.call(phys, mat)
   // Standard copy() resets defines, which would silently disable clearcoat
@@ -77,13 +77,14 @@ export function setPaint(handles: CarHandles, hex: string | null) {
   handles.paint.forEach((m, i) => m.color.copy(hex ? new THREE.Color(hex) : handles.originalPaint[i]!))
 }
 
-export function setLights(handles: CarHandles, isOn: boolean) {
+// headColor: the builder's head-light tint; the studio uses cool white
+export function setLights(handles: CarHandles, isOn: boolean, headColor = '#f4f8ff') {
   const glow = (mats: THREE.MeshStandardMaterial[], color: string, intensity: number) => {
     for (const m of mats) {
       m.emissive.set(isOn ? color : '#000000')
       m.emissiveIntensity = isOn ? intensity : 0
     }
   }
-  glow(handles.headLights, '#f4f8ff', 6)
+  glow(handles.headLights, headColor, 6)
   glow(handles.tailLights, '#ff1a1a', 5)
 }

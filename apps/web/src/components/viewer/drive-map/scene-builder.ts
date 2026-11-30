@@ -3,15 +3,16 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import { Sky } from 'three/examples/jsm/objects/Sky.js'
 
-import type { VehicleCategory } from '@decar/shared'
-import type { ModelEntry } from '@/lib/model-registry'
+import type { StudioBuildConfig, VehicleCategory } from '@decar/shared'
+import { getModel, type ModelEntry } from '@/lib/model-registry'
 
 import { loadBody } from '../bodies'
 import { ExhaustEffect } from '../porsche911/exhaust-effect'
 import { TireSparks } from '../tire-sparks'
 import { fitCar, prepareCar } from '../studio/car'
 import { disposeScene } from '../studio/stage'
-import { findWheelRig, updateWheelRig, yawToFaceZ, type WheelRig } from './wheel-rig'
+import { applyBuild, collectBuildHandles } from '../studio/apply-build'
+import { axleFor, findWheelRig, updateWheelRig, yawToFaceZ, type WheelRig } from './wheel-rig'
 
 const DRACO_CDN = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/'
 // One texture tile of asphalt, in metres; the ground snaps to whole tiles as the car moves
@@ -91,6 +92,8 @@ function createSun(): THREE.DirectionalLight {
 export type DriveSource =
   | { kind: 'model'; entry: ModelEntry }
   | { kind: 'body'; category: VehicleCategory; color?: number }
+  // A Builder 2.0 build: its studio model with the build applied
+  | { kind: 'build'; config: StudioBuildConfig }
 
 // Builder bodies have no real length; drive them at a typical car's
 const BODY_LENGTH_M = 4.5
@@ -143,7 +146,9 @@ async function loadCar(entry: ModelEntry): Promise<THREE.Object3D> {
   }
 }
 
-function addModel(car: THREE.Group, entry: ModelEntry, isDisposed: () => boolean, onWheels: (rig: WheelRig | null) => void) {
+function addModel(
+  car: THREE.Group, entry: ModelEntry, isDisposed: () => boolean, onWheels: (rig: WheelRig | null) => void, build?: StudioBuildConfig,
+) {
   const studio = entry.studio
   if (!studio) throw new Error(`${entry.id} has no studio config`)
   return loadCar(entry).then((model) => {
@@ -151,6 +156,8 @@ function addModel(car: THREE.Group, entry: ModelEntry, isDisposed: () => boolean
     prepareCar(model, studio)
     // Fit before turning: fitCar recentres in its parent's frame
     fitCar(model, studio.lengthM)
+    // Before the wheel rig reads wheel positions, so spacers move the spin pivots too
+    if (build) applyBuild(collectBuildHandles(model, studio, axleFor(studio.forward)), build)
     const turned = new THREE.Group()
     turned.rotation.y = yawToFaceZ(studio.forward)
     turned.add(model)
@@ -192,9 +199,13 @@ export function buildRig(el: HTMLDivElement, source: DriveSource, onError: () =>
   let isDisposed = false
 
   const disposed = () => isDisposed
+  const setWheels = (rig: WheelRig | null) => { wheels = rig }
+  const buildEntry = source.kind === 'build' ? getModel(source.config.modelId) : null
   const loading = source.kind === 'model'
-    ? addModel(car, source.entry, disposed, (rig) => { wheels = rig })
-    : addBody(car, source.category, source.color, disposed)
+    ? addModel(car, source.entry, disposed, setWheels)
+    : source.kind === 'build'
+      ? buildEntry ? addModel(car, buildEntry, disposed, setWheels, source.config) : Promise.reject(new Error('unknown model'))
+      : addBody(car, source.category, source.color, disposed)
   loading.catch(onError)
 
   const sunOffset = sunDirection().multiplyScalar(30)
