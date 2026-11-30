@@ -121,7 +121,7 @@ Key variables:
 |---|---|
 | `DATABASE_URL` | Local: `postgresql://postgres:postgres@localhost:5434/decar` |
 | `DIRECT_URL` | Same as `DATABASE_URL` locally (Prisma migrations) |
-| `REDIS_URL` | Redis connection string |
+| `REDIS_URL` | Redis connection string *(optional locally)* |
 | `NEXTAUTH_SECRET` | Random 32-char secret |
 | `NEXTAUTH_URL` | `http://localhost:3000` in dev |
 | `API_INTERNAL_SECRET` | Shared secret between web → api JWT exchange |
@@ -207,16 +207,19 @@ Set all environment variables in each platform's dashboard before the first depl
 | `API_INTERNAL_SECRET` | random; **must equal** the web project's value |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRO_PRICE_ID` | from Stripe |
 | `WEB_URL`, `ALLOWED_ORIGIN` | the web app's production URL |
+| `REDIS_URL` | Upstash Redis, region ap-southeast-1, the `rediss://` TCP URL (TLS) |
 | `AWS_*`, `S3_BUCKET`, `CLOUDFLARE_R2_ENDPOINT` | only if media storage is used |
 
-   Leave `REDIS_URL` and `PORT` unset; caching is then skipped.
+   Leave `PORT` unset. Without `REDIS_URL` the API still works, but caching is skipped and rate limits count per function instance.
 3. Check `https://<api-domain>/health` returns `{"status":"ok"}`.
 4. In the **web** project set `API_URL=https://<api-domain>` and `API_INTERNAL_SECRET`, then redeploy it.
 5. Stripe Dashboard → Webhooks → `https://<api-domain>/subscriptions/webhook`, events `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`; put its signing secret in `STRIPE_WEBHOOK_SECRET`.
 
 Both projects pin their functions to `sin1` (Singapore) in `vercel.json`, next to the Supabase database in `ap-southeast-1`. Vercel's default `iad1` puts every query across the Pacific (about 3 s per search instead of a few hundred ms); if the database moves, move the region with it.
 
-Vercel Hobby is for non-commercial use; move to Pro before charging customers. The API's rate limit is in memory, so it counts per function instance.
+Vercel Hobby is for non-commercial use; move to Pro before charging customers.
+
+**Rate limits** (`apps/api/src/plugins/rate-limit.ts`) count in Redis, shared by all instances. The web app calls the API from its servers, so limits are keyed per user (valid JWT, or `/auth/token` with the internal secret) and only otherwise per client IP (`x-real-ip` on Vercel). If Redis is down, requests are allowed rather than failed.
 
 **Schema changes** — Vercel deploys on push without waiting for CI, while migrations run in CI after the tests. Merge a backwards-compatible migration first, and the code that needs it once CI is green.
 

@@ -9,11 +9,11 @@ import Fastify from 'fastify'
 import helmet from '@fastify/helmet'
 import cors from '@fastify/cors'
 import sensible from '@fastify/sensible'
-import rateLimit from '@fastify/rate-limit'
 
 import { prismaPlugin } from './plugins/prisma.js'
 import { redisPlugin } from './plugins/redis.js'
 import { jwtPlugin } from './plugins/auth.js'
+import { rateLimitPlugin } from './plugins/rate-limit.js'
 import { vehicleRoutes } from './routes/vehicles/index.js'
 import { authRoutes } from './routes/auth/token.js'
 import { userRoutes } from './routes/users/me.js'
@@ -51,8 +51,6 @@ async function registerPlugins() {
     credentials: true,
   })
   await app.register(sensible)
-  // Global rate limit — overridden per-route where needed
-  await app.register(rateLimit, { max: 100, timeWindow: '1 minute' })
 
   stage = 'database (prisma)'
   await app.register(prismaPlugin)
@@ -60,6 +58,9 @@ async function registerPlugins() {
   await app.register(redisPlugin)
   stage = 'jwt'
   await app.register(jwtPlugin)
+  // Needs Redis (shared counters) and JWT (per-user keys); routes override the limit
+  stage = 'rate limit'
+  await app.register(rateLimitPlugin)
 }
 
 async function registerRoutes() {
