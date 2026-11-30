@@ -160,7 +160,7 @@ async function main() {
   await removeOrphans(ENVS_OUT_DIR, '.hdr', new Set(Object.keys(environments)))
 
   await writeFile(LOCK_FILE, prettyJson({ models, environments }))
-  await writeFile(REGISTRY_FILE, renderRegistry(assets))
+  await writeFile(REGISTRY_FILE, renderRegistry(assets, { models, environments }))
   console.log(`\n${Object.keys(models).length} models, ${Object.keys(environments).length} environments. Lock and registry updated.`)
 }
 

@@ -213,17 +213,34 @@ export const modelArPublicPath = (id) => `/models/${id}.ar.glb`
 export const arOutputPath = (id) => path.join(MODELS_OUT_DIR, `${id}.ar.glb`)
 export const envPublicPath = (id) => `/environments/${id}.hdr`
 
-export function renderRegistry({ models, environments }) {
+// The output hash in the query string changes whenever the file does, so the web app
+// can cache /models and /environments forever (see headers() in apps/web/next.config.mjs)
+const VERSION_LENGTH = 12
+export function versionedPath(publicPath, outputHash) {
+  if (!outputHash) throw new Error(`${publicPath} has no output hash in the lock file, run pnpm models:build`)
+  return `${publicPath}?v=${outputHash.slice(0, VERSION_LENGTH)}`
+}
+
+export function renderRegistry({ models, environments }, lock) {
+  const modelLock = (id) => lock.models?.[id] ?? {}
+  const envLock = (id) => lock.environments?.[id] ?? {}
   return prettyJson({
     generatedBy: 'scripts/models/build.mjs — edit assets/*/ manifests, then run pnpm models:build',
     models: Object.fromEntries(
       models.map(({ manifest: m }) => [
         m.id,
-        { path: modelPublicPath(m.id), arPath: m.studio ? modelArPublicPath(m.id) : null, title: m.title, credit: m.credit, match: m.match ?? [], years: m.years ?? null, studio: m.studio ?? null },
+        {
+          path: versionedPath(modelPublicPath(m.id), modelLock(m.id).outputHash),
+          arPath: m.studio ? versionedPath(modelArPublicPath(m.id), modelLock(m.id).arOutputHash) : null,
+          title: m.title, credit: m.credit, match: m.match ?? [], years: m.years ?? null, studio: m.studio ?? null,
+        },
       ]),
     ),
     environments: Object.fromEntries(
-      environments.map(({ manifest: e }) => [e.id, { path: envPublicPath(e.id), title: e.title, credit: e.credit }]),
+      environments.map(({ manifest: e }) => [
+        e.id,
+        { path: versionedPath(envPublicPath(e.id), envLock(e.id).outputHash), title: e.title, credit: e.credit },
+      ]),
     ),
   })
 }

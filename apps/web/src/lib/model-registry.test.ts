@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 
 import {
-  findModelForVehicle, getStudioModel, listCredits, listStudioModels, modelPath, resolveStudioModel,
+  assetUrl, findModelForVehicle, getStudioModel, listCredits, listStudioModels, modelPath, resolveStudioModel,
 } from './model-registry'
 
 describe('model-registry', () => {
@@ -33,6 +33,16 @@ describe('model-registry', () => {
   it('returns a studio model only for the generation it depicts', () => {
     expect(getStudioModel('BMW', 'M4', 2021)?.id).toBe('bmw-m4-g82')
     expect(getStudioModel('BMW', 'M4', 2020)).toBeNull()
+  })
+
+  it('returns versioned asset paths so they can be cached forever', () => {
+    expect(modelPath('bmw-m4-g82')).toMatch(/^\/models\/bmw-m4-g82\.glb\?v=[0-9a-f]{12}$/)
+    expect(getStudioModel('BMW', 'M4', 2024)?.arPath).toMatch(/^\/models\/bmw-m4-g82\.ar\.glb\?v=[0-9a-f]{12}$/)
+  })
+
+  it('returns asset URLs on the CDN host when a base URL is set', () => {
+    expect(assetUrl('/models/a.glb?v=1', 'https://cdn.example.com/')).toBe('https://cdn.example.com/models/a.glb?v=1')
+    expect(assetUrl('/models/a.glb?v=1', '')).toBe('/models/a.glb?v=1')
   })
 
   it('throws for an unknown model id', () => {
