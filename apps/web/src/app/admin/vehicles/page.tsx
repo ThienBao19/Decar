@@ -88,7 +88,9 @@ export default async function AdminVehiclesPage({ searchParams }: Props) {
                       resolvedId={resolveStudioModel(v, v.modelAssignment)?.id ?? null}
                     />
                   </td>
-                  <td className={TD}>{v._count.media}</td>
+                  <td className={TD}>
+                    <a href={`/admin/vehicles/${v.id}/media`} className="hover:underline">{v._count.media} · Manage</a>
+                  </td>
                   <td className={TD}>{comparisons}</td>
                   <td className={`${TD} text-right`}>
                     <form action={deleteVehicle}>

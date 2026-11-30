@@ -40,10 +40,16 @@ export async function vehicleRoutes(app: FastifyInstance) {
     },
   })
 
-  // GET /vehicles/:id/media?type= — signed URLs; Pro required for 3D types
+  // GET /vehicles/:id/media?type= — signed URLs. Public for free media, so vehicle pages
+  // can show uploaded photos to anyone; Pro media and 3D types need a Pro token
   app.get('/:id/media', {
-    preHandler: [requireAuth],
     handler: async (req, reply) => {
+      let tier: 'FREE' | 'PRO' = 'FREE'
+      if (req.headers.authorization) {
+        await requireAuth(req, reply)
+        if (reply.sent) return reply
+        tier = req.user.tier
+      }
       const { id } = req.params as { id: string }
       const { type } = req.query as { type?: string }
 
@@ -64,7 +70,7 @@ export async function vehicleRoutes(app: FastifyInstance) {
           app.prisma,
           id,
           type as MediaType,
-          req.user.tier,
+          tier,
         )
         return reply.status(200).send({ data: media })
       } catch (err) {
