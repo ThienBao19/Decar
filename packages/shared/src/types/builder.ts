@@ -1,3 +1,4 @@
+import type { StudioBuildConfig } from './studio-build'
 import type { VehicleCategory } from './vehicle-base.types'
 
 export type PartCategory =
@@ -65,7 +66,8 @@ export interface BuildConfig {
 export interface VehicleBuildDTO {
   id: string
   name: string
-  config: BuildConfig
+  // Builder 2.0 builds carry version 2 (StudioBuildConfig); older ones are classic builds
+  config: BuildConfig | StudioBuildConfig
   thumbnail?: string | null
   isPublic: boolean
   isOwner?: boolean
@@ -98,13 +100,13 @@ export interface SlotMap {
 
 export interface CreateBuildRequest {
   name: string
-  config: BuildConfig
+  config: BuildConfig | StudioBuildConfig
   thumbnail?: string
 }
 
 export interface UpdateBuildRequest {
   name?: string
-  config?: BuildConfig
+  config?: BuildConfig | StudioBuildConfig
   thumbnail?: string
   isPublic?: boolean
 }

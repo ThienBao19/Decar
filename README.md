@@ -230,7 +230,17 @@ Vercel Hobby is for non-commercial use; move to Pro before charging customers.
 
 ## Vehicle Builder
 
-The builder (`/builder`) is a universal slot-based car configurator:
+**Builder 2.0** (`/builder`) customises a realistic studio model (today the BMW M4 G82) in the same studio as the vehicle pages:
+
+- **Paint:** any colour, gloss / metallic / pearl / satin / matte / chrome, livery stripes on or off
+- **Wheels:** rim finish (stock, gloss or satin black, silver, gunmetal, bronze, chrome); brake caliper colour
+- **Glass and lights:** window tint, head-light colour
+- **Stance:** ride height −50…+30 mm, wheel spacers 0…40 mm per side
+- **Save, share, drive:** builds are saved as config version 2 (`StudioBuildConfig` in `@decar/shared`, validated by the API against the same option lists), shared by link, and "Drive It" drives the build in `/drive`
+
+It relies on the parts contract (`wheel_*`, `brake_*`, `glass`, `light_*`, see `docs/models.md`) and `studio.builder` in `model.json`. `components/viewer/studio/apply-build.ts` re-applies a whole build from the model's loaded state on every change.
+
+The **classic builder** (`/builder/classic`) is the original universal slot-based configurator with procedural bodies:
 
 - **6 base bodies** — Sedan · SUV/Crossover · Sports Coupe · Muscle · Truck · Electric Hatch
 - **Parts catalog** — Wheels (10 styles) · Aero kit (25 pieces) · Exhaust · Lights · Brakes

@@ -25,6 +25,14 @@
       ],
       "path": "/models/bmw-m4-g82.glb",
       "studio": {
+        "builder": {
+          "livery": [
+            "livery"
+          ],
+          "rims": [
+            "m8rim1"
+          ]
+        },
         "forward": "+z",
         "lengthM": 4.79,
         "lights": {

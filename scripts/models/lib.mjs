@@ -74,7 +74,13 @@ function validateCredit(credit, where, errors) {
 }
 
 function validateStudio(studio, where, errors) {
-  checkKeys(studio, ['lengthM', 'forward', 'materials', 'paint', 'lights'], where, errors)
+  checkKeys(studio, ['lengthM', 'forward', 'materials', 'paint', 'lights', 'builder'], where, errors)
+  // Builder 2.0: which materials are the rims (not the tyres) and the livery decals
+  if (studio.builder) {
+    checkKeys(studio.builder, ['rims', 'livery'], `${where}.builder`, errors)
+    checkStringArray(studio.builder.rims ?? [], `${where}.builder.rims`, errors)
+    checkStringArray(studio.builder.livery ?? [], `${where}.builder.livery`, errors)
+  }
   if (!['+x', '-x', '+z', '-z'].includes(studio.forward)) errors.push(`${where}.forward: direction the car's nose points, one of +x, -x, +z, -z`)
   if (!(typeof studio.lengthM === 'number' && studio.lengthM > 1 && studio.lengthM < 8)) errors.push(`${where}.lengthM: real body length in metres is required`)
   for (const [key, o] of Object.entries(studio.materials ?? {})) {

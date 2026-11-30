@@ -1,155 +1,105 @@
-﻿'use client'
+'use client'
 
 import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
-import { useState, useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useShallow } from 'zustand/react/shallow'
-import { VEHICLE_CATEGORIES } from '@decar/shared'
+import { BUILD_NAME_MAX } from '@decar/shared'
 
-import { useBuilderStore } from '@/store/builder-store'
+import { getModel } from '@/lib/model-registry'
 import { builderApi } from '@/lib/builder-api'
-import { PartsPanel } from '@/components/builder/PartsPanel'
-import { PerformanceBar } from '@/components/builder/PerformanceBar'
+import { StudioBuildPanel } from '@/components/builder/StudioBuildPanel'
+import { DEFAULT_PAINT, useStudioBuildStore } from '@/store/studio-build-store'
 
-const BuilderViewer = dynamic(
-  () => import('@/components/builder/BuilderViewer').then((m) => m.BuilderViewer),
-  { ssr: false, loading: () => <div className='flex h-full items-center justify-center text-[13px] text-[#333]'>Loading 3D…</div> },
-)
+const StudioViewer = dynamic(() => import('@/components/viewer/StudioViewer').then((m) => m.StudioViewer), {
+  ssr: false,
+  loading: () => <div className="flex h-full items-center justify-center text-[12px] text-[#5a5a5a]">Loading studio…</div>,
+})
 
-export default function BuilderPage() {
+const BTN = 'rounded-md border px-3 py-1.5 text-[12px] transition'
+
+export default function StudioBuilderPage() {
   const router = useRouter()
   const [shareUrl, setShareUrl] = useState<string | null>(null)
-  const [copyDone, setCopyDone] = useState(false)
+  const [isCopied, setIsCopied] = useState(false)
   const [loadError, setLoadError] = useState<string | null>(null)
+  const { config, savedId, isDirty, isSaving, saveError, update, reset, save, load } = useStudioBuildStore(useShallow((s) => s))
+  const model = getModel(config.modelId)
+  const studio = model?.studio ?? null
+  const stockPaint = studio?.paint?.presets[0]?.hex ?? DEFAULT_PAINT
 
-  const { config, isDirty, isSaving, saveError, savedId, setBaseBody, setName, save, loadSaved } = useBuilderStore(
-    useShallow((s) => ({
-      config: s.config,
-      isDirty: s.isDirty,
-      isSaving: s.isSaving,
-      saveError: s.saveError,
-      savedId: s.savedId,
-      setBaseBody: s.setBaseBody,
-      setName: s.setName,
-      save: s.save,
-      loadSaved: s.loadSaved,
-    })),
-  )
-
-  // Read ?id from window instead of useSearchParams to avoid a Suspense bailout on this client page
+  // ?id from window, not useSearchParams, to avoid a Suspense bailout on this client page
   useEffect(() => {
     const id = new URLSearchParams(window.location.search).get('id')
     if (!id) return
-    loadSaved(id)
+    load(id)
       .then(() => {
-        const ownId = useBuilderStore.getState().savedId
+        const ownId = useStudioBuildStore.getState().savedId
         if (ownId) setShareUrl(`${window.location.origin}/builder?id=${ownId}`)
       })
-      .catch(() => setLoadError('Could not load this build. It may be private or deleted.'))
-  }, [loadSaved])
+      .catch((err: unknown) => {
+        if (err instanceof Error && err.message === 'CLASSIC_BUILD') return router.replace(`/builder/classic?id=${encodeURIComponent(id)}`)
+        setLoadError('Could not load this build. It may be private or deleted.')
+      })
+  }, [load, router])
 
   const handleSave = useCallback(async () => {
     try {
       const id = await save()
-      const url = `${window.location.origin}/builder?id=${id}`
-      setShareUrl(url)
+      setShareUrl(`${window.location.origin}/builder?id=${id}`)
     } catch {
-      // saveError is set by the store
+      // The store keeps the message in saveError
     }
   }, [save])
 
-  const handleCopyLink = useCallback(async () => {
-    if (!shareUrl || !savedId) return
+  const handleShare = useCallback(async () => {
+    if (!savedId || !shareUrl) return
     await builderApi.update(savedId, { isPublic: true })
     await navigator.clipboard.writeText(shareUrl)
-    setCopyDone(true)
-    setTimeout(() => setCopyDone(false), 2000)
-  }, [shareUrl, savedId])
+    setIsCopied(true)
+    setTimeout(() => setIsCopied(false), 2000)
+  }, [savedId, shareUrl])
 
-  const handleDriveIt = () => router.push('/drive')
+  if (!model || !studio) {
+    return <main className="flex h-screen items-center justify-center bg-[#080808] text-[13px] text-[#8a8a8a]">This car is not available in the builder.</main>
+  }
 
   return (
-    <main className='flex h-screen flex-col bg-[#080808] text-[#fafafa]'>
-      {/* Header */}
-      <header className='flex h-14 shrink-0 items-center justify-between border-b border-[#1e1e1e] px-6'>
-        <div className='flex items-center gap-4'>
-          <span className='text-[13px] font-semibold tracking-widest'>VEHICLE BUILDER</span>
-          <span className='rounded border border-[#2e2e2e] px-2 py-0.5 text-[10px] text-[#4d4d4d]'>BETA</span>
-          <input
-            value={config.name}
-            onChange={(e) => setName(e.target.value)}
-            className='rounded border border-transparent bg-transparent px-2 py-0.5 text-[12px] text-[#666] outline-none transition hover:border-[#2a2a2a] focus:border-[#444] focus:text-[#e0e0e0]'
-            maxLength={48}
-            aria-label='Build name'
-          />
+    <main className="flex h-screen flex-col bg-[#080808] text-[#fafafa]">
+      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[#1e1e1e] px-4 md:px-6">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="hidden text-[13px] font-semibold tracking-widest md:inline">BUILDER</span>
+          <span className="hidden text-[12px] text-[#5a5a5a] md:inline">{model.title}</span>
+          <input value={config.name} onChange={(e) => update({ name: e.target.value })} maxLength={BUILD_NAME_MAX} aria-label="Build name"
+            className="min-w-0 rounded border border-transparent bg-transparent px-2 py-0.5 text-[12px] text-[#bdbdbd] outline-none hover:border-[#2a2a2a] focus:border-[#444]" />
         </div>
-        <div className='flex items-center gap-2'>
-          {loadError && <span className='text-[10px] text-[#ff4444]'>{loadError}</span>}
-          {saveError && <span className='text-[10px] text-[#ff4444]'>{saveError}</span>}
-          {isDirty && !isSaving && <span className='text-[10px] text-[#555]'>unsaved</span>}
+        <div className="flex shrink-0 items-center gap-2">
+          {(loadError ?? saveError) && <span className="hidden text-[11px] text-[#ff5a5a] md:inline">{loadError ?? (saveError === 'Unauthorized' ? 'Sign in to save builds' : saveError)}</span>}
+          <button type="button" onClick={() => reset(config.modelId, stockPaint)} className={`${BTN} border-[#2a2a2a] text-[#8a8a8a] hover:text-[#e5e5e5]`}>Reset</button>
           {savedId && shareUrl && (
-            <button
-              onClick={() => void handleCopyLink()}
-              className='rounded-md border border-[#2e2e2e] bg-[#111] px-3 py-1.5 text-[11px] text-[#888] transition hover:text-[#ccc]'
-            >
-              {copyDone ? 'Copied!' : 'Share Link'}
+            <button type="button" onClick={() => void handleShare()} className={`${BTN} border-[#2a2a2a] text-[#8a8a8a] hover:text-[#e5e5e5]`}>
+              {isCopied ? 'Copied!' : 'Share'}
             </button>
           )}
-          <button
-            onClick={() => void handleSave()}
-            disabled={isSaving || !isDirty}
-            className={[
-              'rounded-md border px-4 py-1.5 text-[12px] transition',
-              isSaving || !isDirty
-                ? 'cursor-not-allowed border-[#2e2e2e] bg-[#111] text-[#555]'
-                : 'border-[#3a3a3a] bg-[#1a1a1a] text-[#e0e0e0] hover:border-[#555]',
-            ].join(' ')}
-          >
-            {isSaving ? 'Saving…' : savedId ? 'Update Build' : 'Save Build'}
+          <button type="button" onClick={() => void handleSave()} disabled={isSaving || (!isDirty && Boolean(savedId))}
+            className={`${BTN} border-[#3a3a3a] bg-[#161616] text-[#e5e5e5] hover:border-[#555] disabled:cursor-not-allowed disabled:text-[#555]`}>
+            {isSaving ? 'Saving…' : savedId ? 'Update' : 'Save'}
           </button>
-          <button
-            onClick={handleDriveIt}
-            className='rounded-md border border-[#ff4400]/40 bg-[#ff4400]/10 px-4 py-1.5 text-[12px] text-[#ff6600] transition hover:bg-[#ff4400]/20'
-          >
+          <button type="button" onClick={() => router.push('/drive?build=studio')}
+            className={`${BTN} border-[#ff4400]/40 bg-[#ff4400]/10 text-[#ff6a1a] hover:bg-[#ff4400]/20`}>
             Drive It →
           </button>
         </div>
       </header>
 
-      <div className='flex flex-1 overflow-hidden'>
-        {/* Left sidebar */}
-        <aside className='flex w-72 shrink-0 flex-col border-r border-[#1e1e1e] bg-[#0c0c0c]'>
-          <div className='shrink-0 border-b border-[#1e1e1e] p-3'>
-            <p className='mb-2 text-[9px] font-semibold uppercase tracking-widest text-[#444]'>Base Body</p>
-            <div className='grid grid-cols-3 gap-1'>
-              {(Object.entries(VEHICLE_CATEGORIES) as Array<[string, { label: string }]>).map(([cat, meta]) => (
-                <button
-                  key={cat}
-                  onClick={() => setBaseBody(cat as never)}
-                  className={[
-                    'rounded-md border py-1.5 text-[9px] font-semibold uppercase tracking-wider transition-colors',
-                    config.baseBodyCategory === cat
-                      ? 'border-[#ff4400]/60 bg-[#1a0800] text-[#ff6600]'
-                      : 'border-[#1e1e1e] text-[#444] hover:border-[#333] hover:text-[#888]',
-                  ].join(' ')}
-                >
-                  {meta.label}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className='flex-1 overflow-hidden'>
-            <PartsPanel />
-          </div>
+      <div className="flex flex-1 flex-col-reverse overflow-hidden md:flex-row">
+        <aside className="h-[45%] shrink-0 border-t border-[#1e1e1e] bg-[#0c0c0c] md:h-auto md:w-80 md:border-r md:border-t-0">
+          <StudioBuildPanel presets={studio.paint?.presets ?? []} />
         </aside>
-
-        {/* 3D Viewer */}
-        <section className='relative flex-1 overflow-hidden'>
-          <BuilderViewer />
+        <section className="relative min-h-0 flex-1">
+          <StudioViewer model={model} title={config.name} build={config} />
         </section>
       </div>
-
-      <PerformanceBar />
     </main>
   )
 }

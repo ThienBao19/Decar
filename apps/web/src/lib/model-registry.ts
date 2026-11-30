@@ -29,6 +29,8 @@ export interface StudioConfig {
   materials?: Record<string, MaterialOverride>
   paint?: { materials: string[]; presets: PaintPreset[] }
   lights?: { head?: string[]; tail?: string[] }
+  // Builder 2.0: rim (not tyre) and livery materials; wheels, brakes and glass come from the parts contract
+  builder?: { rims?: string[]; livery?: string[] }
 }
 
 export interface ModelEntry {

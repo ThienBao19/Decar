@@ -6,7 +6,11 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 
+import type { StudioBuildConfig } from '@decar/shared'
 import { STUDIO_ENVIRONMENT, type ModelEntry, type StudioConfig } from '@/lib/model-registry'
+
+import { axleFor } from './drive-map/wheel-rig'
+import { applyBuild, collectBuildHandles, type BuildHandles } from './studio/apply-build'
 
 import { fitCar, prepareCar, setLights, setPaint, type CarHandles } from './studio/car'
 import {
@@ -33,6 +37,9 @@ const MAX_FRAME_SECONDS = 1 / 24
 const MAX_FRAMES_IN_FLIGHT = 2
 
 interface Rig {
+  renderer: THREE.WebGLRenderer
+  // Builder 2.0 only
+  build: BuildHandles | null
   camera: THREE.PerspectiveCamera
   controls: OrbitControls
   handles: CarHandles
@@ -47,6 +54,8 @@ interface Props {
   // Fixed camera, no UI or auto-rotate; sets window.__studioReady for screenshots
   isSnapshot?: boolean
   initialView?: ViewName
+  // Builder 2.0: applied live; the studio's own paint presets and AR are hidden
+  build?: StudioBuildConfig
 }
 
 async function loadCar(path: string): Promise<THREE.Group> {
@@ -85,7 +94,8 @@ function createControls(camera: THREE.PerspectiveCamera, dom: HTMLElement, isSna
   return controls
 }
 
-export function StudioViewer({ model, title, isSnapshot = false, initialView = 'front34' }: Props) {
+export function StudioViewer({ model, title, isSnapshot = false, initialView = 'front34', build }: Props) {
+  const isBuilder = build !== undefined
   const mountRef = useRef<HTMLDivElement>(null)
   const rigRef = useRef<Rig | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
@@ -131,7 +141,8 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
       controls.target.copy(pose.target)
       applyLimits(controls, initialView, false)
       if (initialView === 'interior') controls.autoRotate = false
-      rigRef.current = { camera, controls, handles: { ...handles, size }, studio, goal: null, view: initialView }
+      const buildHandles = isBuilder ? collectBuildHandles(car, studio, axleFor(studio.forward)) : null
+      rigRef.current = { renderer, build: buildHandles, camera, controls, handles: { ...handles, size }, studio, goal: null, view: initialView }
       setStatus('ready')
     }
     setup().catch(() => !isDisposed && setStatus('error'))
@@ -225,7 +236,19 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
       renderer.dispose()
       el.removeChild(renderer.domElement)
     }
+    // isBuilder only decides whether handles are collected; changing it remounts the viewer
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [model.path, studio, isSnapshot, initialView])
+
+  // Re-apply the whole build on every change; applyBuild starts from the loaded state
+  useEffect(() => {
+    const rig = rigRef.current
+    if (!rig?.build || !build || status !== 'ready') return
+    rig.build = applyBuild(rig.build, build)
+    if (isLightsOn) setLights(rig.handles, true, rig.build.headColor)
+    // The body may have moved, so the one-off shadow map is stale
+    rig.renderer.shadowMap.needsUpdate = true
+  }, [build, status, isLightsOn])
 
   const handleView = useCallback((next: ViewName) => {
     const rig = rigRef.current
@@ -244,7 +267,7 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
 
   const handleLights = useCallback(() => {
     const next = !isLightsOn
-    if (rigRef.current) setLights(rigRef.current.handles, next)
+    if (rigRef.current) setLights(rigRef.current.handles, next, rigRef.current.build?.headColor)
     setLightsOn(next)
   }, [isLightsOn])
 
@@ -267,13 +290,13 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
         <StudioControls
           view={view}
           onView={handleView}
-          presets={studio?.paint?.presets ?? []}
+          presets={isBuilder ? [] : studio?.paint?.presets ?? []}
           paint={paint}
           onPaint={handlePaint}
           hasLights={hasLights}
           isLightsOn={isLightsOn}
           onLights={handleLights}
-          ar={model.arPath ? { path: model.arPath, title } : null}
+          ar={model.arPath && !isBuilder ? { path: model.arPath, title } : null}
         />
       )}
     </div>

@@ -1,10 +1,12 @@
 ﻿'use client'
 
 import { useRouter } from 'next/navigation'
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useCallback, useEffect, useMemo } from 'react'
 import dynamic from 'next/dynamic'
 
+import type { DriveSource } from '@/components/viewer/drive-map/scene-builder'
 import { useBuilderStore } from '@/store/builder-store'
+import { useStudioBuildStore } from '@/store/studio-build-store'
 
 const DriveViewer = dynamic(
   () => import('@/components/viewer/DriveViewer2').then((m) => m.DriveViewer2),
@@ -14,6 +16,12 @@ const DriveViewer = dynamic(
 export default function DrivePage() {
   const router = useRouter()
   const config = useBuilderStore((s) => s.config)
+  const studioBuild = useStudioBuildStore((s) => s.config)
+  // ?build=studio comes from Builder 2.0; read on mount, not useSearchParams, to avoid a Suspense bailout
+  const [mode, setMode] = useState<'studio' | 'classic' | null>(null)
+  useEffect(() => {
+    setMode(new URLSearchParams(window.location.search).get('build') === 'studio' ? 'studio' : 'classic')
+  }, [])
 
   const [speed, setSpeed] = useState(0)
   const [isRevving, setIsRevving] = useState(false)
@@ -24,17 +32,22 @@ export default function DrivePage() {
   const handleDrift = useCallback((d: boolean) => setIsDrifting(d), [])
   const category = config.baseBodyCategory
   const color = config.paint.bodyColor
-  const source = useMemo(() => ({ kind: 'body' as const, category, color }), [category, color])
+  const source = useMemo<DriveSource | null>(() => {
+    if (mode === 'studio') return { kind: 'build', config: studioBuild }
+    return mode === 'classic' ? { kind: 'body', category, color } : null
+  }, [mode, studioBuild, category, color])
 
   return (
     <main className='relative h-screen w-screen overflow-hidden bg-[#080808]'>
-      <DriveViewer
-        className='h-full w-full'
-        source={source}
-        onSpeedChange={handleSpeed}
-        onRevChange={handleRev}
-        onDriftChange={handleDrift}
-      />
+      {source && (
+        <DriveViewer
+          className='h-full w-full'
+          source={source}
+          onSpeedChange={handleSpeed}
+          onRevChange={handleRev}
+          onDriftChange={handleDrift}
+        />
+      )}
 
       {/* HUD overlay */}
       <div className='pointer-events-none absolute inset-0 flex flex-col justify-between p-6'>
@@ -42,7 +55,7 @@ export default function DrivePage() {
         <div className='flex items-center justify-between'>
           <div className='flex items-center gap-3'>
             <button
-              onClick={() => router.push('/builder')}
+              onClick={() => router.push(mode === 'classic' ? '/builder/classic' : '/builder')}
               className='pointer-events-auto rounded-md border border-[#2e2e2e] bg-[#0a0a0a]/80 px-3 py-1.5 text-[11px] text-[#888] backdrop-blur-sm transition hover:text-[#e0e0e0]'
             >
               ← Back to Builder

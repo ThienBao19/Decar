@@ -25,6 +25,8 @@ function checkStudioNames(manifest, materialNames, errors) {
     ...(studio.paint?.materials ?? []),
     ...(studio.lights?.head ?? []),
     ...(studio.lights?.tail ?? []),
+    ...(studio.builder?.rims ?? []),
+    ...(studio.builder?.livery ?? []),
   ]
   const lower = materialNames.map((n) => n.toLowerCase())
   for (const key of new Set(keys)) {
