@@ -1,4 +1,4 @@
-import { GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
+import { GetObjectCommand, HeadBucketCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3'
 import { getSignedUrl as awsGetSignedUrl } from '@aws-sdk/s3-request-presigner'
 
 export const SIGNED_URL_TTL = 900 // 15 minutes
@@ -16,11 +16,27 @@ export function getS3Client(): S3Client {
     },
   }
 
-  _client = process.env.CLOUDFLARE_R2_ENDPOINT
-    ? new S3Client({ ...config, endpoint: process.env.CLOUDFLARE_R2_ENDPOINT })
-    : new S3Client(config)
+  // Any S3-compatible store: Supabase Storage, Cloudflare R2, Backblaze B2. Path-style
+  // addressing (endpoint/bucket/key) works on all of them; Supabase requires it
+  const endpoint = process.env.S3_ENDPOINT ?? process.env.CLOUDFLARE_R2_ENDPOINT
+  _client = endpoint ? new S3Client({ ...config, endpoint, forcePathStyle: true }) : new S3Client(config)
 
   return _client
+}
+
+export function isStorageConfigured(): boolean {
+  return Boolean(process.env.S3_BUCKET && process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY)
+}
+
+/** Whether the bucket is reachable with the configured credentials. */
+export async function checkStorage(): Promise<boolean> {
+  if (!isStorageConfigured()) return false
+  try {
+    await getS3Client().send(new HeadBucketCommand({ Bucket: process.env.S3_BUCKET! }))
+    return true
+  } catch {
+    return false
+  }
 }
 
 /** Generate a presigned GET URL for a private S3/R2 object. */

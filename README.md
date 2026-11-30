@@ -61,7 +61,7 @@ decar/
 | Cache | Redis (ioredis) — tier cache TTL 5 min |
 | Search | PostgreSQL via Prisma (results cached in Redis 5 min) |
 | Payments | Stripe (checkout · portal · webhooks) |
-| Storage | AWS S3 / Cloudflare R2 — presigned URLs (15 min TTL) |
+| Storage | S3-compatible (Supabase Storage in production; R2 or AWS S3 work too) — presigned URLs (15 min TTL) |
 | Auth | fastify-jwt + NextAuth API_INTERNAL_SECRET exchange |
 | Testing | Vitest |
 
@@ -128,10 +128,11 @@ Key variables:
 | `STRIPE_SECRET_KEY` | Stripe secret key |
 | `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
 | `STRIPE_PRO_PRICE_ID` | Stripe Price ID for the Pro plan |
-| `AWS_ACCESS_KEY_ID` | S3 / R2 credentials |
-| `AWS_SECRET_ACCESS_KEY` | S3 / R2 credentials |
+| `AWS_ACCESS_KEY_ID` | S3-compatible storage credentials |
+| `AWS_SECRET_ACCESS_KEY` | S3-compatible storage credentials |
 | `S3_BUCKET` | Bucket name |
-| `CLOUDFLARE_R2_ENDPOINT` | Endpoint URL (set for R2) |
+| `S3_ENDPOINT` | Endpoint of any S3-compatible store (Supabase Storage, R2, B2); unset for AWS S3 |
+| `AWS_REGION` | The store's region (`auto` for R2) |
 
 ### 3. Start and seed the local database
 
@@ -208,7 +209,7 @@ Set all environment variables in each platform's dashboard before the first depl
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRO_PRICE_ID` | from Stripe |
 | `WEB_URL`, `ALLOWED_ORIGIN` | the web app's production URL |
 | `REDIS_URL` | Upstash Redis, region ap-southeast-1, the `rediss://` TCP URL (TLS) |
-| `AWS_*`, `S3_BUCKET`, `CLOUDFLARE_R2_ENDPOINT` | only if media storage is used |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `S3_BUCKET`, `S3_ENDPOINT`, `AWS_REGION` | media storage. Production uses Supabase Storage's S3 endpoint (bucket `decar-media`, private, `ap-southeast-1`); `/health/storage` returns 200 when the bucket answers |
 
    Leave `PORT` unset. Without `REDIS_URL` the API still works, but caching is skipped and rate limits count per function instance.
 3. Check `https://<api-domain>/health` returns `{"status":"ok"}`.

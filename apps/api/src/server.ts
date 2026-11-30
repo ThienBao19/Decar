@@ -20,6 +20,7 @@ import { userRoutes } from './routes/users/me.js'
 import { subscriptionRoutes } from './routes/subscriptions/index.js'
 import { comparisonRoutes } from './routes/comparisons/index.js'
 import { buildRoutes } from './routes/builds/index.js'
+import { checkStorage } from './lib/s3.js'
 
 const app = Fastify({
   logger:
@@ -72,6 +73,15 @@ async function registerRoutes() {
   await app.register(comparisonRoutes, { prefix: '/comparisons' })
   await app.register(buildRoutes, { prefix: '/builds' })
   app.get('/health', () => ({ status: 'ok' }))
+  // Says only whether the media bucket answers, never why not (that is in the logs)
+  app.get('/health/storage', {
+    config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
+    handler: async (_req, reply) => {
+      const isUp = await checkStorage()
+      if (!isUp) app.log.warn('media storage unreachable or not configured')
+      return reply.status(isUp ? 200 : 503).send({ status: isUp ? 'ok' : 'error' })
+    },
+  })
 }
 
 function failStartup(err: unknown): never {
