@@ -21,13 +21,13 @@ describe('model-registry', () => {
   })
 
   it('ignores case and punctuation in names', () => {
-    expect(findModelForVehicle('Mercedes-AMG', 'G63')?.id).toBe('mercedes-amg-g63')
-    expect(findModelForVehicle('TESLA', 'Model 3')?.id).toBe('tesla-model-3')
+    expect(findModelForVehicle('PORSCHE', '911-GT3')?.id).toBe('porsche-911-gt3')
+    expect(findModelForVehicle('bmw', 'M4 (G82)')?.id).toBe('bmw-m4-g82')
   })
 
   it('returns studio models only when they meet the realism bar', () => {
     expect(getStudioModel('BMW', 'M4', 2024)?.studio?.lengthM).toBeGreaterThan(4)
-    expect(getStudioModel('Toyota', 'Camry', 2024)).toBeNull()
+    expect(getStudioModel('Porsche', '911 GT3', 2024)).toBeNull()
   })
 
   it('returns a studio model only for the generation it depicts', () => {
@@ -56,7 +56,7 @@ describe('model-registry', () => {
   })
 
   it('returns null for an assignment to a model without a studio config or an unknown id', () => {
-    expect(resolveStudioModel({ make: 'Toyota', model: 'Camry', year: 2024 }, { assetId: 'toyota-camry' })).toBeNull()
+    expect(resolveStudioModel({ make: 'Porsche', model: '911 GT3', year: 2024 }, { assetId: 'porsche-911-gt3' })).toBeNull()
     expect(resolveStudioModel({ make: 'BMW', model: 'M4', year: 2024 }, { assetId: 'nope' })).toBeNull()
   })
 

@@ -90,7 +90,7 @@ describe('admin actions', () => {
 
   it('rejects a model that is not a studio model', async () => {
     asAdmin()
-    await expect(setVehicleModel(form({ vehicleId: 'v_1', choice: 'toyota-camry' }))).rejects.toThrow('Unknown studio model')
+    await expect(setVehicleModel(form({ vehicleId: 'v_1', choice: 'porsche-911-gt3' }))).rejects.toThrow('Unknown studio model')
     expect(prisma.vehicleModel.upsert).not.toHaveBeenCalled()
   })
 

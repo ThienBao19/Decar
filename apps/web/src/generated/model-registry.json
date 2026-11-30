@@ -137,97 +137,6 @@
         "from": 2021
       }
     },
-    "ferrari-488": {
-      "arPath": null,
-      "credit": {
-        "author": null,
-        "license": "UNVERIFIED",
-        "source": null
-      },
-      "match": [
-        "ferrari 488"
-      ],
-      "path": "/models/ferrari-488.glb",
-      "studio": null,
-      "title": "Ferrari 488",
-      "years": null
-    },
-    "honda-civic": {
-      "arPath": null,
-      "credit": {
-        "author": null,
-        "license": "UNVERIFIED",
-        "source": null
-      },
-      "match": [
-        "honda civic"
-      ],
-      "path": "/models/honda-civic.glb",
-      "studio": null,
-      "title": "Honda Civic",
-      "years": null
-    },
-    "lamborghini-urus": {
-      "arPath": null,
-      "credit": {
-        "author": null,
-        "license": "UNVERIFIED",
-        "source": null
-      },
-      "match": [
-        "lamborghini urus"
-      ],
-      "path": "/models/lamborghini-urus.glb",
-      "studio": null,
-      "title": "Lamborghini Urus",
-      "years": null
-    },
-    "mclaren-720s": {
-      "arPath": null,
-      "credit": {
-        "author": null,
-        "license": "UNVERIFIED",
-        "source": null
-      },
-      "match": [
-        "mclaren 720s"
-      ],
-      "path": "/models/mclaren-720s.glb",
-      "studio": null,
-      "title": "McLaren 720S",
-      "years": null
-    },
-    "mclaren-p1": {
-      "arPath": null,
-      "credit": {
-        "author": null,
-        "license": "UNVERIFIED",
-        "source": null
-      },
-      "match": [
-        "mclaren p1"
-      ],
-      "path": "/models/mclaren-p1.glb",
-      "studio": null,
-      "title": "McLaren (labelled P1; geometry looks like 650S GT3)",
-      "years": null
-    },
-    "mercedes-amg-g63": {
-      "arPath": null,
-      "credit": {
-        "author": null,
-        "license": "UNVERIFIED",
-        "source": null
-      },
-      "match": [
-        "mercedes-amg g63",
-        "mercedes amg g63"
-      ],
-      "path": "/models/mercedes-amg-g63.glb",
-      "studio": null,
-      "title": "Mercedes-AMG G63",
-      "years": null
-    },
     "porsche-911-992": {
       "arPath": null,
       "credit": {
@@ -244,9 +153,9 @@
     "porsche-911-gt3": {
       "arPath": null,
       "credit": {
-        "author": null,
-        "license": "UNVERIFIED",
-        "source": null
+        "author": "Decar",
+        "license": "Proprietary",
+        "source": "apps/web/scripts/build-porsche911.py"
       },
       "match": [
         "porsche 911 gt3",
@@ -255,51 +164,6 @@
       "path": "/models/porsche-911-gt3.glb",
       "studio": null,
       "title": "Porsche 911 GT3",
-      "years": null
-    },
-    "tesla-model-3": {
-      "arPath": null,
-      "credit": {
-        "author": null,
-        "license": "UNVERIFIED",
-        "source": null
-      },
-      "match": [
-        "tesla model 3"
-      ],
-      "path": "/models/tesla-model-3.glb",
-      "studio": null,
-      "title": "Tesla Model 3",
-      "years": null
-    },
-    "toyota-camry": {
-      "arPath": null,
-      "credit": {
-        "author": null,
-        "license": "UNVERIFIED",
-        "source": null
-      },
-      "match": [
-        "toyota camry"
-      ],
-      "path": "/models/toyota-camry.glb",
-      "studio": null,
-      "title": "Toyota Camry",
-      "years": null
-    },
-    "toyota-land-cruiser": {
-      "arPath": null,
-      "credit": {
-        "author": null,
-        "license": "UNVERIFIED",
-        "source": null
-      },
-      "match": [
-        "toyota land cruiser"
-      ],
-      "path": "/models/toyota-land-cruiser.glb",
-      "studio": null,
-      "title": "Toyota Land Cruiser",
       "years": null
     }
   }
