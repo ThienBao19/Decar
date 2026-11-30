@@ -1,4 +1,4 @@
-// Naming contract for moving parts (docs/models.md, "Parts contract"). Sources often merge
+// Naming contract for parts (docs/models.md, "Parts contract"). Sources often merge
 // all four wheels into one mesh; this splits the matched primitives by corner into
 // wheel_FL/FR/RL/RR (and brake_*) nodes at the scene root, each with its origin at the
 // wheel centre and no rotation, so a viewer can spin a wheel about the car's lateral axis
@@ -141,6 +141,37 @@ function removeMatched(matches) {
   }
 }
 
+// Pieces of the same primitive from several corners become one piece again
+function mergePieces(pieces) {
+  const byPrim = new Map()
+  for (const piece of pieces) {
+    const prev = byPrim.get(piece.prim)
+    byPrim.set(piece.prim, prev ? { ...prev, tris: [...prev.tris, ...piece.tris] } : piece)
+  }
+  return [...byPrim.values()]
+}
+
+// One node from these pieces, its origin at their bounds centre
+function addNode(doc, scene, buffer, name, pieces) {
+  const origin = boundsCenter(pieces)
+  const mesh = doc.createMesh(name)
+  for (const piece of mergePieces(pieces)) mesh.addPrimitive(extract(doc, buffer, piece, origin))
+  scene.addChild(doc.createNode(name).setMesh(mesh).setTranslation(origin))
+}
+
+const side = (groups, letter) => CORNERS.filter((c) => c[1] === letter).flatMap((c) => groups[c])
+
+// A primitive claimed by two kinds would be moved twice
+function assertDisjoint(manifest, kinds) {
+  const seen = new Map()
+  for (const [kind, matches] of kinds) {
+    for (const { prim } of matches) {
+      if (seen.has(prim)) throw new Error(`${manifest.id}: one primitive matches both ${seen.get(prim)} and ${kind}`)
+      seen.set(prim, kind)
+    }
+  }
+}
+
 export function splitParts(doc, manifest) {
   const parts = manifest.parts
   if (!parts) return
@@ -170,5 +201,46 @@ export function splitParts(doc, manifest) {
       scene.addChild(doc.createNode(`${kind}_${c}`).setMesh(mesh).setTranslation(origin))
     }
   }
-  removeMatched([...wheels, ...brakes])
+
+  // Glass and lights: kept whole (glass) or per side (lights), for viewers that tint the
+  // windows or switch lights by node rather than by material name
+  const glass = parts.glass ? matchedPrimitives(doc, parts.glass) : []
+  const lights = manifest.studio.lights ?? {}
+  const heads = lights.head?.length ? matchedPrimitives(doc, lights.head) : []
+  const tails = lights.tail?.length ? matchedPrimitives(doc, lights.tail) : []
+  assertDisjoint(manifest, [['wheels', wheels], ['brakes', brakes], ['glass', glass], ['head lights', heads], ['tail lights', tails]])
+  if (glass.length) addNode(doc, scene, buffer, 'glass', CORNERS.flatMap((c) => groupByCorner(glass, center, axes)[c]))
+  // A light material can also be used at the other end of the car (the M4's LED material
+  // is on both): head lights take only the front half, tail lights only the rear half, and
+  // the rest stays where it was
+  const leftovers = []
+  for (const [kind, matches, end] of [['light_head', heads, 'F'], ['light_tail', tails, 'R']]) {
+    if (!matches.length) continue
+    const groups = groupByCorner(matches, center, axes)
+    const atEnd = Object.fromEntries(CORNERS.map((c) => [c, c[0] === end ? groups[c] : []]))
+    for (const letter of ['L', 'R']) {
+      const pieces = side(atEnd, letter)
+      if (!pieces.length) throw new Error(`${manifest.id}: ${kind} has no geometry at the ${end === 'F' ? 'front' : 'rear'} ${letter}`)
+      addNode(doc, scene, buffer, `${kind}_${letter}`, pieces)
+    }
+    leftovers.push(...CORNERS.filter((c) => c[0] !== end).flatMap((c) => groups[c]))
+  }
+  removeMatched([...wheels, ...brakes, ...glass])
+  keepOnly(doc, buffer, [...heads, ...tails], mergePieces(leftovers))
+}
+
+// Matched primitives keep just the leftover triangles, or go if none are left. Vertices
+// stay as they are; prune() drops the unused ones later
+function keepOnly(doc, buffer, matches, leftovers) {
+  const rest = new Map(leftovers.map((p) => [p.prim, p.tris]))
+  for (const { node, mesh, prim } of matches) {
+    const tris = rest.get(prim)
+    if (!tris) {
+      mesh.removePrimitive(prim)
+      if (!mesh.listPrimitives().length) node.setMesh(null)
+      continue
+    }
+    const IndexArray = prim.getAttribute('POSITION').getCount() > 65535 ? Uint32Array : Uint16Array
+    prim.setIndices(doc.createAccessor().setType('SCALAR').setArray(new IndexArray(tris)).setBuffer(buffer))
+  }
 }

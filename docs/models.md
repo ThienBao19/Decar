@@ -45,7 +45,7 @@ screenshots as the `model-snapshots` artifact for review.
   "credit": { "author": "…", "license": "CC-BY-4.0", "source": "https://…" },
   "match": ["bmw m4 competition", "bmw m4"],
   "years": { "from": 2021 },
-  "parts": { "wheels": ["m8rim"], "brakes": ["caliper"] },
+  "parts": { "wheels": ["m8rim"], "brakes": ["caliper"], "glass": ["windows"] },
   "studio": {
     "lengthM": 4.79,
     "forward": "+z",
@@ -62,7 +62,7 @@ screenshots as the `model-snapshots` artifact for review.
    - `lengthM`: real body length in metres; the model is scaled to it.
    - `forward`: axis the nose points along in the file. Check it with the snapshot: the `front34` image must show the front.
    - Keys under `materials`, `paint.materials` and `lights` are case-insensitive substrings of glTF material names; `models:check` rejects keys that match nothing.
-   - `parts`: `{ "wheels": ["m8rim"], "brakes": ["caliper"] }`, material substrings of the wheel/tyre and brake geometry. Required with `studio`; see **Parts contract**.
+   - `parts`: `{ "wheels": ["m8rim"], "brakes": ["caliper"], "glass": ["windows"] }`, material substrings of the wheel/tyre, brake and window geometry. Required with `studio`; see **Parts contract**.
    - `textureFixes`: `[{ "material": "interior7", "rect": [0, 0, 1, 0.0625], "color": "#262628", "reason": "…" }]` paints a rectangle (`[left, top, right, bottom]`, 0..1) of a material's base colour texture before compression, for atlas regions the author left as a placeholder. Prefer fixing the source; use this when the source is a third-party download.
    - `budgetException`: `{ "maxTriangles": n, "reason": "…" }` when a model legitimately exceeds 250k triangles.
 4. Run `pnpm models:build`, then `pnpm models:check`.
@@ -78,11 +78,16 @@ parts without knowing anything about the source file:
 |---|---|---|
 | `wheel_FL`, `wheel_FR`, `wheel_RL`, `wheel_RR` | rim, tyre, hub | spin about the car's lateral axis; front pair also steers about the vertical axis |
 | `brake_FL` … `brake_RR` (when `parts.brakes` is set) | caliper, and disc if it shares the material | steers with its wheel, never spins |
+| `glass` | cabin windows (`parts.glass`, required) | none; lets a viewer tint or hide the glass |
+| `light_head_L`, `light_head_R` | the `studio.lights.head` materials, front half only | none; lets a viewer switch lights per side |
+| `light_tail_L`, `light_tail_R` | the `studio.lights.tail` materials, rear half only | none |
 
 - F/R and L/R are from the driver's seat: facing `studio.forward` with y up, left is up × forward.
-- Each node is a direct child of the scene, with a translation (the wheel centre) and no rotation or scale; vertices are relative to that centre. A brake uses its wheel's centre, so both steer about the same pivot.
+- Each node is a direct child of the scene, with a translation and no rotation or scale; vertices are relative to it. Wheels sit at the wheel centre, and a brake uses its wheel's centre so both steer about the same pivot. Glass and lights sit at the centre of their own geometry.
+- Materials keep their names, so `studio.materials`, `paint` and `lights` keep matching them. A light material used at both ends of a car (the M4's LEDs) only gives its front half to `light_head_*` and its rear half to `light_tail_*`; the rest stays where it was.
 - The build makes these nodes: it takes the primitives whose material matches `parts.wheels` / `parts.brakes`, sorts their triangles into the four corners around the model's centre, and moves them to new nodes. So a source with all four wheels in one mesh works as is; the material substrings must not match body panels.
-- `models:check` fails if a node is missing, not at its corner (usually a wrong `studio.forward`), has rotation or scale, or if the wheel diameter is outside 0.15–0.4 × the wheelbase.
+- `models:check` fails if a node is missing, not at its corner or side (usually a wrong `studio.forward`, or head and tail swapped in `studio.lights`), has rotation or scale, or if the wheel diameter is outside 0.15–0.4 × the wheelbase.
+- Changes to `scripts/models/parts.mjs` must bump `PARTS_VERSION` in `lib.mjs`; only models with `parts` rebuild.
 
 ## Realism checklist
 
