@@ -122,6 +122,19 @@ budget. Changes to `scripts/models/ar.mjs` must bump `AR_VERSION` in `lib.mjs`.
 The interior camera sits at a left-hand-drive driver's eye (a fraction of the body size,
 `EYE` in `components/viewer/studio/views.ts`); check it in the `interior` snapshot.
 
+## Delivery and caching
+
+The registry links every model, AR copy and environment as `/<dir>/<file>?v=<first 12 hex of the output hash>`.
+`apps/web/next.config.mjs` sends `Cache-Control: public, max-age=31536000, immutable` for `/models` and
+`/environments` URLs that carry `?v=`, so a returning visitor loads them from the browser cache with no request.
+A rebuilt file gets a new hash, a new URL, and is fetched once. A URL without `?v=` keeps the default
+`max-age=0`, so never link an asset by its bare path.
+
+Vercel already serves `apps/web/public` from its global CDN, so no separate host is needed today. To move the
+files to another CDN later, upload `apps/web/public/models` and `apps/web/public/environments` there with the
+same paths, allow CORS from the web app's origin, and set `NEXT_PUBLIC_ASSET_BASE_URL` (for example
+`https://assets.example.com`). Empty means the web app's own paths.
+
 ## Which vehicles show a model
 
 A vehicle shows a studio model when its make and model match an alias in `match` and its

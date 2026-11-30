@@ -6,14 +6,14 @@
         "license": "CC0-1.0",
         "source": "https://polyhaven.com/a/studio_small_09"
       },
-      "path": "/environments/studio-small-09.hdr",
+      "path": "/environments/studio-small-09.hdr?v=d4a8dd30eb6f",
       "title": "Studio Small 09"
     }
   },
   "generatedBy": "scripts/models/build.mjs — edit assets/*/ manifests, then run pnpm models:build",
   "models": {
     "bmw-m4-g82": {
-      "arPath": "/models/bmw-m4-g82.ar.glb",
+      "arPath": "/models/bmw-m4-g82.ar.glb?v=94c74f8163c4",
       "credit": {
         "author": "SRT Performance (TheRealSRT)",
         "license": "CC-BY-4.0",
@@ -23,7 +23,7 @@
         "bmw m4 competition",
         "bmw m4"
       ],
-      "path": "/models/bmw-m4-g82.glb",
+      "path": "/models/bmw-m4-g82.glb?v=bcc750f83f47",
       "studio": {
         "builder": {
           "livery": [
@@ -153,7 +153,7 @@
         "source": "scripts/gen_porsche911.py"
       },
       "match": [],
-      "path": "/models/porsche-911-992.glb",
+      "path": "/models/porsche-911-992.glb?v=39c24984f2ee",
       "studio": null,
       "title": "Porsche 911 (992) — generated",
       "years": null
@@ -169,7 +169,7 @@
         "porsche 911 gt3",
         "porsche 911"
       ],
-      "path": "/models/porsche-911-gt3.glb",
+      "path": "/models/porsche-911-gt3.glb?v=495330fa5ec3",
       "studio": null,
       "title": "Porsche 911 GT3",
       "years": null

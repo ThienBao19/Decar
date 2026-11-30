@@ -177,7 +177,13 @@ async function main() {
 
   const registry = existsSync(REGISTRY_FILE) ? await readFile(REGISTRY_FILE, 'utf8') : ''
   // Git on Windows may check text out with CRLF
-  if (registry.replaceAll(String.fromCharCode(13), '') !== renderRegistry(assets)) {
+  let expected = null
+  try {
+    expected = renderRegistry(assets, lock)
+  } catch (err) {
+    errors.push(err.message)
+  }
+  if (expected !== null && registry.replaceAll(String.fromCharCode(13), '') !== expected) {
     errors.push('apps/web/src/generated/model-registry.json is stale, run pnpm models:build')
   }
 

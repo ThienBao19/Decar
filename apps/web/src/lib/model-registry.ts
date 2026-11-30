@@ -53,12 +53,18 @@ export interface EnvironmentEntry {
   credit: Credit
 }
 
+// Set NEXT_PUBLIC_ASSET_BASE_URL to serve 3D assets from a CDN host (it must allow CORS);
+// empty means the web app's own /models and /environments
+export function assetUrl(publicPath: string, base = process.env.NEXT_PUBLIC_ASSET_BASE_URL ?? ''): string {
+  return `${base.replace(/\/+$/, '')}${publicPath}`
+}
+
 const MODELS: ModelEntry[] = Object.entries(registry.models as Record<string, Omit<ModelEntry, 'id'>>).map(
-  ([id, m]) => ({ id, ...m }),
+  ([id, m]) => ({ id, ...m, path: assetUrl(m.path), arPath: m.arPath === null ? null : assetUrl(m.arPath) }),
 )
 const ENVIRONMENTS: EnvironmentEntry[] = Object.entries(
   registry.environments as Record<string, Omit<EnvironmentEntry, 'id'>>,
-).map(([id, e]) => ({ id, ...e }))
+).map(([id, e]) => ({ id, ...e, path: assetUrl(e.path) }))
 
 export const STUDIO_ENVIRONMENT = ENVIRONMENTS.find((e) => e.id === 'studio-small-09') ?? null
 
