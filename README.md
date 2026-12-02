@@ -241,15 +241,7 @@ Vercel Hobby is for non-commercial use; move to Pro before charging customers.
 
 It relies on the parts contract (`wheel_*`, `brake_*`, `glass`, `light_*`, see `docs/models.md`) and `studio.builder` in `model.json`. `components/viewer/studio/apply-build.ts` re-applies a whole build from the model's loaded state on every change. The wheel library (`wheels.source` in the config) is `studio/wheel-swap.ts`: it puts a copy of each donor wheel, with its own materials, inside the car's `wheel_*` node, scaled to the stock tyre's height and turned to the car's nose, so it spins, steers and takes ride height and spacers like the stock wheel; `studio/donor-wheels.ts` loads each donor once per page for the builder and `/drive`.
 
-The **classic builder** (`/builder/classic`) is the original universal slot-based configurator with procedural bodies:
-
-- **6 base bodies** — Sedan · SUV/Crossover · Sports Coupe · Muscle · Truck · Electric Hatch
-- **Parts catalog** — Wheels (10 styles) · Aero kit (25 pieces) · Exhaust · Lights · Brakes
-- **Paint system** — RGB picker · OEM presets · Metallic/Matte/Carbon/Chrome/Vinyl finishes · Two-tone · Tint
-- **Tier gating** — OEM & aftermarket parts free; Premium & Legendary parts require Pro
-- **Save & share** — builds stored in `VehicleBuild`, shareable via URL
-- **Export** — GLB export free; PDF export Pro only
-- **Drive** — configured build drives directly into the simulator at `/drive`
+The original procedural builder (`/builder/classic`, six block bodies and a parts catalogue) was retired on 2026-12-02: no build had been saved with it, and `/builder/classic` now redirects to `/builder`. The API still accepts its config shape, so an old link shows a message instead of an error.
 
 ---
 

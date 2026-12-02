@@ -1,4 +1,4 @@
-import type { BuildConfig, CreateBuildRequest, UpdateBuildRequest, VehicleBuildDTO } from '@decar/shared'
+import type { CreateBuildRequest, UpdateBuildRequest, VehicleBuildDTO } from '@decar/shared'
 
 async function request<T>(url: string, init?: RequestInit): Promise<T> {
   const res = await fetch(url, { ...init, headers: { 'Content-Type': 'application/json', ...init?.headers } })
@@ -17,14 +17,4 @@ export const builderApi = {
   create: (p: CreateBuildRequest)              => request<VehicleBuildDTO>('/api/builds', { method: 'POST', body: JSON.stringify(p) }),
   update: (id: string, p: UpdateBuildRequest)  => request<VehicleBuildDTO>('/api/builds/' + id, { method: 'PATCH', body: JSON.stringify(p) }),
   remove: (id: string)                         => request<void>('/api/builds/' + id, { method: 'DELETE' }),
-
-  defaultConfig: (name = 'My Build'): CreateBuildRequest => ({
-    name,
-    config: {
-      name,
-      baseBodyCategory: 'sports',
-      parts: {},
-      paint: { bodyColor: 0xc0c0c8, finish: 'metallic', windowTint: 20 },
-    } satisfies BuildConfig,
-  }),
 }

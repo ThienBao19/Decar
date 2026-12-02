@@ -15,6 +15,10 @@ const nextConfig = {
   },
   // 3D assets are linked with ?v=<output hash> (scripts/models/lib.mjs), so a versioned
   // URL never changes content and browsers and the CDN can keep it for a year
+  // The procedural builder was retired for Builder 2.0
+  async redirects() {
+    return [{ source: '/builder/classic', destination: '/builder', permanent: true }]
+  },
   async headers() {
     const immutable = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }]
     const versioned = [{ type: 'query', key: 'v' }]

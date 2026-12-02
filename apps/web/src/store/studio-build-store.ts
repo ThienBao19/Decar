@@ -3,8 +3,7 @@ import { defaultStudioBuild, isStudioBuild, type StudioBuildConfig } from '@deca
 
 import { builderApi } from '@/lib/builder-api'
 
-// Builder 2.0 state: one build on a realistic studio model. The classic builder keeps its
-// own store (builder-store.ts) for procedural bodies.
+// Builder 2.0 state: one build on a realistic studio model.
 
 interface StudioBuildState {
   config: StudioBuildConfig
@@ -65,7 +64,7 @@ export const useStudioBuildStore = create<StudioBuildState>((set, get) => ({
 
   load: async (id) => {
     const dto = await builderApi.get(id)
-    // A classic build belongs to the procedural builder at /builder/classic
+    // A classic build came from the retired procedural builder; the page says it can't be opened
     if (!isStudioBuild(dto.config)) throw new Error('CLASSIC_BUILD')
     // Someone else's shared build: saving makes the viewer's own copy
     set({ config: dto.config, savedId: dto.isOwner ? dto.id : null, isDirty: false })
