@@ -26,7 +26,7 @@ apps/web/src/generated/model-registry.json  build output, read via lib/model-reg
 |---|---|
 | `pnpm models:build` | Rebuilds every model whose source or build config changed (always from `source.glb`), writes the lock and the registry. `--force` rebuilds all. |
 | `pnpm models:check` | Runs in CI. Fails on an invalid manifest, a disallowed license, output that doesn't match the lock (hand edits, forgotten rebuild), a stale registry, stray files, size/triangle budgets, or studio keys that match no material. |
-| `pnpm models:snapshot` | Renders each studio model from four camera presets into `artifacts/model-snapshots/index.html`. Needs the web app running (`SNAPSHOT_BASE_URL`, default `http://localhost:3000`). |
+| `pnpm models:snapshot` | Renders each studio model from five camera presets (four outside, the driver's seat) into `artifacts/model-snapshots/index.html`, loading each model once and reading the canvas directly (`window.__studioShowView` / `__studioCapture` in snapshot mode). Needs the web app running (`SNAPSHOT_BASE_URL`, default `http://localhost:3000`). |
 
 The **3D models** workflow runs `models:check` and `models:snapshot` on every
 pull request that touches models or the studio viewer, and attaches the

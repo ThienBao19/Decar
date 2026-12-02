@@ -28,12 +28,16 @@ async function main() {
   try {
     for (const id of targets) {
       await mkdir(path.join(OUT_DIR, id), { recursive: true })
-      for (const view of VIEWS) {
-        await page.goto(`${BASE_URL}/studio/${id}?snapshot=1&view=${view}`)
-        // Poll on a timer: rAF-based polling stalls while the page renders heavily
-        await page.waitForFunction(() => window.__studioReady === true, null, { timeout: 180_000, polling: 1000 })
+      // One load per model; later views switch the camera in place (window.__studioShowView)
+      await page.goto(`${BASE_URL}/studio/${id}?snapshot=1&view=${VIEWS[0]}`)
+      // Poll on a timer: rAF-based polling stalls while the page renders heavily
+      await page.waitForFunction(() => window.__studioReady === true, null, { timeout: 180_000, polling: 1000 })
+      for (const [index, view] of VIEWS.entries()) {
+        if (index > 0) await page.evaluate((next) => window.__studioShowView(next), view)
         const file = path.join(OUT_DIR, id, `${view}.png`)
-        await page.screenshot({ path: file, timeout: 120_000 })
+        // The canvas fills the page and snapshot mode shows no UI, so its pixels are the screenshot
+        const png = await page.evaluate(() => window.__studioCapture())
+        await writeFile(file, Buffer.from(png.slice(png.indexOf(',') + 1), 'base64'))
         rows.push({ id, view, src: `${id}/${view}.png` })
         console.log(`shot   ${id} ${view}`)
       }
