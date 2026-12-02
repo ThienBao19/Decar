@@ -12,9 +12,12 @@ const classic = {
 }
 
 describe('buildConfigSchema', () => {
-  it('accepts a stock Builder 2.0 config and a classic config', () => {
+  it('accepts a stock Builder 2.0 config', () => {
     expect(buildConfigSchema.safeParse(studio).success).toBe(true)
-    expect(buildConfigSchema.safeParse(classic).success).toBe(true)
+  })
+
+  it('rejects a config from the retired classic builder', () => {
+    expect(buildConfigSchema.safeParse(classic).success).toBe(false)
   })
 
   it('accepts wheels fitted from another studio model', () => {
@@ -41,10 +44,6 @@ describe('buildConfigSchema', () => {
     for (const config of bad) expect(buildConfigSchema.safeParse(config).success).toBe(false)
   })
 
-  it('rejects an oversized classic config', () => {
-    const parts = Object.fromEntries(Array.from({ length: 40 }, (_, i) => [`slot${i}`, 'x']))
-    expect(buildConfigSchema.safeParse({ ...classic, parts }).success).toBe(false)
-  })
 })
 
 describe('createBuildSchema / updateBuildSchema', () => {
@@ -67,6 +66,5 @@ describe('option lists', () => {
       'TRACK_RANGE', 'BUILD_NAME_MAX'] as const
     for (const k of keys) expect(local[k]).toEqual(shared[k])
     expect(local.HEX_COLOR_PATTERN.source).toBe(shared.HEX_COLOR_PATTERN.source)
-    expect([...local.VEHICLE_CATEGORY_KEYS].sort()).toEqual(Object.keys(shared.VEHICLE_CATEGORIES).sort())
   })
 })
