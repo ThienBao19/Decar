@@ -3,10 +3,9 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
 import { Sky } from 'three/examples/jsm/objects/Sky.js'
 
-import type { StudioBuildConfig, VehicleCategory } from '@decar/shared'
+import type { StudioBuildConfig } from '@decar/shared'
 import { getModel, type ModelEntry } from '@/lib/model-registry'
 
-import { loadBody } from '../bodies'
 import { ExhaustEffect } from '../porsche911/exhaust-effect'
 import { TireSparks } from '../tire-sparks'
 import { fitCar, prepareCar } from '../studio/car'
@@ -90,15 +89,10 @@ function createSun(): THREE.DirectionalLight {
   return sun
 }
 
-// A registry model with a studio config, or a builder body (procedural, from /builder)
+// A registry model with a studio config, or a Builder 2.0 build: its studio model with the build applied
 export type DriveSource =
   | { kind: 'model'; entry: ModelEntry }
-  | { kind: 'body'; category: VehicleCategory; color?: number }
-  // A Builder 2.0 build: its studio model with the build applied
   | { kind: 'build'; config: StudioBuildConfig }
-
-// Builder bodies have no real length; drive them at a typical car's
-const BODY_LENGTH_M = 4.5
 
 export interface Rig {
   renderer: THREE.WebGLRenderer
@@ -181,18 +175,6 @@ function addModel(
   })
 }
 
-function addBody(car: THREE.Group, category: VehicleCategory, color: number | undefined, isDisposed: () => boolean) {
-  return loadBody(category).then((mod) => {
-    if (isDisposed()) return
-    const body = mod.buildBody(color)
-    body.traverse((obj) => { obj.castShadow = true })
-    fitCar(body, BODY_LENGTH_M)
-    car.add(body)
-    // applyToCarGroup spins wheels listed on the group it moves
-    car.userData['wheels'] = body.userData['wheels'] as unknown
-  })
-}
-
 export function buildRig(el: HTMLDivElement, source: DriveSource, onError: () => void): Rig {
   const renderer = createRenderer(el)
   const scene = new THREE.Scene()
@@ -214,12 +196,10 @@ export function buildRig(el: HTMLDivElement, source: DriveSource, onError: () =>
 
   const disposed = () => isDisposed
   const setWheels = (rig: WheelRig | null) => { wheels = rig }
-  const buildEntry = source.kind === 'build' ? getModel(source.config.modelId) : null
-  const loading = source.kind === 'model'
-    ? addModel(car, source.entry, disposed, setWheels)
-    : source.kind === 'build'
-      ? buildEntry ? addModel(car, buildEntry, disposed, setWheels, source.config) : Promise.reject(new Error('unknown model'))
-      : addBody(car, source.category, source.color, disposed)
+  const entry = source.kind === 'build' ? getModel(source.config.modelId) : source.entry
+  const loading = entry
+    ? addModel(car, entry, disposed, setWheels, source.kind === 'build' ? source.config : undefined)
+    : Promise.reject(new Error('unknown model'))
   loading.catch(onError)
 
   const sunOffset = sunDirection().multiplyScalar(30)

@@ -38,8 +38,9 @@ export default function StudioBuilderPage() {
         if (ownId) setShareUrl(`${window.location.origin}/builder?id=${ownId}`)
       })
       .catch((err: unknown) => {
-        if (err instanceof Error && err.message === 'CLASSIC_BUILD') return router.replace(`/builder/classic?id=${encodeURIComponent(id)}`)
-        setLoadError('Could not load this build. It may be private or deleted.')
+        setLoadError(err instanceof Error && err.message === 'CLASSIC_BUILD'
+          ? 'This build was made in the retired classic builder and can no longer be opened.'
+          : 'Could not load this build. It may be private or deleted.')
       })
   }, [load, router])
 
@@ -85,7 +86,7 @@ export default function StudioBuilderPage() {
             className={`${BTN} border-[#3a3a3a] bg-[#161616] text-[#e5e5e5] hover:border-[#555] disabled:cursor-not-allowed disabled:text-[#555]`}>
             {isSaving ? 'Saving…' : savedId ? 'Update' : 'Save'}
           </button>
-          <button type="button" onClick={() => router.push('/drive?build=studio')}
+          <button type="button" onClick={() => router.push('/drive')}
             className={`${BTN} border-[#ff4400]/40 bg-[#ff4400]/10 text-[#ff6a1a] hover:bg-[#ff4400]/20`}>
             Drive It →
           </button>
