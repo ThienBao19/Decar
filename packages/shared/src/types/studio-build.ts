@@ -29,7 +29,9 @@ export interface StudioBuildConfig {
   // Asset id of a studio model, e.g. "bmw-m4-g82"
   modelId: string
   paint: { color: string; finish: StudioPaintFinish; livery: boolean }
-  wheels: { finish: StudioWheelFinish }
+  // source: id of another studio model whose wheels are fitted (the wheel library);
+  // absent means the car's own wheels
+  wheels: { finish: StudioWheelFinish; source?: string }
   calipers: string
   glassTint: number
   lights: StudioLightTint

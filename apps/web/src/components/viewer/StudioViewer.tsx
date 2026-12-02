@@ -10,7 +10,9 @@ import type { StudioBuildConfig } from '@decar/shared'
 import { STUDIO_ENVIRONMENT, type ModelEntry, type StudioConfig } from '@/lib/model-registry'
 
 import { axleFor } from './drive-map/wheel-rig'
-import { applyBuild, collectBuildHandles, type BuildHandles } from './studio/apply-build'
+import { applyBuild, collectBuildHandles, withWheelRims, type BuildHandles } from './studio/apply-build'
+import { loadWheelDonor, wheelDonor } from './studio/donor-wheels'
+import { fitWheels, type FittedWheels } from './studio/wheel-swap'
 
 import { fitCar, prepareCar, setLights, setPaint, type CarHandles } from './studio/car'
 import {
@@ -40,6 +42,9 @@ interface Rig {
   renderer: THREE.WebGLRenderer
   // Builder 2.0 only
   build: BuildHandles | null
+  car: THREE.Object3D
+  // Wheel library: the fitted wheels and the model they came from (null: the car's own)
+  wheels: { source: string | null; fitted: FittedWheels | null }
   camera: THREE.PerspectiveCamera
   controls: OrbitControls
   handles: CarHandles
@@ -102,6 +107,8 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
   const [view, setView] = useState<ViewName>(initialView)
   const [paint, setPaintState] = useState<string | null>(null)
   const [isLightsOn, setLightsOn] = useState(false)
+  // Bumped when fitted wheels change, so the build is applied to them
+  const [wheelsVersion, setWheelsVersion] = useState(0)
   const studio = model.studio
 
   useEffect(() => {
@@ -145,7 +152,10 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
       applyLimits(controls, initialView, false)
       if (initialView === 'interior') controls.autoRotate = false
       const buildHandles = isBuilder ? collectBuildHandles(car, studio, axleFor(studio.forward)) : null
-      rigRef.current = { renderer, build: buildHandles, camera, controls, handles: { ...handles, size }, studio, goal: null, view: initialView }
+      rigRef.current = {
+        renderer, build: buildHandles, car, wheels: { source: null, fitted: null },
+        camera, controls, handles: { ...handles, size }, studio, goal: null, view: initialView,
+      }
       setStatus('ready')
     }
     setup().catch(() => !isDisposed && setStatus('error'))
@@ -243,6 +253,28 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [model.path, studio, isSnapshot, initialView])
 
+  // Wheel library: fit another model's wheels, or put the car's own back
+  const donor = wheelDonor(build?.wheels.source, model.id)
+  const donorId = donor?.id ?? null
+  useEffect(() => {
+    const rig = rigRef.current
+    if (!rig?.build || status !== 'ready' || rig.wheels.source === donorId) return
+    let isStale = false
+    const loading = donor ? loadWheelDonor(donor, loadCar) : Promise.resolve(null)
+    loading
+      .then((scene) => {
+        if (isStale || !rig.build || !studio) return
+        rig.wheels.fitted?.undo()
+        const fitted = scene && donor?.studio ? fitWheels(rig.car, scene, { target: studio.forward, donor: donor.studio.forward }) : null
+        rig.build = withWheelRims(rig.build, fitted?.roots ?? null, donor?.studio?.builder?.rims)
+        rig.wheels = { source: donorId, fitted }
+        setWheelsVersion((v) => v + 1)
+      })
+      // A donor that fails to load leaves the car on its own wheels
+      .catch(() => undefined)
+    return () => { isStale = true }
+  }, [donor, donorId, status, studio])
+
   // Re-apply the whole build on every change; applyBuild starts from the loaded state
   useEffect(() => {
     const rig = rigRef.current
@@ -251,7 +283,7 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
     if (isLightsOn) setLights(rig.handles, true, rig.build.headColor)
     // The body may have moved, so the one-off shadow map is stale
     rig.renderer.shadowMap.needsUpdate = true
-  }, [build, status, isLightsOn])
+  }, [build, status, isLightsOn, wheelsVersion])
 
   const handleView = useCallback((next: ViewName) => {
     const rig = rigRef.current

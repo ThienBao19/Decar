@@ -18,6 +18,7 @@ interface StudioBuildState {
   updatePaint: (patch: Partial<StudioBuildConfig['paint']>) => void
   reset: (modelId: string, paintColor: string) => void
   // Another studio car: takes that car's stock paint colour, keeps every other choice
+  // (wheels fitted from that same car become its own)
   changeBody: (modelId: string, paintColor: string) => void
   save: () => Promise<string>
   load: (id: string) => Promise<void>
@@ -41,7 +42,12 @@ export const useStudioBuildStore = create<StudioBuildState>((set, get) => ({
     set((s) => ({ config: { ...defaultStudioBuild(modelId, paintColor), name: s.config.name }, isDirty: true })),
 
   changeBody: (modelId, paintColor) =>
-    set((s) => ({ config: { ...s.config, modelId, paint: { ...s.config.paint, color: paintColor } }, isDirty: true })),
+    set((s) => {
+      // Wheels fitted from the new car are simply its own wheels
+      const { source, ...ownWheels } = s.config.wheels
+      const wheels = source === modelId ? ownWheels : s.config.wheels
+      return { config: { ...s.config, modelId, wheels, paint: { ...s.config.paint, color: paintColor } }, isDirty: true }
+    }),
 
   save: async () => {
     set({ isSaving: true, saveError: null })

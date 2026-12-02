@@ -3,7 +3,7 @@
 import { useShallow } from 'zustand/react/shallow'
 import { GLASS_TINT_RANGE, LIGHT_TINTS, PAINT_FINISHES, RIDE_HEIGHT_RANGE, TRACK_RANGE, WHEEL_FINISHES } from '@decar/shared'
 
-import { listStudioModels, type ModelEntry } from '@/lib/model-registry'
+import { getModel, listStudioModels, type ModelEntry } from '@/lib/model-registry'
 import { useStudioBuildStore } from '@/store/studio-build-store'
 
 const CALIPER_COLORS = [
@@ -71,6 +71,24 @@ function BodyPicker({ modelId, onPick }: { modelId: string; onPick: (m: ModelEnt
   )
 }
 
+// The wheel library: the car's own wheels, or any other studio model's, fitted to its tyre size
+function WheelPicker({ model, source, onPick }: { model: ModelEntry; source: string | undefined; onPick: (source?: string) => void }) {
+  const donors = listStudioModels().filter((m) => m.id !== model.id)
+  return (
+    <div className="grid grid-cols-1 gap-1.5">
+      <button type="button" onClick={() => onPick()} aria-pressed={!source} className={`${chip(!source)} text-left`}>
+        Stock wheels
+      </button>
+      {donors.map((m) => (
+        <button key={m.id} type="button" onClick={() => onPick(m.id)} aria-pressed={source === m.id}
+          className={`${chip(source === m.id)} text-left`}>
+          Wheels from {m.title}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 // Controls a body cannot show (no livery, rims or separate calipers in its model) are hidden
 export function StudioBuildPanel({ model }: { model: ModelEntry }) {
   const { config, update, updatePaint: paint, changeBody } = useStudioBuildStore(
@@ -78,7 +96,11 @@ export function StudioBuildPanel({ model }: { model: ModelEntry }) {
   )
   const presets = model.studio?.paint?.presets ?? []
   const hasLivery = Boolean(model.studio?.builder?.livery?.length)
-  const hasRims = Boolean(model.studio?.builder?.rims?.length)
+  // The finish goes to the rims of the wheels on the car: fitted from another model, or its own
+  const wheelModel = (config.wheels.source && getModel(config.wheels.source)) || model
+  const hasRims = Boolean(wheelModel.studio?.builder?.rims?.length)
+  const pickWheels = (source?: string) =>
+    update({ wheels: source ? { ...config.wheels, source } : { finish: config.wheels.finish } })
 
   return (
     <div className="h-full overflow-y-auto">
@@ -101,15 +123,19 @@ export function StudioBuildPanel({ model }: { model: ModelEntry }) {
         )}
       </Section>
 
-      {hasRims && <Section title="Wheels">
-        <div className="flex flex-wrap gap-1.5">
-          {WHEEL_FINISHES.map((f) => (
-            <button key={f} type="button" className={chip(config.wheels.finish === f)} onClick={() => update({ wheels: { finish: f } })}>
-              {f === 'oem' ? 'Stock' : label(f)}
-            </button>
-          ))}
-        </div>
-      </Section>}
+      <Section title="Wheels">
+        <WheelPicker model={model} source={config.wheels.source} onPick={pickWheels} />
+        {hasRims && (
+          <div className="flex flex-wrap gap-1.5">
+            {WHEEL_FINISHES.map((f) => (
+              <button key={f} type="button" className={chip(config.wheels.finish === f)}
+                onClick={() => update({ wheels: { ...config.wheels, finish: f } })}>
+                {f === 'oem' ? 'Stock finish' : label(f)}
+              </button>
+            ))}
+          </div>
+        )}
+      </Section>
 
       {model.hasBrakes && (
         <Section title="Brake calipers">

@@ -17,6 +17,17 @@ describe('buildConfigSchema', () => {
     expect(buildConfigSchema.safeParse(classic).success).toBe(true)
   })
 
+  it('accepts wheels fitted from another studio model', () => {
+    const config = { ...studio, wheels: { finish: 'bronze', source: 'bmw-m3-e30' } }
+    expect(buildConfigSchema.safeParse(config).success).toBe(true)
+  })
+
+  it('rejects a wheel source that is not a model id', () => {
+    for (const source of ['../m3', 'BMW M3', '', 'x'.repeat(65)]) {
+      expect(buildConfigSchema.safeParse({ ...studio, wheels: { finish: 'oem', source } }).success).toBe(false)
+    }
+  })
+
   it('rejects values outside the offered options', () => {
     const bad = [
       { ...studio, paint: { ...studio.paint, finish: 'glitter' } },

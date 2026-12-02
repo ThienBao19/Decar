@@ -88,6 +88,7 @@ parts without knowing anything about the source file:
 - The build makes these nodes: it takes the primitives whose material matches `parts.wheels` / `parts.brakes`, sorts their triangles into the four corners around the model's centre, and moves them to new nodes. So a source with all four wheels in one mesh works as is; the material substrings must not match body panels.
 - `models:check` fails if a node is missing, not at its corner or side (usually a wrong `studio.forward`, or head and tail swapped in `studio.lights`), has rotation or scale, or if the wheel diameter is outside 0.15–0.4 × the wheelbase.
 - Changes to `scripts/models/parts.mjs` must bump `PARTS_VERSION` in `lib.mjs`; only models with `parts` rebuild.
+- The builder's wheel library fits one model's `wheel_*` nodes into another's, scaled by tyre height. So every corner must hold the whole wheel (rim and tyre, disc too if it should spin) centred on its axle; a model with `studio.builder.rims` also gets the rim finish on its wheels when they are fitted to another car.
 
 ## Realism checklist
 

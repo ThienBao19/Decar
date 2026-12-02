@@ -11,7 +11,9 @@ import { ExhaustEffect } from '../porsche911/exhaust-effect'
 import { TireSparks } from '../tire-sparks'
 import { fitCar, prepareCar } from '../studio/car'
 import { disposeScene } from '../studio/stage'
-import { applyBuild, collectBuildHandles } from '../studio/apply-build'
+import { applyBuild, collectBuildHandles, withWheelRims } from '../studio/apply-build'
+import { loadWheelDonor, wheelDonor } from '../studio/donor-wheels'
+import { fitWheels } from '../studio/wheel-swap'
 import { axleFor, findWheelRig, updateWheelRig, yawToFaceZ, type WheelRig } from './wheel-rig'
 
 const DRACO_CDN = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/'
@@ -134,30 +136,42 @@ function skyEnvironment(renderer: THREE.WebGLRenderer): THREE.Texture {
   return env
 }
 
-async function loadCar(entry: ModelEntry): Promise<THREE.Object3D> {
+async function loadScene(path: string): Promise<THREE.Object3D> {
   const draco = new DRACOLoader()
   draco.setDecoderPath(DRACO_CDN)
   const loader = new GLTFLoader()
   loader.setDRACOLoader(draco)
   try {
-    return (await loader.loadAsync(entry.path)).scene
+    return (await loader.loadAsync(path)).scene
   } finally {
     draco.dispose()
   }
 }
+
+const loadCar = (entry: ModelEntry) => loadScene(entry.path)
 
 function addModel(
   car: THREE.Group, entry: ModelEntry, isDisposed: () => boolean, onWheels: (rig: WheelRig | null) => void, build?: StudioBuildConfig,
 ) {
   const studio = entry.studio
   if (!studio) throw new Error(`${entry.id} has no studio config`)
-  return loadCar(entry).then((model) => {
+  const donor = wheelDonor(build?.wheels.source, entry.id)
+  // A donor that fails to load leaves the car on its own wheels
+  const donorScene = donor ? loadWheelDonor(donor, loadScene).catch(() => null) : Promise.resolve(null)
+  return Promise.all([loadCar(entry), donorScene]).then(([model, wheelScene]) => {
     if (isDisposed()) return
     prepareCar(model, studio)
     // Fit before turning: fitCar recentres in its parent's frame
     fitCar(model, studio.lengthM)
     // Before the wheel rig reads wheel positions, so spacers move the spin pivots too
-    if (build) applyBuild(collectBuildHandles(model, studio, axleFor(studio.forward)), build)
+    if (build) {
+      let handles = collectBuildHandles(model, studio, axleFor(studio.forward))
+      if (wheelScene && donor?.studio) {
+        const fitted = fitWheels(model, wheelScene, { target: studio.forward, donor: donor.studio.forward })
+        handles = withWheelRims(handles, fitted.roots, donor.studio.builder?.rims)
+      }
+      applyBuild(handles, build)
+    }
     const turned = new THREE.Group()
     turned.rotation.y = yawToFaceZ(studio.forward)
     turned.add(model)
