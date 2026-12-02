@@ -12,6 +12,98 @@
   },
   "generatedBy": "scripts/models/build.mjs — edit assets/*/ manifests, then run pnpm models:build",
   "models": {
+    "bmw-m3-e30": {
+      "arPath": "/models/bmw-m3-e30.ar.glb?v=e0b5712f7b2a",
+      "credit": {
+        "author": "Martin Trafas (TinoD2)",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422"
+      },
+      "hasBrakes": true,
+      "match": [
+        "bmw m3"
+      ],
+      "path": "/models/bmw-m3-e30.glb?v=3fd9565ea3a9",
+      "studio": {
+        "builder": {
+          "rims": [
+            "e30_m3_rim"
+          ]
+        },
+        "forward": "+z",
+        "lengthM": 4.345,
+        "lights": {
+          "head": [
+            "headlight_reflector"
+          ],
+          "tail": [
+            "taillight_reflector"
+          ]
+        },
+        "materials": {
+          "e30_m3_chrome": {
+            "color": "#d8d8d8",
+            "metalness": 1,
+            "roughness": 0.12
+          },
+          "e30_m3_paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.04,
+            "metalness": 0.1,
+            "roughness": 0.3
+          },
+          "e30_m3_rim": {
+            "metalness": 0.85,
+            "roughness": 0.3
+          },
+          "e30_m3_tire": {
+            "metalness": 0,
+            "roughness": 0.9
+          },
+          "e30_m3_windows": {
+            "metalness": 0,
+            "opacity": 0.35,
+            "roughness": 0.02
+          }
+        },
+        "paint": {
+          "materials": [
+            "e30_m3_paint"
+          ],
+          "presets": [
+            {
+              "hex": "#efeee8",
+              "name": "Alpine White II"
+            },
+            {
+              "hex": "#a3141c",
+              "name": "Henna Red"
+            },
+            {
+              "hex": "#15161a",
+              "name": "Diamond Black"
+            },
+            {
+              "hex": "#b5a79f",
+              "name": "Salmon Silver"
+            },
+            {
+              "hex": "#283a62",
+              "name": "Macao Blue"
+            },
+            {
+              "hex": "#c3161c",
+              "name": "Brilliant Red"
+            }
+          ]
+        }
+      },
+      "title": "BMW M3 (E30)",
+      "years": {
+        "from": 1986,
+        "to": 1991
+      }
+    },
     "bmw-m4-g82": {
       "arPath": "/models/bmw-m4-g82.ar.glb?v=94c74f8163c4",
       "credit": {
@@ -19,6 +111,7 @@
         "license": "CC-BY-4.0",
         "source": "https://sketchfab.com/3d-models/bmw-m4-competition-m-package-5c0a2dafb1ad408d9fc9eeef9aee531b"
       },
+      "hasBrakes": true,
       "match": [
         "bmw m4 competition",
         "bmw m4"
@@ -145,6 +238,172 @@
         "from": 2021
       }
     },
+    "mazda-rx7-fd": {
+      "arPath": "/models/mazda-rx7-fd.ar.glb?v=0aed0e814fcc",
+      "credit": {
+        "author": "wallon (realwallon)",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/mazda-rx-7-45cb02e634ed477a9a04bb19813443f2"
+      },
+      "hasBrakes": false,
+      "match": [
+        "mazda rx-7",
+        "mazda rx7"
+      ],
+      "path": "/models/mazda-rx7-fd.glb?v=fe4460c6606c",
+      "studio": {
+        "forward": "+z",
+        "lengthM": 4.295,
+        "lights": {
+          "head": [
+            "headlight_textures"
+          ],
+          "tail": [
+            "headlight_textures"
+          ]
+        },
+        "materials": {
+          "car_body": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.04,
+            "metalness": 0.1,
+            "roughness": 0.3
+          },
+          "chrome_parts": {
+            "color": "#d8d8d8",
+            "metalness": 1,
+            "roughness": 0.12
+          },
+          "glasswindow": {
+            "metalness": 0,
+            "opacity": 0.35,
+            "roughness": 0.02
+          }
+        },
+        "paint": {
+          "materials": [
+            "car_body"
+          ],
+          "presets": [
+            {
+              "hex": "#b0121d",
+              "name": "Vintage Red"
+            },
+            {
+              "hex": "#f1c200",
+              "name": "Competition Yellow Mica"
+            },
+            {
+              "hex": "#0b0b0d",
+              "name": "Brilliant Black"
+            },
+            {
+              "hex": "#eeeee9",
+              "name": "Chaste White"
+            },
+            {
+              "hex": "#1f3e72",
+              "name": "Montego Blue Mica"
+            },
+            {
+              "hex": "#a6a8aa",
+              "name": "Silver Stone Metallic"
+            }
+          ]
+        }
+      },
+      "title": "Mazda RX-7 (FD)",
+      "years": {
+        "from": 1992,
+        "to": 2002
+      }
+    },
+    "nissan-skyline-c110": {
+      "arPath": "/models/nissan-skyline-c110.ar.glb?v=7ad7c555f1fa",
+      "credit": {
+        "author": "Martin Trafas (TinoD2)",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/nissan-skyline-gt-r-c110-kenmeri-73-1a950b81ee274a0eb8014bd84ba047f5"
+      },
+      "hasBrakes": true,
+      "match": [
+        "nissan skyline gt-r",
+        "nissan skyline"
+      ],
+      "path": "/models/nissan-skyline-c110.glb?v=f84573076c48",
+      "studio": {
+        "builder": {
+          "rims": [
+            "primary_color"
+          ]
+        },
+        "forward": "-z",
+        "lengthM": 4.46,
+        "lights": {
+          "head": [
+            "lights"
+          ],
+          "tail": [
+            "lights"
+          ]
+        },
+        "materials": {
+          "chrome": {
+            "color": "#d8d8d8",
+            "metalness": 1,
+            "roughness": 0.12
+          },
+          "lampcover": {
+            "metalness": 0,
+            "opacity": 0.3,
+            "roughness": 0.02
+          },
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.04,
+            "metalness": 0.1,
+            "roughness": 0.3
+          },
+          "windows": {
+            "metalness": 0,
+            "opacity": 0.35,
+            "roughness": 0.02
+          }
+        },
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#b3b5b7",
+              "name": "Silver Metallic"
+            },
+            {
+              "hex": "#9d1b1f",
+              "name": "Red"
+            },
+            {
+              "hex": "#ebeae4",
+              "name": "White"
+            },
+            {
+              "hex": "#24402f",
+              "name": "Dark Green Metallic"
+            },
+            {
+              "hex": "#111214",
+              "name": "Black"
+            }
+          ]
+        }
+      },
+      "title": "Nissan Skyline GT-R (C110 ‘Kenmeri’)",
+      "years": {
+        "from": 1972,
+        "to": 1977
+      }
+    },
     "porsche-911-992": {
       "arPath": null,
       "credit": {
@@ -152,6 +411,7 @@
         "license": "Proprietary",
         "source": "scripts/gen_porsche911.py"
       },
+      "hasBrakes": false,
       "match": [],
       "path": "/models/porsche-911-992.glb?v=39c24984f2ee",
       "studio": null,
@@ -165,6 +425,7 @@
         "license": "Proprietary",
         "source": "apps/web/scripts/build-porsche911.py"
       },
+      "hasBrakes": false,
       "match": [
         "porsche 911 gt3",
         "porsche 911"

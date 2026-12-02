@@ -71,6 +71,18 @@ describe('model-registry', () => {
   })
 
   it('lists only studio models', () => {
-    expect(listStudioModels().map((m) => m.id)).toEqual(['bmw-m4-g82'])
+    expect(listStudioModels().map((m) => m.id)).toEqual(['bmw-m3-e30', 'bmw-m4-g82', 'mazda-rx7-fd', 'nissan-skyline-c110'])
+  })
+
+  it('returns a classic body only for its own years, never for a current car of the same name', () => {
+    expect(getStudioModel('BMW', 'M3', 1988)?.id).toBe('bmw-m3-e30')
+    expect(getStudioModel('BMW', 'M3', 2024)).toBeNull()
+    expect(getStudioModel('Mazda', 'RX-7', 1995)?.id).toBe('mazda-rx7-fd')
+    expect(getStudioModel('Nissan', 'Skyline GT-R', 1973)?.id).toBe('nissan-skyline-c110')
+    expect(getStudioModel('Nissan', 'GT-R', 2024)).toBeNull()
+  })
+
+  it('returns whether a model has separate brakes for caliper colours', () => {
+    expect(listStudioModels().filter((m) => m.hasBrakes).map((m) => m.id)).toEqual(['bmw-m3-e30', 'bmw-m4-g82', 'nissan-skyline-c110'])
   })
 })

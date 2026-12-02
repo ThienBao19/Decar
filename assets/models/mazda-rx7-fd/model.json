@@ -1,0 +1,86 @@
+{
+  "id": "mazda-rx7-fd",
+  "title": "Mazda RX-7 (FD)",
+  "credit": {
+    "author": "wallon (realwallon)",
+    "license": "CC-BY-4.0",
+    "source": "https://sketchfab.com/3d-models/mazda-rx-7-45cb02e634ed477a9a04bb19813443f2"
+  },
+  "match": [
+    "mazda rx-7",
+    "mazda rx7"
+  ],
+  "years": {
+    "from": 1992,
+    "to": 2002
+  },
+  "parts": {
+    "wheels": [
+      "wheel"
+    ],
+    "glass": [
+      "glasswindow"
+    ]
+  },
+  "studio": {
+    "lengthM": 4.295,
+    "forward": "+z",
+    "materials": {
+      "car_body": {
+        "metalness": 0.1,
+        "roughness": 0.3,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.04
+      },
+      "glasswindow": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.35
+      },
+      "chrome_parts": {
+        "color": "#d8d8d8",
+        "metalness": 1,
+        "roughness": 0.12
+      }
+    },
+    "paint": {
+      "materials": [
+        "car_body"
+      ],
+      "presets": [
+        {
+          "name": "Vintage Red",
+          "hex": "#b0121d"
+        },
+        {
+          "name": "Competition Yellow Mica",
+          "hex": "#f1c200"
+        },
+        {
+          "name": "Brilliant Black",
+          "hex": "#0b0b0d"
+        },
+        {
+          "name": "Chaste White",
+          "hex": "#eeeee9"
+        },
+        {
+          "name": "Montego Blue Mica",
+          "hex": "#1f3e72"
+        },
+        {
+          "name": "Silver Stone Metallic",
+          "hex": "#a6a8aa"
+        }
+      ]
+    },
+    "lights": {
+      "head": [
+        "headlight_textures"
+      ],
+      "tail": [
+        "headlight_textures"
+      ]
+    }
+  }
+}

@@ -33,7 +33,9 @@ describe('buildCoverage', () => {
     const { usage } = buildCoverage([
       v('BMW', 'M4', 2024), v('BMW', 'M4', 2015, { assetId: 'bmw-m4-g82' }), v('BMW', 'M4', 2023, { assetId: null }),
     ])
-    expect(usage).toHaveLength(1)
-    expect(usage[0]).toMatchObject({ automatic: 1, assigned: 1 })
+    // One row per studio model, used or not
+    const m4 = usage.find((u) => u.entry.id === 'bmw-m4-g82')
+    expect(m4).toMatchObject({ automatic: 1, assigned: 1 })
+    expect(usage.filter((u) => u.entry.id !== 'bmw-m4-g82').every((u) => u.automatic === 0 && u.assigned === 0)).toBe(true)
   })
 })

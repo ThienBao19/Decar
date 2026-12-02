@@ -230,8 +230,9 @@ Vercel Hobby is for non-commercial use; move to Pro before charging customers.
 
 ## Vehicle Builder
 
-**Builder 2.0** (`/builder`) customises a realistic studio model (today the BMW M4 G82) in the same studio as the vehicle pages:
+**Builder 2.0** (`/builder`) customises a realistic studio model in the same studio as the vehicle pages:
 
+- **Body:** any studio model: BMW M4 (G82), BMW M3 (E30), Mazda RX-7 (FD), Nissan Skyline GT-R (C110). Switching keeps every choice except the paint colour, which becomes the new car's stock colour; controls a body's model can't show (livery, rim finish, calipers) are hidden for it
 - **Paint:** any colour, gloss / metallic / pearl / satin / matte / chrome, livery stripes on or off
 - **Wheels:** rim finish (stock, gloss or satin black, silver, gunmetal, bronze, chrome); brake caliper colour
 - **Glass and lights:** window tint, head-light colour

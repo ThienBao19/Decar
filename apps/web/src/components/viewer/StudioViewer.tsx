@@ -107,6 +107,9 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
   useEffect(() => {
     const el = mountRef.current
     if (!el || !studio) return
+    // A new car (the builder's body picker) loads from scratch; going back through 'loading'
+    // makes the build effect run again once it is 'ready'
+    setStatus('loading')
     let isDisposed = false
     let isVisible = true
     let frame = 0

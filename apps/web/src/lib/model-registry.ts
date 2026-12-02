@@ -44,6 +44,8 @@ export interface ModelEntry {
   // Model years this generation covers; no `to` means still in production
   years: { from: number; to?: number } | null
   studio: StudioConfig | null
+  // Separate brake_* nodes (parts.brakes), so the builder can recolour calipers
+  hasBrakes: boolean
 }
 
 export interface EnvironmentEntry {

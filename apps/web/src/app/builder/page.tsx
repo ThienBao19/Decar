@@ -94,7 +94,7 @@ export default function StudioBuilderPage() {
 
       <div className="flex flex-1 flex-col-reverse overflow-hidden md:flex-row">
         <aside className="h-[45%] shrink-0 border-t border-[#1e1e1e] bg-[#0c0c0c] md:h-auto md:w-80 md:border-r md:border-t-0">
-          <StudioBuildPanel presets={studio.paint?.presets ?? []} />
+          <StudioBuildPanel model={model} />
         </aside>
         <section className="relative min-h-0 flex-1">
           <StudioViewer model={model} title={config.name} build={config} />

@@ -1,0 +1,104 @@
+{
+  "id": "bmw-m3-e30",
+  "title": "BMW M3 (E30)",
+  "credit": {
+    "author": "Martin Trafas (TinoD2)",
+    "license": "CC-BY-4.0",
+    "source": "https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422"
+  },
+  "match": [
+    "bmw m3"
+  ],
+  "years": {
+    "from": 1986,
+    "to": 1991
+  },
+  "parts": {
+    "wheels": [
+      "e30_m3_rim",
+      "e30_m3_tire",
+      "brake_disc"
+    ],
+    "brakes": [
+      "brembo",
+      "logo_plane"
+    ],
+    "glass": [
+      "e30_m3_windows"
+    ]
+  },
+  "studio": {
+    "lengthM": 4.345,
+    "forward": "+z",
+    "materials": {
+      "e30_m3_paint": {
+        "metalness": 0.1,
+        "roughness": 0.3,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.04
+      },
+      "e30_m3_windows": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.35
+      },
+      "e30_m3_chrome": {
+        "color": "#d8d8d8",
+        "metalness": 1,
+        "roughness": 0.12
+      },
+      "e30_m3_rim": {
+        "metalness": 0.85,
+        "roughness": 0.3
+      },
+      "e30_m3_tire": {
+        "roughness": 0.9,
+        "metalness": 0
+      }
+    },
+    "paint": {
+      "materials": [
+        "e30_m3_paint"
+      ],
+      "presets": [
+        {
+          "name": "Alpine White II",
+          "hex": "#efeee8"
+        },
+        {
+          "name": "Henna Red",
+          "hex": "#a3141c"
+        },
+        {
+          "name": "Diamond Black",
+          "hex": "#15161a"
+        },
+        {
+          "name": "Salmon Silver",
+          "hex": "#b5a79f"
+        },
+        {
+          "name": "Macao Blue",
+          "hex": "#283a62"
+        },
+        {
+          "name": "Brilliant Red",
+          "hex": "#c3161c"
+        }
+      ]
+    },
+    "lights": {
+      "head": [
+        "headlight_reflector"
+      ],
+      "tail": [
+        "taillight_reflector"
+      ]
+    },
+    "builder": {
+      "rims": [
+        "e30_m3_rim"
+      ]
+    }
+  }
+}

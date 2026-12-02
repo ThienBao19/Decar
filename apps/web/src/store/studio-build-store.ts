@@ -17,6 +17,8 @@ interface StudioBuildState {
   // Merges into paint from the latest state, so quick successive picks don't overwrite each other
   updatePaint: (patch: Partial<StudioBuildConfig['paint']>) => void
   reset: (modelId: string, paintColor: string) => void
+  // Another studio car: takes that car's stock paint colour, keeps every other choice
+  changeBody: (modelId: string, paintColor: string) => void
   save: () => Promise<string>
   load: (id: string) => Promise<void>
 }
@@ -37,6 +39,9 @@ export const useStudioBuildStore = create<StudioBuildState>((set, get) => ({
 
   reset: (modelId, paintColor) =>
     set((s) => ({ config: { ...defaultStudioBuild(modelId, paintColor), name: s.config.name }, isDirty: true })),
+
+  changeBody: (modelId, paintColor) =>
+    set((s) => ({ config: { ...s.config, modelId, paint: { ...s.config.paint, color: paintColor } }, isDirty: true })),
 
   save: async () => {
     set({ isSaving: true, saveError: null })
