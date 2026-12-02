@@ -44,12 +44,11 @@ decar/
 | Layer | Technology |
 |---|---|
 | Framework | Next.js 14 App Router |
-| UI | Tailwind CSS + Shadcn UI + Radix UI |
+| UI | Tailwind CSS |
 | Auth | NextAuth.js v4 (Google · GitHub · magic link) |
 | State | Zustand |
-| 3D | `<model-viewer>` (lazy loaded) / Three.js |
-| Animation | Framer Motion + GSAP |
-| PDF export | react-pdf |
+| 3D | Three.js (studio, builder, drive) · `<model-viewer>` for AR |
+| Spec sheet | print-ready HTML rendered by the API, saved as PDF from the print dialog |
 | Testing | Vitest + Playwright |
 
 **Backend** — `apps/api` (port 3001)

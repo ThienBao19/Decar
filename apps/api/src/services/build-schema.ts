@@ -12,7 +12,6 @@ export const RIDE_HEIGHT_RANGE = { min: -50, max: 30 } as const
 export const TRACK_RANGE = { min: 0, max: 40 } as const
 export const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i
 export const BUILD_NAME_MAX = 48
-export const VEHICLE_CATEGORY_KEYS = ['sedan', 'suv', 'sports', 'muscle', 'truck', 'electric'] as const
 
 // Saved build configs are rendered for anyone a build is shared with, so every field is
 // checked against the same option lists the builder offers
@@ -37,22 +36,8 @@ const studioBuild = z.object({
   trackMm: range(TRACK_RANGE),
 }).strict()
 
-// The classic builder's shape, bounded: part ids are short catalogue keys
-const partId = z.string().max(64)
-const classicBuild = z.object({
-  name,
-  baseBodyCategory: z.enum(VEHICLE_CATEGORY_KEYS),
-  parts: z.record(z.string().max(32), partId).refine((p) => Object.keys(p).length <= 16),
-  paint: z.object({
-    bodyColor: z.number().int().min(0).max(0xffffff),
-    finish: z.string().max(16),
-    roofColor: z.number().int().min(0).max(0xffffff).optional(),
-    wrapType: z.string().max(32).nullable().optional(),
-    windowTint: z.number().int().min(0).max(100),
-  }),
-})
-
-export const buildConfigSchema = z.union([studioBuild, classicBuild])
+// Only Builder 2.0 configs: the classic procedural builder was retired (no build was ever saved with it)
+export const buildConfigSchema = studioBuild
 
 // Small preview image only; the builder does not upload large files through this route
 export const thumbnailSchema = z.string().max(200_000).regex(/^(data:image\/(png|jpeg|webp);base64,|https:\/\/)/)

@@ -1,6 +1,6 @@
 import type { FastifyInstance } from 'fastify'
 import { requireAuth } from '../../middleware/requireAuth.js'
-import type { BuildConfig, StudioBuildConfig, VehicleBuildDTO } from '@decar/shared'
+import type { StudioBuildConfig, VehicleBuildDTO } from '@decar/shared'
 
 import { createBuildSchema, updateBuildSchema } from '../../services/build-schema.js'
 
@@ -21,7 +21,7 @@ function toBuildDTO(row: BuildRow, viewerId: string): VehicleBuildDTO {
   return {
     id: row.id,
     name: row.name,
-    config: row.configJson as BuildConfig | StudioBuildConfig,
+    config: row.configJson as StudioBuildConfig,
     thumbnail: row.thumbnail,
     isPublic: row.isPublic,
     isOwner: row.userId === viewerId,
