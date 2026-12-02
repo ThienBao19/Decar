@@ -4,7 +4,7 @@ import { defaultStudioBuild, type StudioBuildConfig } from '@decar/shared'
 
 import type { StudioConfig } from '@/lib/model-registry'
 
-import { applyBuild, collectBuildHandles, HEAD_LIGHT_COLORS } from './apply-build'
+import { applyBuild, collectBuildHandles, HEAD_LIGHT_COLORS, withWheelRims } from './apply-build'
 
 const STUDIO: StudioConfig = {
   lengthM: 4.8, forward: '+z', paint: { materials: ['body'], presets: [] }, builder: { rims: ['rim'], livery: ['livery'] },
@@ -104,5 +104,33 @@ describe('applyBuild', () => {
     applyBuild(handles, stock)
     expect(root.getObjectByName('wheel_FL')!.position.x).toBe(2)
     expect(root.getObjectByName('Body')!.position.y).toBe(1)
+  })
+})
+
+describe('withWheelRims', () => {
+  const donorWheel = () => {
+    const rim = new THREE.Mesh(new THREE.BoxGeometry(), mat('BBS_rim', false))
+    rim.name = 'wheel_swap'
+    return rim
+  }
+
+  it('returns handles whose finish goes to the fitted rims, and back to the stock rims for null', () => {
+    const { handles } = setup()
+    const fitted = withWheelRims(handles, [donorWheel()], ['bbs'])
+    expect(fitted.rims.map((m) => m.name)).toEqual(['BBS_rim'])
+    applyBuild(fitted, build({ wheels: { finish: 'bronze', source: 'other-car' } }))
+    expect(fitted.rims[0]!.color.getHexString()).toBe('8a6a3a')
+    expect(withWheelRims(fitted, null).rims.map((m) => m.name)).toEqual(['rim1'])
+  })
+
+  it('returns fitted rims restored to their loaded look on every apply', () => {
+    const { handles } = setup()
+    const fitted = withWheelRims(handles, [donorWheel()], ['bbs'])
+    const rim = fitted.rims[0]!
+    const original = rim.color.getHexString()
+    applyBuild(fitted, build({ wheels: { finish: 'chrome' } }))
+    applyBuild(fitted, stock)
+    expect(rim.color.getHexString()).toBe(original)
+    expect(rim.map).toBe(TEXTURE)
   })
 })

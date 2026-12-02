@@ -234,12 +234,12 @@ Vercel Hobby is for non-commercial use; move to Pro before charging customers.
 
 - **Body:** any studio model: BMW M4 (G82), BMW M3 (E30), Mazda RX-7 (FD), Nissan Skyline GT-R (C110). Switching keeps every choice except the paint colour, which becomes the new car's stock colour; controls a body's model can't show (livery, rim finish, calipers) are hidden for it
 - **Paint:** any colour, gloss / metallic / pearl / satin / matte / chrome, livery stripes on or off
-- **Wheels:** rim finish (stock, gloss or satin black, silver, gunmetal, bronze, chrome); brake caliper colour
+- **Wheels:** the car's own wheels or any other studio model's (the wheel library: an E30's mesh wheels on a Skyline, say), sized to the car's tyre; rim finish (stock, gloss or satin black, silver, gunmetal, bronze, chrome); brake caliper colour
 - **Glass and lights:** window tint, head-light colour
 - **Stance:** ride height −50…+30 mm, wheel spacers 0…40 mm per side
 - **Save, share, drive:** builds are saved as config version 2 (`StudioBuildConfig` in `@decar/shared`, validated by the API against the same option lists), shared by link, and "Drive It" drives the build in `/drive`
 
-It relies on the parts contract (`wheel_*`, `brake_*`, `glass`, `light_*`, see `docs/models.md`) and `studio.builder` in `model.json`. `components/viewer/studio/apply-build.ts` re-applies a whole build from the model's loaded state on every change.
+It relies on the parts contract (`wheel_*`, `brake_*`, `glass`, `light_*`, see `docs/models.md`) and `studio.builder` in `model.json`. `components/viewer/studio/apply-build.ts` re-applies a whole build from the model's loaded state on every change. The wheel library (`wheels.source` in the config) is `studio/wheel-swap.ts`: it puts a copy of each donor wheel, with its own materials, inside the car's `wheel_*` node, scaled to the stock tyre's height and turned to the car's nose, so it spins, steers and takes ride height and spacers like the stock wheel; `studio/donor-wheels.ts` loads each donor once per page for the builder and `/drive`.
 
 The **classic builder** (`/builder/classic`) is the original universal slot-based configurator with procedural bodies:
 

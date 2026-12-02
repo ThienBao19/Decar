@@ -20,13 +20,16 @@ export const VEHICLE_CATEGORY_KEYS = ['sedan', 'suv', 'sports', 'muscle', 'truck
 const hex = z.string().regex(HEX_COLOR_PATTERN)
 const name = z.string().trim().min(1).max(BUILD_NAME_MAX)
 const range = (r: { min: number; max: number }) => z.number().int().min(r.min).max(r.max)
+// Asset id of a studio model, kebab-case
+const modelId = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(64)
 
 const studioBuild = z.object({
   version: z.literal(STUDIO_BUILD_VERSION),
   name,
-  modelId: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(64),
+  modelId,
   paint: z.object({ color: hex, finish: z.enum(PAINT_FINISHES), livery: z.boolean() }).strict(),
-  wheels: z.object({ finish: z.enum(WHEEL_FINISHES) }).strict(),
+  // source: another studio model whose wheels are fitted; absent means the car's own
+  wheels: z.object({ finish: z.enum(WHEEL_FINISHES), source: modelId.optional() }).strict(),
   calipers: hex,
   glassTint: range(GLASS_TINT_RANGE),
   lights: z.enum(LIGHT_TINTS),

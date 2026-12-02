@@ -26,7 +26,9 @@ interface PlacedNode {
 export interface BuildHandles {
   paint: Physical[]
   livery: Physical[]
+  // Rims the wheel finish goes to: the car's own, or a fitted wheel's (withWheelRims)
   rims: Physical[]
+  stockRims: Physical[]
   calipers: Physical[]
   glass: Physical[]
   // Body parts that move with ride height: every root node except wheels and brakes
@@ -135,12 +137,24 @@ export function collectBuildHandles(model: THREE.Object3D, studio: StudioConfig,
 
   const all = [...paint, ...livery, ...rims, ...calipers, ...glass]
   return {
-    paint, livery, rims, calipers, glass, body, corners: placed,
+    paint, livery, rims, stockRims: rims, calipers, glass, body, corners: placed,
     axle: axle.clone().normalize(),
     unitsPerMetre: 1 / model.scale.x,
     headColor: HEAD_LIGHT_COLORS.oem,
     snapshots: new Map(all.map((m) => [m, snapshot(m)])),
   }
+}
+
+/**
+ * Points the wheel finish at fitted wheels (the wheel library), or back at the car's own rims
+ * for null. Fitted wheels have materials of their own (wheel-swap.ts), so nothing to undo here.
+ */
+export function withWheelRims(h: BuildHandles, roots: THREE.Object3D[] | null, rimKeys: string[] = []): BuildHandles {
+  if (!roots) return { ...h, rims: h.stockRims }
+  const rims = [...new Set(roots.flatMap((r) => physicalIn(r, (m) => matches(m, rimKeys))))]
+  const snapshots = new Map(h.snapshots)
+  for (const m of rims) if (!snapshots.has(m)) snapshots.set(m, snapshot(m))
+  return { ...h, rims, snapshots }
 }
 
 function setPaint(m: Physical, color: string, finish: StudioPaintFinish) {

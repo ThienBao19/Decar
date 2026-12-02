@@ -43,6 +43,15 @@ describe('useStudioBuildStore', () => {
     expect(isDirty).toBe(true)
   })
 
+  it('keeps fitted wheels from another car, but drops them on the car they came from', () => {
+    const { update, changeBody } = useStudioBuildStore.getState()
+    update({ wheels: { finish: 'bronze', source: 'bmw-m3-e30' } })
+    changeBody('nissan-skyline-c110', '#b3b5b7')
+    expect(useStudioBuildStore.getState().config.wheels).toEqual({ finish: 'bronze', source: 'bmw-m3-e30' })
+    changeBody('bmw-m3-e30', '#efeee8')
+    expect(useStudioBuildStore.getState().config.wheels).toEqual({ finish: 'bronze' })
+  })
+
   it('throws CLASSIC_BUILD for a classic build and keeps the current one', async () => {
     get.mockResolvedValue({ id: 'b_1', isOwner: true, config: { name: 'old', baseBodyCategory: 'sedan', parts: {}, paint: {} } })
     await expect(useStudioBuildStore.getState().load('b_1')).rejects.toThrow('CLASSIC_BUILD')
