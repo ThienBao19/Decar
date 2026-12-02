@@ -161,12 +161,16 @@ function addNode(doc, scene, buffer, name, pieces) {
 
 const side = (groups, letter) => CORNERS.filter((c) => c[1] === letter).flatMap((c) => groups[c])
 
-// A primitive claimed by two kinds would be moved twice
+// A primitive claimed by two kinds would be moved twice. Head and tail lights may share
+// one: head lights take its front half and tail lights its rear half
+const MAY_SHARE = new Set(['head lights|tail lights'])
 function assertDisjoint(manifest, kinds) {
   const seen = new Map()
   for (const [kind, matches] of kinds) {
     for (const { prim } of matches) {
-      if (seen.has(prim)) throw new Error(`${manifest.id}: one primitive matches both ${seen.get(prim)} and ${kind}`)
+      if (seen.has(prim) && !MAY_SHARE.has(`${seen.get(prim)}|${kind}`)) {
+        throw new Error(`${manifest.id}: one primitive matches both ${seen.get(prim)} and ${kind}`)
+      }
       seen.set(prim, kind)
     }
   }
@@ -176,6 +180,8 @@ export function splitParts(doc, manifest) {
   const parts = manifest.parts
   if (!parts) return
   const scene = doc.getRoot().getDefaultScene() ?? doc.getRoot().listScenes()[0]
+  // Baked shadow planes and the like go first, so they don't stretch the bounds
+  if (parts.remove?.length) removeMatched(matchedPrimitives(doc, parts.remove))
   const bounds = getBounds(scene)
   const center = bounds.min.map((v, k) => (v + bounds.max[k]) / 2)
   const axes = axesFor(manifest.studio.forward)
@@ -225,8 +231,12 @@ export function splitParts(doc, manifest) {
     }
     leftovers.push(...CORNERS.filter((c) => c[0] !== end).flatMap((c) => groups[c]))
   }
+  // A material shared by head and tail lights is used up by the two ends between them
+  const tailPrims = new Set(tails.map((t) => t.prim))
+  const shared = new Set(heads.map((h) => h.prim).filter((prim) => tailPrims.has(prim)))
+  const unclaimed = leftovers.filter((piece) => !shared.has(piece.prim))
   removeMatched([...wheels, ...brakes, ...glass])
-  keepOnly(doc, buffer, [...heads, ...tails], mergePieces(leftovers))
+  keepOnly(doc, buffer, [...heads, ...tails.filter((t) => !shared.has(t.prim))], mergePieces(unclaimed))
 }
 
 // Matched primitives keep just the leftover triangles, or go if none are left. Vertices

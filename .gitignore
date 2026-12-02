@@ -57,3 +57,6 @@ sedan_model.py
 artifacts/
 apps/web/test-results/
 apps/web/playwright-report/
+
+# Downloaded 3D model archives waiting for review (never commit)
+.incoming/

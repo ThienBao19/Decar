@@ -29,6 +29,20 @@ describe('useStudioBuildStore', () => {
     expect(config.rideHeightMm).toBe(0)
   })
 
+  it('changes the body and its stock paint but keeps the rest of the build', () => {
+    const { update, updatePaint, changeBody } = useStudioBuildStore.getState()
+    update({ name: 'Weekend', rideHeightMm: -30, glassTint: 40, calipers: '#c8102e' })
+    updatePaint({ finish: 'matte' })
+    useStudioBuildStore.setState({ isDirty: false })
+    changeBody('bmw-m3-e30', '#efeee8')
+    const { config, isDirty } = useStudioBuildStore.getState()
+    expect(config).toMatchObject({
+      modelId: 'bmw-m3-e30', name: 'Weekend', rideHeightMm: -30, glassTint: 40, calipers: '#c8102e',
+      paint: { color: '#efeee8', finish: 'matte', livery: true },
+    })
+    expect(isDirty).toBe(true)
+  })
+
   it('throws CLASSIC_BUILD for a classic build and keeps the current one', async () => {
     get.mockResolvedValue({ id: 'b_1', isOwner: true, config: { name: 'old', baseBodyCategory: 'sedan', parts: {}, paint: {} } })
     await expect(useStudioBuildStore.getState().load('b_1')).rejects.toThrow('CLASSIC_BUILD')

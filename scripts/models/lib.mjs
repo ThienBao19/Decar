@@ -12,7 +12,7 @@ export const PIPELINE_VERSION = 3
 // The real-size copy studio models get for AR (scripts/models/ar.mjs); bump when it changes
 export const AR_VERSION = 1
 // The parts contract step (scripts/models/parts.mjs); bump when it changes
-export const PARTS_VERSION = 2
+export const PARTS_VERSION = 3
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const ASSETS_DIR = path.join(REPO_ROOT, 'assets')
@@ -124,7 +124,8 @@ function validateTextureFixes(fixes, where, errors) {
 }
 
 function validateParts(parts, where, errors) {
-  checkKeys(parts, ['wheels', 'brakes', 'glass'], where, errors)
+  checkKeys(parts, ['wheels', 'brakes', 'glass', 'remove'], where, errors)
+  if (parts.remove !== undefined) checkStringArray(parts.remove, `${where}.remove`, errors)
   checkStringArray(parts.wheels ?? [], `${where}.wheels`, errors)
   if (!parts.wheels?.length) errors.push(`${where}.wheels: material substrings of the wheel and tyre geometry are required`)
   if (parts.brakes !== undefined) checkStringArray(parts.brakes, `${where}.brakes`, errors)
@@ -233,6 +234,8 @@ export function renderRegistry({ models, environments }, lock) {
           path: versionedPath(modelPublicPath(m.id), modelLock(m.id).outputHash),
           arPath: m.studio ? versionedPath(modelArPublicPath(m.id), modelLock(m.id).arOutputHash) : null,
           title: m.title, credit: m.credit, match: m.match ?? [], years: m.years ?? null, studio: m.studio ?? null,
+          // brake_* nodes exist, so a viewer can recolour the calipers
+          hasBrakes: Boolean(m.parts?.brakes?.length),
         },
       ]),
     ),

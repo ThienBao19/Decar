@@ -3,7 +3,7 @@
 import { useShallow } from 'zustand/react/shallow'
 import { GLASS_TINT_RANGE, LIGHT_TINTS, PAINT_FINISHES, RIDE_HEIGHT_RANGE, TRACK_RANGE, WHEEL_FINISHES } from '@decar/shared'
 
-import type { PaintPreset } from '@/lib/model-registry'
+import { listStudioModels, type ModelEntry } from '@/lib/model-registry'
 import { useStudioBuildStore } from '@/store/studio-build-store'
 
 const CALIPER_COLORS = [
@@ -54,13 +54,38 @@ function Slider({ name, value, range, unit, onChange }: {
   )
 }
 
-export function StudioBuildPanel({ presets }: { presets: PaintPreset[] }) {
-  const { config, update, updatePaint: paint } = useStudioBuildStore(
-    useShallow((s) => ({ config: s.config, update: s.update, updatePaint: s.updatePaint })),
+const stockPaint = (m: ModelEntry) => m.studio?.paint?.presets[0]?.hex ?? '#f1f1ef'
+const years = (m: ModelEntry) => (m.years ? `${m.years.from}${m.years.to ? `–${m.years.to}` : '+'}` : '')
+
+function BodyPicker({ modelId, onPick }: { modelId: string; onPick: (m: ModelEntry) => void }) {
+  return (
+    <div className="grid grid-cols-1 gap-1.5">
+      {listStudioModels().map((m) => (
+        <button key={m.id} type="button" onClick={() => onPick(m)} aria-pressed={m.id === modelId}
+          className={`${chip(m.id === modelId)} flex justify-between text-left`}>
+          <span>{m.title}</span>
+          <span className="tabular-nums text-[#5a5a5a]">{years(m)}</span>
+        </button>
+      ))}
+    </div>
   )
+}
+
+// Controls a body cannot show (no livery, rims or separate calipers in its model) are hidden
+export function StudioBuildPanel({ model }: { model: ModelEntry }) {
+  const { config, update, updatePaint: paint, changeBody } = useStudioBuildStore(
+    useShallow((s) => ({ config: s.config, update: s.update, updatePaint: s.updatePaint, changeBody: s.changeBody })),
+  )
+  const presets = model.studio?.paint?.presets ?? []
+  const hasLivery = Boolean(model.studio?.builder?.livery?.length)
+  const hasRims = Boolean(model.studio?.builder?.rims?.length)
 
   return (
     <div className="h-full overflow-y-auto">
+      <Section title="Body">
+        <BodyPicker modelId={config.modelId} onPick={(m) => changeBody(m.id, stockPaint(m))} />
+      </Section>
+
       <Section title="Paint">
         <Swatches colors={presets} value={config.paint.color} onPick={(color) => paint({ color })} />
         <div className="flex flex-wrap gap-1.5">
@@ -68,13 +93,15 @@ export function StudioBuildPanel({ presets }: { presets: PaintPreset[] }) {
             <button key={f} type="button" className={chip(config.paint.finish === f)} onClick={() => paint({ finish: f })}>{label(f)}</button>
           ))}
         </div>
-        <label className="flex items-center gap-2 text-[11px] text-[#8a8a8a]">
-          <input type="checkbox" checked={config.paint.livery} onChange={(e) => paint({ livery: e.target.checked })} className="accent-[#3ecf8e]" />
-          Livery stripes
-        </label>
+        {hasLivery && (
+          <label className="flex items-center gap-2 text-[11px] text-[#8a8a8a]">
+            <input type="checkbox" checked={config.paint.livery} onChange={(e) => paint({ livery: e.target.checked })} className="accent-[#3ecf8e]" />
+            Livery stripes
+          </label>
+        )}
       </Section>
 
-      <Section title="Wheels">
+      {hasRims && <Section title="Wheels">
         <div className="flex flex-wrap gap-1.5">
           {WHEEL_FINISHES.map((f) => (
             <button key={f} type="button" className={chip(config.wheels.finish === f)} onClick={() => update({ wheels: { finish: f } })}>
@@ -82,11 +109,13 @@ export function StudioBuildPanel({ presets }: { presets: PaintPreset[] }) {
             </button>
           ))}
         </div>
-      </Section>
+      </Section>}
 
-      <Section title="Brake calipers">
-        <Swatches colors={CALIPER_COLORS} value={config.calipers} onPick={(calipers) => update({ calipers })} />
-      </Section>
+      {model.hasBrakes && (
+        <Section title="Brake calipers">
+          <Swatches colors={CALIPER_COLORS} value={config.calipers} onPick={(calipers) => update({ calipers })} />
+        </Section>
+      )}
 
       <Section title="Glass & lights">
         <Slider name="Window tint" value={config.glassTint} range={GLASS_TINT_RANGE} unit="%" onChange={(glassTint) => update({ glassTint })} />

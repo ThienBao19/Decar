@@ -1,0 +1,100 @@
+{
+  "id": "nissan-skyline-c110",
+  "title": "Nissan Skyline GT-R (C110 ‘Kenmeri’)",
+  "credit": {
+    "author": "Martin Trafas (TinoD2)",
+    "license": "CC-BY-4.0",
+    "source": "https://sketchfab.com/3d-models/nissan-skyline-gt-r-c110-kenmeri-73-1a950b81ee274a0eb8014bd84ba047f5"
+  },
+  "match": [
+    "nissan skyline gt-r",
+    "nissan skyline"
+  ],
+  "years": {
+    "from": 1972,
+    "to": 1977
+  },
+  "parts": {
+    "wheels": [
+      "primary_color",
+      "secondary_color",
+      "tire"
+    ],
+    "brakes": [
+      "brake"
+    ],
+    "glass": [
+      "windows"
+    ],
+    "remove": [
+      "shadow"
+    ]
+  },
+  "studio": {
+    "lengthM": 4.46,
+    "forward": "-z",
+    "materials": {
+      "paint": {
+        "metalness": 0.1,
+        "roughness": 0.3,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.04
+      },
+      "windows": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.35
+      },
+      "lampcover": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.3
+      },
+      "chrome": {
+        "color": "#d8d8d8",
+        "metalness": 1,
+        "roughness": 0.12
+      }
+    },
+    "paint": {
+      "materials": [
+        "paint"
+      ],
+      "presets": [
+        {
+          "name": "Silver Metallic",
+          "hex": "#b3b5b7"
+        },
+        {
+          "name": "Red",
+          "hex": "#9d1b1f"
+        },
+        {
+          "name": "White",
+          "hex": "#ebeae4"
+        },
+        {
+          "name": "Dark Green Metallic",
+          "hex": "#24402f"
+        },
+        {
+          "name": "Black",
+          "hex": "#111214"
+        }
+      ]
+    },
+    "lights": {
+      "head": [
+        "lights"
+      ],
+      "tail": [
+        "lights"
+      ]
+    },
+    "builder": {
+      "rims": [
+        "primary_color"
+      ]
+    }
+  }
+}

@@ -8,15 +8,45 @@
     }
   },
   "models": {
+    "bmw-m3-e30": {
+      "arBytes": 2740660,
+      "arOutputHash": "e0b5712f7b2a906e20c2797603ca0758e4d0ebfa1953b65eb0ec846ce651c371",
+      "bytes": 2740500,
+      "configHash": "406886e5b8d2b593cb7178df7e0d5ccbb696c448df9ba8246029b24f48c873a7",
+      "outputHash": "3fd9565ea3a975e5a45b04531e096a72b2a59d468fd50f342e60cdf94680fad4",
+      "sourceHash": "4dac0a0c4614fd4085fa97e336d3a84162d8ab69f87e51da2eb2b88eb7d97c97",
+      "textures": 18,
+      "triangles": 117261
+    },
     "bmw-m4-g82": {
       "arBytes": 2024692,
       "arOutputHash": "94c74f8163c45f5e2714f21e8394f61731fac82f7b2cd0e150cf8961510db9c5",
       "bytes": 2024508,
-      "configHash": "8e3f7c87de069cf7d38e16723a233e5c2986ab67b162f3d10e6a59c0bf1a034a",
+      "configHash": "c79b2268a05a42bb3a099e227d5b8a24765b42ee261765e83ee7cce1c7007286",
       "outputHash": "bcc750f83f479e916f17e29fac7765c86575dc46e42066881215b333fe660f5f",
       "sourceHash": "913ac951ba2645777c91393b86aed2def2433a807e57e626b203908aa474b8fb",
       "textures": 9,
       "triangles": 206593
+    },
+    "mazda-rx7-fd": {
+      "arBytes": 1583344,
+      "arOutputHash": "0aed0e814fcc58ba4b6baf2593ad1a0a078dfbd12107f2615860adbdb72725f3",
+      "bytes": 1583184,
+      "configHash": "45710fc759f0e1de5d10cc1860e9fdcb14758e05328df478f433bf8243a0329e",
+      "outputHash": "fe4460c6606ca5b5d44cef58636e9549dc8a1d5b1b3bc8878e04a7f0ae01c467",
+      "sourceHash": "dd8a943f196de17134f61ffcae66f714960cc15fa7543e723ff21d20998f51a7",
+      "textures": 7,
+      "triangles": 238521
+    },
+    "nissan-skyline-c110": {
+      "arBytes": 1935072,
+      "arOutputHash": "7ad7c555f1fabe327ec13ac59642c9724dcb18d5e6645406dd2c3810f1824775",
+      "bytes": 1934844,
+      "configHash": "b4aca5adc93c57a37099b4eaec33d354ada5704e357c4f673a5f4830625847b4",
+      "outputHash": "f84573076c48ee9a0a3296a3dc624c81d993c15cb845bd8697ca3ac87b718b3c",
+      "sourceHash": "3c319356818f53ddf662ffa0c720b8db719c9846be701793c4c485c3e6574f48",
+      "textures": 25,
+      "triangles": 237887
     },
     "porsche-911-992": {
       "bytes": 332360,
