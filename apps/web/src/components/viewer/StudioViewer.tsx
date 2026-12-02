@@ -24,11 +24,17 @@ import { INTERIOR_LOOK_M, poseFor, stepToward, type CameraPose, type ViewName } 
 declare global {
   interface Window {
     __studioReady?: boolean
+    // Snapshot mode: jump to another camera preset without reloading the car
+    __studioShowView?: (view: ViewName) => void
+    // Snapshot mode: the current frame as a PNG data URL, straight from the canvas
+    __studioCapture?: () => string
   }
 }
 
 const DRACO_CDN = 'https://www.gstatic.com/draco/versioned/decoders/1.5.7/'
-const SNAPSHOT_SETTLE_FRAMES = 5
+// Frames rendered before snapshot mode reports ready. A software GPU (CI) only queues them and
+// pays when pixels are read, so every frame here is paid again by the capture: keep it at one
+const SNAPSHOT_SETTLE_FRAMES = 1
 // Frames averaged before deciding whether to lower quality
 const PERF_SAMPLE_FRAMES = 10
 // The first seconds pay for shader compilation and texture uploads, and stepping down is permanent
@@ -226,6 +232,31 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
     }
     tick()
 
+    // One page load serves every view: the snapshot script switches views here instead of
+    // reloading, which would download the car and compile its shaders again for each image
+    if (isSnapshot) {
+      // The car is loaded and compiled by now, so the camera just jumps; __studioCapture renders
+      window.__studioShowView = (next) => {
+        const rig = rigRef.current
+        if (!rig) return
+        const pose = poseFor(next, rig.handles.size, rig.studio.forward)
+        camera.position.copy(pose.position)
+        controls.target.copy(pose.target)
+        camera.fov = fovFor(next)
+        camera.updateProjectionMatrix()
+        applyLimits(controls, next, false)
+        controls.update()
+        rig.view = next
+        rig.goal = null
+      }
+      // Reading the canvas in the same task as a render needs no preserveDrawingBuffer, and is
+      // several seconds faster than a page screenshot under a software GPU
+      window.__studioCapture = () => {
+        composer.render()
+        return renderer.domElement.toDataURL('image/png')
+      }
+    }
+
     const io = new IntersectionObserver(([entry]) => { isVisible = entry?.isIntersecting ?? true })
     io.observe(el)
     const ro = new ResizeObserver(() => {
@@ -239,6 +270,8 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
     return () => {
       isDisposed = true
       rigRef.current = null
+      delete window.__studioShowView
+      delete window.__studioCapture
       cancelAnimationFrame(frame)
       io.disconnect()
       ro.disconnect()
