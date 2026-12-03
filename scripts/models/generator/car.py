@@ -29,6 +29,24 @@ DESIGNS = {
         'skirt': (0.15, 0.235), 'arch_lip': ('paint', 0.011, 0.041), 'trunk_gap_x': -1.66,
         'roof_rails': False, 'exhaust': True, 'skid_key': 'grille', 'cabin': 'sedan', 'tailgate': False,
     },
+    'c1': {
+        'P': {'length': 4.70, 'width': 1.90, 'height': 1.33, 'wheelbase': 2.75, 'track': 1.62,
+              'front_overhang': 0.98, 'rim_in': 20, 'tyre_w': 0.265, 'tyre_ratio': 0.35},
+        # Fastback: one long roof line from the windshield to a duck-tail
+        'TOP': [(0.0, 0.62), (0.012, 0.83), (0.022, 0.935), (0.045, 0.928), (0.10, 0.95), (0.18, 1.04), (0.28, 1.20),
+                (0.38, 1.31), (0.46, 1.33), (0.52, 1.32), (0.56, 1.29), (0.63, 1.13), (0.70, 0.96), (0.76, 0.90),
+                (0.86, 0.83), (0.94, 0.77), (0.972, 0.72), (0.988, 0.69), (1.0, 0.59)],
+        'BOTTOM': [(0.0, 0.29), (0.03, 0.205), (0.10, 0.15), (0.20, 0.125), (0.82, 0.125), (0.92, 0.15), (0.975, 0.205), (1.0, 0.29)],
+        'BELT': [(0.0, 0.80), (0.10, 0.92), (0.30, 0.95), (0.45, 0.93), (0.60, 0.92), (0.72, 0.92), (0.85, 0.88), (1.0, 0.76)],
+        'PLAN': [(0.0, 0.84), (0.012, 0.90), (0.045, 0.935), (0.14, 0.95), (0.84, 0.95), (0.94, 0.935), (0.982, 0.89), (1.0, 0.79)],
+        'WS': (0.70, 0.56), 'RG': (0.15, 0.36),
+        'FRONT_WIN': (0.455, 0.675), 'REAR_WIN': (0.36, 0.445), 'QUARTER_WIN': None, 'B_PILLAR': (0.445, 0.455),
+        'haunch': 0.03, 'front_dz': -0.02, 'rear_dz': 0.0, 'cabin_dz': -0.05,
+        'door_top': 0.91, 'sill': 0.29, 'b_split_x': 0.0, 'handle_z': 0.85, 'mirror_dz': -0.03, 'mirror_dy': 0.01,
+        'skirt': (0.14, 0.225), 'arch_lip': ('paint', 0.011, 0.041), 'trunk_gap_x': -1.62,
+        'roof_rails': False, 'exhaust': True, 'skid_key': 'grille', 'cabin': 'sedan', 'tailgate': False,
+        'doors': 2, 'handles_x': (-0.12,),
+    },
     'x1': {
         'P': {'length': 4.75, 'width': 1.92, 'height': 1.70, 'wheelbase': 2.92, 'track': 1.64,
               'front_overhang': 0.92, 'rim_in': 21, 'tyre_w': 0.275, 'tyre_ratio': 0.45},
@@ -454,6 +472,12 @@ def gap_path(bvh, origin, pts, width=0.006):
 def door_lines():
     """Front door (raked leading edge), B pillar split, rear door wrapping the rear arch, sill line."""
     top, sill = D['door_top'], D['sill']
+    if D.get('doors', 4) == 2:
+        # One long door: raked leading edge, a near-vertical trailing edge ahead of the rear arch
+        steps = [i / 15 for i in range(16)]
+        return [[(0.985 + 0.05 * (1 - t), sill + (top - sill) * t) for t in steps],
+                [(-0.26 + 0.04 * t, sill + (top - sill) * t) for t in steps],
+                [(-0.26 + (1.03 + 0.26) * t, sill) for t in [i / 23 for i in range(24)]]]
     lines = [[(0.985 + 0.05 * (1 - t), sill + (top - sill) * t) for t in [i / 15 for i in range(16)]],
              [(D['b_split_x'] + 0.03 * (1 - t), sill + (top - sill) * t) for t in [i / 15 for i in range(16)]]]
     cx, cz, r = REAR_X, TYRE_R + 0.01, TYRE_R + 0.10
@@ -473,7 +497,7 @@ def details(body):
         origin = LEFT if side > 0 else RIGHT
         for path in door_lines():
             gap_path(bvh, origin, path)
-        for x in (0.60, -0.42):
+        for x in D.get('handles_x', (0.60, -0.42)):
             surface_patch(bvh, 'handle', 'chrome', origin, grid(x - 0.08, x + 0.08, D['handle_z'], D['handle_z'] + 0.02, 6, 3), 0.008)
         surface_patch(bvh, 'intake', 'grille', FRONT, grid(side * 0.50, side * 0.78, 0.30 + FZ, 0.42 + FZ, 8, 5), 0.003)
     bar = [p for p, _ in (hit_point(bvh, REAR, -0.88 + 1.76 * i / 47, 0.852 + RZ, 0.008) for i in range(48)) if p is not None]
