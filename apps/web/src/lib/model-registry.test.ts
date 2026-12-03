@@ -71,7 +71,7 @@ describe('model-registry', () => {
   })
 
   it('lists only studio models', () => {
-    expect(listStudioModels().map((m) => m.id)).toEqual(['bmw-m3-e30', 'bmw-m4-g82', 'decar-s1', 'decar-x1', 'honda-civic-fe', 'mazda-rx7-fd', 'nissan-skyline-c110'])
+    expect(listStudioModels().map((m) => m.id)).toEqual(['bmw-m3-e30', 'bmw-m4-g82', 'decar-c1', 'decar-s1', 'decar-x1', 'honda-civic-fe', 'mazda-rx7-fd', 'nissan-skyline-c110'])
   })
 
   it('returns a classic body only for its own years, never for a current car of the same name', () => {
@@ -88,10 +88,10 @@ describe('model-registry', () => {
   })
 
   it('returns which studio models are Decar originals', () => {
-    expect(listStudioModels().filter((m) => m.original).map((m) => m.id)).toEqual(['decar-s1', 'decar-x1'])
+    expect(listStudioModels().filter((m) => m.original).map((m) => m.id)).toEqual(['decar-c1', 'decar-s1', 'decar-x1'])
   })
 
   it('returns whether a model has separate brakes for caliper colours', () => {
-    expect(listStudioModels().filter((m) => m.hasBrakes).map((m) => m.id)).toEqual(['bmw-m3-e30', 'bmw-m4-g82', 'decar-s1', 'decar-x1', 'nissan-skyline-c110'])
+    expect(listStudioModels().filter((m) => m.hasBrakes).map((m) => m.id)).toEqual(['bmw-m3-e30', 'bmw-m4-g82', 'decar-c1', 'decar-s1', 'decar-x1', 'nissan-skyline-c110'])
   })
 })

@@ -1,0 +1,89 @@
+{
+  "id": "decar-c1",
+  "title": "Decar C1",
+  "original": true,
+  "credit": {
+    "author": "Decar (procedural generator)",
+    "license": "Proprietary",
+    "source": "scripts/models/generator/car.py (design c1)"
+  },
+  "match": [],
+  "years": {
+    "from": 2026
+  },
+  "parts": {
+    "wheels": [
+      "tyre",
+      "rim",
+      "brake_disc"
+    ],
+    "brakes": [
+      "caliper"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "studio": {
+    "lengthM": 4.7,
+    "forward": "+x",
+    "materials": {
+      "glass": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.55
+      },
+      "paint": {
+        "metalness": 0.5,
+        "roughness": 0.3,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.03
+      },
+      "lamp_lens": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.18
+      }
+    },
+    "paint": {
+      "materials": [
+        "paint"
+      ],
+      "presets": [
+        {
+          "name": "Volt Yellow",
+          "hex": "#e8c21a"
+        },
+        {
+          "name": "Ember Red",
+          "hex": "#b5121b"
+        },
+        {
+          "name": "Midnight Black",
+          "hex": "#101114"
+        },
+        {
+          "name": "Chalk",
+          "hex": "#d9d6cc"
+        },
+        {
+          "name": "Decar Blue",
+          "hex": "#24406b"
+        }
+      ]
+    },
+    "lights": {
+      "head": [
+        "headlight"
+      ],
+      "tail": [
+        "taillight"
+      ]
+    },
+    "builder": {
+      "rims": [
+        "rim"
+      ]
+    }
+  }
+}

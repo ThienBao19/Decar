@@ -28,6 +28,16 @@
       "textures": 9,
       "triangles": 206593
     },
+    "decar-c1": {
+      "arBytes": 300240,
+      "arOutputHash": "464c9f4e73e37ed30b0abb5ba902b3ccc439f4feab4dff210746fddb45ff2b40",
+      "bytes": 300020,
+      "configHash": "c32cfaaae4fbaa61aaf3b1cc9e76212816873cf076fec61b338582a181898a16",
+      "outputHash": "1626ad1b847e17c0291e6723347a9ced67433e2ef10667c443c11176b98c643b",
+      "sourceHash": "c0b80c3a3e7fcd055dfd7c6b538cc72c50cc89904b2dcfd7b155268c9af61e7e",
+      "textures": 0,
+      "triangles": 115321
+    },
     "decar-s1": {
       "arBytes": 303560,
       "arOutputHash": "ec6508e8da7e2b0a4fea0b7d6ae6fe4f354eb441ab36aae46a6abd841293606d",
