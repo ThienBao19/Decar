@@ -1,0 +1,97 @@
+{
+  "id": "honda-civic-fe",
+  "title": "Honda Civic (11th gen)",
+  "credit": {
+    "author": "Ricy (ngon_3d)",
+    "license": "CC-BY-4.0",
+    "source": "https://sketchfab.com/3d-models/honda-civic-2022-free-download-d5ca29a5d2f341b691118ffb5560b19b"
+  },
+  "match": [
+    "honda civic"
+  ],
+  "years": {
+    "from": 2022
+  },
+  "parts": {
+    "wheels": [
+      "=rubber",
+      "carpaint_simple_onyx",
+      "aluminium_clean4",
+      "material_103"
+    ],
+    "glass": [
+      "glass_clear_distorted"
+    ]
+  },
+  "studio": {
+    "lengthM": 4.674,
+    "forward": "+z",
+    "materials": {
+      "carpaint_flakes": {
+        "metalness": 0.1,
+        "roughness": 0.3,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.04,
+        "color": "#24406b"
+      },
+      "glass_clear_distorted": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.35
+      },
+      "=rubber": {
+        "roughness": 0.9,
+        "metalness": 0
+      },
+      "carpaint_simple_onyx": {
+        "color": "#1c1d20",
+        "metalness": 0.6,
+        "roughness": 0.3
+      }
+    },
+    "paint": {
+      "materials": [
+        "carpaint_flakes"
+      ],
+      "presets": [
+        {
+          "name": "Aegean Blue",
+          "hex": "#24406b"
+        },
+        {
+          "name": "Platinum White",
+          "hex": "#ecebe6"
+        },
+        {
+          "name": "Crystal Black",
+          "hex": "#101114"
+        },
+        {
+          "name": "Rallye Red",
+          "hex": "#b5121b"
+        },
+        {
+          "name": "Sonic Gray",
+          "hex": "#7b7f84"
+        },
+        {
+          "name": "Lunar Silver",
+          "hex": "#a9acaf"
+        }
+      ]
+    },
+    "lights": {
+      "head": [
+        "front_lights"
+      ],
+      "tail": [
+        "rear_lights"
+      ]
+    },
+    "builder": {
+      "rims": [
+        "carpaint_simple_onyx"
+      ]
+    }
+  }
+}

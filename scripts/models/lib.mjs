@@ -8,11 +8,11 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 // Bump when the optimization steps change so every model rebuilds
-export const PIPELINE_VERSION = 3
+export const PIPELINE_VERSION = 5
 // The real-size copy studio models get for AR (scripts/models/ar.mjs); bump when it changes
 export const AR_VERSION = 1
 // The parts contract step (scripts/models/parts.mjs); bump when it changes
-export const PARTS_VERSION = 3
+export const PARTS_VERSION = 4
 
 export const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 export const ASSETS_DIR = path.join(REPO_ROOT, 'assets')

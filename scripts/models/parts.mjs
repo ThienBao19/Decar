@@ -54,14 +54,22 @@ function normalMatrix(m) {
 
 const read = (accessor, i) => accessor.getElement(i, [])
 
+// A key matches a material name as a case-insensitive substring, or exactly with a leading
+// "=" ("=rubber" is the tyre material "Rubber", not the mirror seals' "Rubber_Rough")
+export function keyMatches(materialName, key) {
+  const name = materialName.toLowerCase()
+  const k = key.toLowerCase()
+  return k.startsWith('=') ? name === k.slice(1) : name.includes(k)
+}
+
 function matchedPrimitives(doc, keys) {
   const out = []
   for (const node of doc.getRoot().listNodes()) {
     const mesh = node.getMesh()
     if (!mesh) continue
     for (const prim of mesh.listPrimitives()) {
-      const name = prim.getMaterial()?.getName().toLowerCase() ?? ''
-      if (keys.some((k) => name.includes(k.toLowerCase()))) out.push({ node, mesh, prim })
+      const name = prim.getMaterial()?.getName() ?? ''
+      if (keys.some((k) => keyMatches(name, k))) out.push({ node, mesh, prim })
     }
   }
   return out

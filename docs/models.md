@@ -61,11 +61,11 @@ screenshots as the `model-snapshots` artifact for review.
    - `studio`: add it **only when the model meets the realism bar** (PBR materials, correct proportions, visible interior). Without it the vehicle shows photos, not a 3D stand-in.
    - `lengthM`: real body length in metres; the model is scaled to it.
    - `forward`: axis the nose points along in the file. Check it with the snapshot: the `front34` image must show the front.
-   - Keys under `materials`, `paint.materials` and `lights` are case-insensitive substrings of glTF material names; `models:check` rejects keys that match nothing.
+   - Keys under `materials`, `paint.materials` and `lights` are case-insensitive substrings of glTF material names; `models:check` rejects keys that match nothing. In `parts`, a key starting with `=` must equal the whole name (`"=rubber"` takes the tyres' `Rubber`, not the mirror seals' `Rubber_Rough`).
    - `parts`: `{ "wheels": ["m8rim"], "brakes": ["caliper"], "glass": ["windows"] }`, material substrings of the wheel/tyre, brake and window geometry. Required with `studio`; see **Parts contract**. Optional `"remove": ["shadow"]` drops geometry the build should not ship, such as a baked shadow plane, before anything else (it would otherwise stretch the bounds the corners are measured from).
    - `textureFixes`: `[{ "material": "interior7", "rect": [0, 0, 1, 0.0625], "color": "#262628", "reason": "…" }]` paints a rectangle (`[left, top, right, bottom]`, 0..1) of a material's base colour texture before compression, for atlas regions the author left as a placeholder. Prefer fixing the source; use this when the source is a third-party download.
    - `budgetException`: `{ "maxTriangles": n, "reason": "…" }` when a model legitimately exceeds 250k triangles.
-4. Run `pnpm models:build`, then `pnpm models:check`.
+4. Run `pnpm models:build`, then `pnpm models:check`. The build converts `KHR_materials_pbrSpecularGlossiness` sources to metal/rough (three.js no longer reads spec/gloss) and drops all-black `COLOR_0` vertex colours, which some exporters write and which would turn any repaint black.
 5. Start the web app and run `pnpm models:snapshot`; open `artifacts/model-snapshots/index.html` and go through the **Realism checklist** on all five views (four outside, one from the driver's seat).
 6. Commit `assets/`, `apps/web/public/models/`, `apps/web/public/environments/` and `apps/web/src/generated/` together.
 
@@ -182,7 +182,11 @@ Classic builder bodies added on 2026-11-30 (CC-BY-4.0, license read from the Ske
 | `nissan-skyline-c110` | Martin Trafas (TinoD2) | Blender-native object names, own rims and tyres |
 | `mazda-rx7-fd` | wallon (realwallon) | "modeled in Blender, textured in Substance Painter" |
 
-Rejected the same day: the "2020 Ferrari Roma" by ddiaz-design (its description says "Based on a CSR2
+Added on 2026-12-03: `honda-civic-fe`, Honda Civic (11th gen) by Ricy (ngon_3d), CC-BY-4.0: "an old model, created right after the video reveal"; 3ds Max scene with KeyShot material names. It covers the catalogue's 2023–2025 Civics.
+
+Rejected on 2026-12-03: a "Ford F-150 Raptor" by Vehsource / VHS Mods (GTA V vehicle conventions inside: `[wheel_lf]`, `bodyshell`, `bonnet`, `PAINT_2`, `vehicle_generic_tyrewallblack`), and a "Ford F-150 Lightning" by GabyMGarcia whose licence is fine but whose cab is an empty shell (no interior, so it fails the realism checklist).
+
+Rejected on 2026-11-30: the "2020 Ferrari Roma" by ddiaz-design (its description says "Based on a CSR2
 3d model", i.e. extracted from the CSR Racing 2 game; its part names `…RewardRecycled…_lodA` match),
 and earlier a Toyota Hilux (GTA mod) and a Corvette C8 (mentions Forza / Project Cars). A free model
 whose description or file names point at a game is never accepted, whatever license it is tagged with.

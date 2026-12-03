@@ -238,6 +238,94 @@
         "from": 2021
       }
     },
+    "honda-civic-fe": {
+      "arPath": "/models/honda-civic-fe.ar.glb?v=d79c209a081f",
+      "credit": {
+        "author": "Ricy (ngon_3d)",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/honda-civic-2022-free-download-d5ca29a5d2f341b691118ffb5560b19b"
+      },
+      "hasBrakes": false,
+      "match": [
+        "honda civic"
+      ],
+      "path": "/models/honda-civic-fe.glb?v=5edf9c3c81c3",
+      "studio": {
+        "builder": {
+          "rims": [
+            "carpaint_simple_onyx"
+          ]
+        },
+        "forward": "+z",
+        "lengthM": 4.674,
+        "lights": {
+          "head": [
+            "front_lights"
+          ],
+          "tail": [
+            "rear_lights"
+          ]
+        },
+        "materials": {
+          "=rubber": {
+            "metalness": 0,
+            "roughness": 0.9
+          },
+          "carpaint_flakes": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.04,
+            "color": "#24406b",
+            "metalness": 0.1,
+            "roughness": 0.3
+          },
+          "carpaint_simple_onyx": {
+            "color": "#1c1d20",
+            "metalness": 0.6,
+            "roughness": 0.3
+          },
+          "glass_clear_distorted": {
+            "metalness": 0,
+            "opacity": 0.35,
+            "roughness": 0.02
+          }
+        },
+        "paint": {
+          "materials": [
+            "carpaint_flakes"
+          ],
+          "presets": [
+            {
+              "hex": "#24406b",
+              "name": "Aegean Blue"
+            },
+            {
+              "hex": "#ecebe6",
+              "name": "Platinum White"
+            },
+            {
+              "hex": "#101114",
+              "name": "Crystal Black"
+            },
+            {
+              "hex": "#b5121b",
+              "name": "Rallye Red"
+            },
+            {
+              "hex": "#7b7f84",
+              "name": "Sonic Gray"
+            },
+            {
+              "hex": "#a9acaf",
+              "name": "Lunar Silver"
+            }
+          ]
+        }
+      },
+      "title": "Honda Civic (11th gen)",
+      "years": {
+        "from": 2022
+      }
+    },
     "mazda-rx7-fd": {
       "arPath": "/models/mazda-rx7-fd.ar.glb?v=0aed0e814fcc",
       "credit": {

@@ -71,7 +71,7 @@ describe('model-registry', () => {
   })
 
   it('lists only studio models', () => {
-    expect(listStudioModels().map((m) => m.id)).toEqual(['bmw-m3-e30', 'bmw-m4-g82', 'mazda-rx7-fd', 'nissan-skyline-c110'])
+    expect(listStudioModels().map((m) => m.id)).toEqual(['bmw-m3-e30', 'bmw-m4-g82', 'honda-civic-fe', 'mazda-rx7-fd', 'nissan-skyline-c110'])
   })
 
   it('returns a classic body only for its own years, never for a current car of the same name', () => {
@@ -80,6 +80,11 @@ describe('model-registry', () => {
     expect(getStudioModel('Mazda', 'RX-7', 1995)?.id).toBe('mazda-rx7-fd')
     expect(getStudioModel('Nissan', 'Skyline GT-R', 1973)?.id).toBe('nissan-skyline-c110')
     expect(getStudioModel('Nissan', 'GT-R', 2024)).toBeNull()
+  })
+
+  it('returns the 11th-gen Civic for current catalog Civics, not for older ones', () => {
+    expect(getStudioModel('HONDA', 'Civic', 2024)?.id).toBe('honda-civic-fe')
+    expect(getStudioModel('Honda', 'Civic', 2021)).toBeNull()
   })
 
   it('returns whether a model has separate brakes for caliper colours', () => {

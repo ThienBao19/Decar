@@ -9,7 +9,7 @@ import {
   arOutputPath, ENVS_OUT_DIR, LOCK_FILE, MAX_BYTES, MODELS_OUT_DIR, REGISTRY_FILE, envConfigHash, isLfsPointer, loadAssets, maxTrianglesFor,
   modelConfigHash, readGlbJson, renderRegistry, sha256,
 } from './lib.mjs'
-import { CORNERS, axesFor, cornerOf } from './parts.mjs'
+import { CORNERS, axesFor, cornerOf, keyMatches } from './parts.mjs'
 
 // Realism floor for studio models; see "Realism checklist" in docs/models.md
 const MIN_STUDIO_TRIANGLES = 50_000
@@ -28,9 +28,8 @@ function checkStudioNames(manifest, materialNames, errors) {
     ...(studio.builder?.rims ?? []),
     ...(studio.builder?.livery ?? []),
   ]
-  const lower = materialNames.map((n) => n.toLowerCase())
   for (const key of new Set(keys)) {
-    if (!lower.some((n) => n.includes(key.toLowerCase()))) {
+    if (!materialNames.some((n) => keyMatches(n, key))) {
       errors.push(`${manifest.id}: studio key "${key}" matches no material in the model`)
     }
   }
