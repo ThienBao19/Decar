@@ -31,8 +31,17 @@ export default function StudioBuilderPage() {
 
   // ?id from window, not useSearchParams, to avoid a Suspense bailout on this client page
   useEffect(() => {
-    const id = new URLSearchParams(window.location.search).get('id')
-    if (!id) return
+    const params = new URLSearchParams(window.location.search)
+    const id = params.get('id')
+    if (!id) {
+      // ?model=<id> from the Originals page: start a build on that body in its stock paint
+      const bodyId = params.get('model')
+      const body = bodyId ? getModel(bodyId) : null
+      if (body?.studio) {
+        useStudioBuildStore.getState().changeBody(body.id, body.studio.paint?.presets[0]?.hex ?? DEFAULT_PAINT)
+      }
+      return
+    }
     load(id)
       .then(() => {
         const ownId = useStudioBuildStore.getState().savedId

@@ -6,6 +6,7 @@ import { MobileNav } from './MobileNav'
 
 const NAV_LINKS = [
   { href: '/vehicles', label: 'Vehicles' },
+  { href: '/originals', label: 'Originals' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/builder', label: 'Builder' },
 ]
