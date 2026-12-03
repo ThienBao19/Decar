@@ -6,7 +6,7 @@ import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions'
-import { cloneDocument, dedup, draco, prune, simplify, textureCompress, weld } from '@gltf-transform/functions'
+import { cloneDocument, dedup, draco, metalRough, prune, simplify, textureCompress, weld } from '@gltf-transform/functions'
 import draco3d from 'draco3dgltf'
 import { MeshoptSimplifier } from 'meshoptimizer'
 import sharp from 'sharp'
@@ -50,9 +50,31 @@ async function applyTextureFixes(doc, manifest) {
   }
 }
 
+// Some exporters write COLOR_0 as all zeros. It carries nothing, yet it multiplies every
+// colour to black, so a painted panel could never be recoloured
+function dropBlackVertexColors(doc) {
+  const v = []
+  for (const mesh of doc.getRoot().listMeshes()) {
+    for (const prim of mesh.listPrimitives()) {
+      const colors = prim.getAttribute('COLOR_0')
+      if (!colors) continue
+      let isBlack = true
+      for (let i = 0; i < colors.getCount() && isBlack; i++) {
+        colors.getElement(i, v)
+        isBlack = v[0] === 0 && v[1] === 0 && v[2] === 0
+      }
+      if (isBlack) prim.setAttribute('COLOR_0', null)
+    }
+  }
+}
+
 async function optimizeModel(io, sourcePath, outPath, manifest) {
   const maxTriangles = maxTrianglesFor(manifest)
   const doc = await io.read(sourcePath)
+  // three.js dropped KHR_materials_pbrSpecularGlossiness; convert such sources to metal/rough
+  // (a no-op for every other model)
+  await doc.transform(metalRough())
+  dropBlackVertexColors(doc)
   await applyTextureFixes(doc, manifest)
   splitParts(doc, manifest)
   await doc.transform(dedup(), prune(), weld())
