@@ -5,7 +5,7 @@
   "credit": {
     "author": "Decar (procedural generator)",
     "license": "Proprietary",
-    "source": "scripts/models/generator/sedan.py"
+    "source": "scripts/models/generator/car.py (design s1)"
   },
   "match": [],
   "years": {
