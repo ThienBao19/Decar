@@ -11,7 +11,7 @@ from mathutils.bvhtree import BVHTree
 # ---------------------------------------------------------------- design: Decar S1, our own proportions
 P = {
     'length': 4.82, 'width': 1.88, 'height': 1.40, 'wheelbase': 2.88, 'track': 1.60,
-    'front_overhang': 0.96, 'rim_in': 19, 'tyre_w': 0.245, 'tyre_ratio': 0.40,
+    'front_overhang': 0.96, 'rim_in': 20, 'tyre_w': 0.255, 'tyre_ratio': 0.35,
 }
 L, W, H = P['length'], P['width'], P['height']
 HL, HW = L / 2, W / 2
@@ -24,11 +24,11 @@ SIDE_Y = P['track'] / 2 + 0.025
 
 # Side profile (u = 0 rear bumper, 1 nose), belt line and plan half width, in metres
 TOP = [(0.0, 0.62), (0.012, 0.84), (0.04, 0.935), (0.10, 0.965), (0.17, 1.04), (0.27, 1.24), (0.36, 1.37),
-       (0.46, 1.40), (0.54, 1.39), (0.585, 1.355), (0.65, 1.19), (0.715, 1.00), (0.76, 0.945), (0.86, 0.88),
-       (0.94, 0.80), (0.978, 0.70), (1.0, 0.52)]
+       (0.46, 1.40), (0.54, 1.39), (0.585, 1.355), (0.65, 1.19), (0.715, 1.00), (0.76, 0.935), (0.86, 0.855),
+       (0.94, 0.785), (0.978, 0.70), (1.0, 0.52)]
 BOTTOM = [(0.0, 0.36), (0.035, 0.24), (0.10, 0.16), (0.20, 0.135), (0.82, 0.135), (0.92, 0.165), (0.975, 0.24), (1.0, 0.32)]
-BELT = [(0.0, 0.82), (0.10, 0.955), (0.30, 0.975), (0.55, 0.985), (0.72, 0.985), (0.85, 0.93), (1.0, 0.80)]
-PLAN = [(0.0, 0.84), (0.012, 0.895), (0.045, 0.925), (0.14, 0.94), (0.84, 0.94), (0.94, 0.93), (0.982, 0.895), (1.0, 0.80)]
+BELT = [(0.0, 0.80), (0.10, 0.92), (0.30, 0.935), (0.55, 0.945), (0.72, 0.945), (0.85, 0.90), (1.0, 0.78)]
+PLAN = [(0.0, 0.84), (0.012, 0.895), (0.045, 0.925), (0.14, 0.94), (0.84, 0.94), (0.94, 0.925), (0.982, 0.88), (1.0, 0.78)]
 # Glass and pillars along u
 WS0, WS1, RG0, RG1 = 0.715, 0.585, 0.17, 0.37
 FRONT_WIN = (0.522, 0.69)
@@ -38,7 +38,7 @@ B_PILLAR = (0.482, 0.522)
 # Cage points per half section, bottom centre to roof centre. Subdivision smooths the panels;
 # creased edges along these indices keep the feature lines sharp.
 ROCKER, SHOULDER, BELT_I, ROOF_EDGE = 4, 8, 10, 12
-CREASES = {2: 0.7, ROCKER: 0.85, SHOULDER: 1.0, BELT_I: 0.9, ROOF_EDGE: 0.55}
+CREASES = {2: 0.7, ROCKER: 0.85, 5: 0.75, SHOULDER: 1.0, BELT_I: 0.9, ROOF_EDGE: 0.55}
 
 
 def u_to_x(u):
@@ -82,7 +82,7 @@ def cage_section(u):
     zs = min(zbelt, zt - 0.03)
     zm = zb + 0.45 * (zs - zb)
     pts = [(0.0, zb), (0.62 * ym, zb), (0.93 * ym, zb + 0.012), (0.972 * ym, zb + 0.075), (0.982 * ym, zb + 0.125),
-           (0.995 * ym, zb + 0.25), (ym, zm), (0.996 * ym, zs - 0.09), (0.986 * ym, zs - 0.03), (0.955 * ym, zs)]
+           (0.982 * ym, zb + 0.25), (ym, zm), (0.996 * ym, zs - 0.09), (0.986 * ym, zs - 0.03), (0.955 * ym, zs)]
     gh = [(0.92 * ym, zbelt + 0.01), (0.82 * ym, zbelt + 0.5 * (zt - zbelt)), (0.72 * ym, zt - 0.06),
           (0.42 * ym, zt - 0.012), (0.0, zt)]
     deck = [(0.88 * ym, zt - 0.02), (0.78 * ym, zt - 0.012), (0.62 * ym, zt - 0.006), (0.32 * ym, zt - 0.001), (0.0, zt)]
@@ -245,7 +245,7 @@ def build_body():
     for x in AXLES:
         for side in (1, -1):
             bm2 = bmesh.new()
-            bmesh.ops.create_cone(bm2, cap_ends=True, segments=64, radius1=TYRE_R + 0.045, radius2=TYRE_R + 0.045, depth=0.62)
+            bmesh.ops.create_cone(bm2, cap_ends=True, segments=64, radius1=TYRE_R + 0.028, radius2=TYRE_R + 0.028, depth=0.62)
             cm = bpy.data.meshes.new('arch')
             bm2.to_mesh(cm)
             bm2.free()
@@ -410,10 +410,10 @@ def details(body):
         taillight(bvh, side)
         origin = LEFT if side > 0 else RIGHT
         for x in (1.0, 0.03, -0.88):
-            surface_patch(bvh, 'gap', 'gap', origin, grid(x - 0.003, x + 0.003, 0.30, 0.975, 2, 16), 0.0015)
+            surface_patch(bvh, 'gap', 'gap', origin, grid(x - 0.003, x + 0.003, 0.30, 0.935, 2, 16), 0.0015)
         surface_patch(bvh, 'gap', 'gap', origin, grid(-0.88, 1.0, 0.30, 0.306, 24, 2), 0.0015)
         for x in (0.60, -0.42):
-            surface_patch(bvh, 'handle', 'chrome', origin, grid(x - 0.08, x + 0.08, 0.905, 0.925, 6, 3), 0.008)
+            surface_patch(bvh, 'handle', 'chrome', origin, grid(x - 0.08, x + 0.08, 0.87, 0.89, 6, 3), 0.008)
         surface_patch(bvh, 'intake', 'grille', FRONT, grid(side * 0.50, side * 0.78, 0.30, 0.42, 8, 5), 0.003)
     bar = [p for p, _ in (hit_point(bvh, REAR, -0.88 + 1.76 * i / 47, 0.852, 0.008) for i in range(48)) if p is not None]
     tube('tail_led', 'tail', bar, 0.006)
@@ -452,8 +452,14 @@ def window_surround(bvh):
         follow_strip(bvh, 'roof_trim', 'trim', origin, REAR_WIN[0] - 0.01, FRONT_WIN[1] + 0.02, roof_edge, 0.03, 0.003)
 
 
+def side_skirts(bvh):
+    x0, x1 = REAR_X + TYRE_R + 0.06, FRONT_X - TYRE_R - 0.06
+    for origin in (LEFT, RIGHT):
+        surface_patch(bvh, 'side_skirt', 'trim', origin, grid(x0, x1, 0.15, 0.235, 30, 4), 0.003)
+
+
 def arch_lips(bvh):
-    r = TYRE_R + 0.058
+    r = TYRE_R + 0.041
     for x in AXLES:
         for origin in (LEFT, RIGHT):
             path = []
@@ -639,6 +645,7 @@ def main():
     details(body)
     window_surround(body_bvh(body))
     arch_lips(body_bvh(body))
+    side_skirts(body_bvh(body))
     for side in (1, -1):
         mirror(side)
     for x in AXLES:
