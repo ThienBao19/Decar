@@ -25,8 +25,8 @@ SIDE_Y = P['track'] / 2 + 0.025
 # Side profile (u = 0 rear bumper, 1 nose), belt line and plan half width, in metres
 TOP = [(0.0, 0.62), (0.012, 0.84), (0.04, 0.935), (0.10, 0.965), (0.17, 1.04), (0.27, 1.24), (0.36, 1.37),
        (0.46, 1.40), (0.54, 1.39), (0.585, 1.355), (0.65, 1.19), (0.715, 1.00), (0.76, 0.935), (0.86, 0.855),
-       (0.94, 0.785), (0.978, 0.70), (1.0, 0.52)]
-BOTTOM = [(0.0, 0.36), (0.035, 0.24), (0.10, 0.16), (0.20, 0.135), (0.82, 0.135), (0.92, 0.165), (0.975, 0.24), (1.0, 0.32)]
+       (0.94, 0.79), (0.972, 0.74), (0.988, 0.705), (1.0, 0.60)]
+BOTTOM = [(0.0, 0.36), (0.035, 0.24), (0.10, 0.16), (0.20, 0.135), (0.82, 0.135), (0.92, 0.16), (0.975, 0.215), (1.0, 0.30)]
 BELT = [(0.0, 0.80), (0.10, 0.92), (0.30, 0.935), (0.55, 0.945), (0.72, 0.945), (0.85, 0.90), (1.0, 0.78)]
 PLAN = [(0.0, 0.84), (0.012, 0.895), (0.045, 0.925), (0.14, 0.94), (0.84, 0.94), (0.94, 0.925), (0.982, 0.88), (1.0, 0.78)]
 # Glass and pillars along u
@@ -230,7 +230,7 @@ def build_body():
         for j in range(m):
             e = bm.edges.get((ring[j], ring[(j + 1) % m]))
             if e:
-                e[crease] = 0.6
+                e[crease] = 0.7
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     # recalc_face_normals guesses from one face; a closed shell must have positive volume
     if bm.calc_volume(signed=True) < 0:
@@ -340,7 +340,7 @@ def hit_point(bvh, axis, a, b, offset):
 
 def headlight(bvh, side):
     """Dark housing, two projector bowls with lenses, an L-shaped LED guide, and a clear cover."""
-    y0, y1 = side * 0.44, side * 0.87
+    y0, y1 = side * 0.44, side * 0.83
     surface_patch(bvh, 'lamp_housing', 'head_housing', FRONT, grid(y0, y1, 0.655, 0.728, 16, 7), 0.003)
     for y in (side * 0.60, side * 0.73):
         p, n = hit_point(bvh, FRONT, y, 0.688, 0.006)
@@ -364,7 +364,7 @@ def headlight(bvh, side):
             path.append(p)
     if len(path) > 2:
         tube('drl', 'head', path, 0.0055)
-    surface_patch(bvh, 'lamp_lens', 'lens', FRONT, grid(y0 - side * 0.01, y1 + side * 0.01, 0.65, 0.733, 16, 7), 0.02)
+    surface_patch(bvh, 'lamp_lens', 'lens', FRONT, grid(y0 - side * 0.01, y1, 0.65, 0.733, 16, 7), 0.012)
 
 
 def taillight(bvh, side):
@@ -403,15 +403,40 @@ def honeycomb(bvh, axis, y0, y1, z0, z1, cell):
     mesh_from(bm, 'grille_cells', 'cell')
 
 
+def gap_path(bvh, origin, pts, width=0.006):
+    """A thin shut line along a path of (x, z) points on the body side."""
+    rows = []
+    for i, (x, z) in enumerate(pts):
+        (xa, za), (xb, zb) = pts[max(i - 1, 0)], pts[min(i + 1, len(pts) - 1)]
+        tx, tz = xb - xa, zb - za
+        n = math.hypot(tx, tz) or 1
+        nx, nz = -tz / n * width / 2, tx / n * width / 2
+        rows.append([(x - nx, z - nz), (x + nx, z + nz)])
+    surface_patch(bvh, 'gap', 'gap', origin, rows, 0.0015)
+
+
+def door_lines():
+    """Front door (raked leading edge), B pillar split, rear door wrapping the rear arch, sill line."""
+    top, sill = 0.935, 0.30
+    lines = [[(0.985 + 0.05 * (1 - t), sill + (top - sill) * t) for t in [i / 15 for i in range(16)]],
+             [(0.03 + 0.03 * (1 - t), sill + (top - sill) * t) for t in [i / 15 for i in range(16)]]]
+    cx, cz, r = REAR_X, TYRE_R + 0.01, TYRE_R + 0.10
+    x_edge = REAR_X + r * math.cos(math.radians(35))
+    rear = [(x_edge, top - (top - (cz + r * math.sin(math.radians(35)))) * t) for t in [i / 10 for i in range(11)]]
+    rear += [(cx + r * math.cos(math.radians(a)), cz + r * math.sin(math.radians(a))) for a in range(35, -6, -5)]
+    lines.append(rear)
+    lines.append([(rear[-1][0] + (1.03 - rear[-1][0]) * t, sill) for t in [i / 23 for i in range(24)]])
+    return lines
+
+
 def details(body):
     bvh = body_bvh(body)
     for side in (1, -1):
         headlight(bvh, side)
         taillight(bvh, side)
         origin = LEFT if side > 0 else RIGHT
-        for x in (1.0, 0.03, -0.88):
-            surface_patch(bvh, 'gap', 'gap', origin, grid(x - 0.003, x + 0.003, 0.30, 0.935, 2, 16), 0.0015)
-        surface_patch(bvh, 'gap', 'gap', origin, grid(-0.88, 1.0, 0.30, 0.306, 24, 2), 0.0015)
+        for path in door_lines():
+            gap_path(bvh, origin, path)
         for x in (0.60, -0.42):
             surface_patch(bvh, 'handle', 'chrome', origin, grid(x - 0.08, x + 0.08, 0.87, 0.89, 6, 3), 0.008)
         surface_patch(bvh, 'intake', 'grille', FRONT, grid(side * 0.50, side * 0.78, 0.30, 0.42, 8, 5), 0.003)
