@@ -1,5 +1,6 @@
-# Decar procedural car generator: Decar S1, an original sedan (no external meshes or textures)
-# blender --background --python scripts/models/generator/sedan.py -- <out.glb>
+# Decar procedural car generator: original cars, no external meshes or textures
+# blender --background --python scripts/models/generator/car.py -- <design> <out.glb>
+#   design: s1 (Decar S1 sedan) or x1 (Decar X1 SUV)
 import math
 import sys
 
@@ -8,11 +9,50 @@ import bpy
 from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
-# ---------------------------------------------------------------- design: Decar S1, our own proportions
-P = {
-    'length': 4.82, 'width': 1.88, 'height': 1.40, 'wheelbase': 2.88, 'track': 1.60,
-    'front_overhang': 0.96, 'rim_in': 20, 'tyre_w': 0.255, 'tyre_ratio': 0.35,
+# ---------------------------------------------------------------- designs: our own proportions
+# Profiles run along u (0 = rear bumper, 1 = nose) in metres. Detail heights are the sedan's;
+# front_dz / rear_dz / cabin_dz lift the lamps, grilles, plates and the cabin for taller bodies.
+DESIGNS = {
+    's1': {
+        'P': {'length': 4.82, 'width': 1.88, 'height': 1.40, 'wheelbase': 2.88, 'track': 1.60,
+              'front_overhang': 0.96, 'rim_in': 20, 'tyre_w': 0.255, 'tyre_ratio': 0.35},
+        'TOP': [(0.0, 0.62), (0.012, 0.84), (0.022, 0.952), (0.045, 0.944), (0.10, 0.965), (0.17, 1.04), (0.27, 1.24),
+                (0.36, 1.37), (0.46, 1.40), (0.54, 1.39), (0.585, 1.355), (0.65, 1.19), (0.715, 1.00), (0.76, 0.935),
+                (0.86, 0.855), (0.94, 0.79), (0.972, 0.74), (0.988, 0.705), (1.0, 0.60)],
+        'BOTTOM': [(0.0, 0.30), (0.03, 0.215), (0.10, 0.16), (0.20, 0.135), (0.82, 0.135), (0.92, 0.16), (0.975, 0.215), (1.0, 0.30)],
+        'BELT': [(0.0, 0.80), (0.10, 0.92), (0.30, 0.935), (0.55, 0.945), (0.72, 0.945), (0.85, 0.90), (1.0, 0.78)],
+        'PLAN': [(0.0, 0.84), (0.012, 0.895), (0.045, 0.925), (0.14, 0.94), (0.84, 0.94), (0.94, 0.925), (0.982, 0.88), (1.0, 0.78)],
+        'WS': (0.715, 0.585), 'RG': (0.17, 0.37),
+        'FRONT_WIN': (0.522, 0.69), 'REAR_WIN': (0.285, 0.482), 'QUARTER_WIN': None, 'B_PILLAR': (0.482, 0.522),
+        'haunch': 0.018, 'front_dz': 0.0, 'rear_dz': 0.0, 'cabin_dz': 0.0,
+        'door_top': 0.935, 'sill': 0.30, 'b_split_x': 0.03, 'handle_z': 0.87, 'mirror_dz': 0.0, 'mirror_dy': 0.0,
+        'skirt': (0.15, 0.235), 'arch_lip': ('paint', 0.011, 0.041), 'trunk_gap_x': -1.66,
+        'roof_rails': False, 'exhaust': True, 'skid_key': 'grille',
+    },
+    'x1': {
+        'P': {'length': 4.75, 'width': 1.92, 'height': 1.70, 'wheelbase': 2.92, 'track': 1.64,
+              'front_overhang': 0.92, 'rim_in': 21, 'tyre_w': 0.275, 'tyre_ratio': 0.45},
+        # Roof falls gently to a spoiler over the tailgate; a more raked windshield
+        'TOP': [(0.0, 0.80), (0.012, 1.00), (0.03, 1.28), (0.06, 1.50), (0.085, 1.58), (0.10, 1.59), (0.30, 1.66),
+                (0.50, 1.70), (0.56, 1.695), (0.585, 1.68), (0.65, 1.50), (0.725, 1.26), (0.78, 1.225), (0.88, 1.205),
+                (0.95, 1.18), (0.982, 1.12), (1.0, 0.96)],
+        'BOTTOM': [(0.0, 0.45), (0.04, 0.32), (0.12, 0.22), (0.20, 0.20), (0.82, 0.20), (0.92, 0.24), (0.975, 0.34), (1.0, 0.44)],
+        'BELT': [(0.0, 1.10), (0.08, 1.26), (0.20, 1.22), (0.30, 1.19), (0.55, 1.17), (0.72, 1.18), (0.85, 1.19), (1.0, 1.12)],
+        'PLAN': [(0.0, 0.88), (0.015, 0.93), (0.05, 0.955), (0.14, 0.96), (0.84, 0.96), (0.94, 0.95), (0.982, 0.92), (1.0, 0.84)],
+        'WS': (0.725, 0.585), 'RG': (0.035, 0.10),
+        'FRONT_WIN': (0.53, 0.705), 'REAR_WIN': (0.305, 0.505), 'QUARTER_WIN': (0.17, 0.28), 'B_PILLAR': (0.505, 0.53),
+        'haunch': 0.012, 'front_dz': 0.36, 'rear_dz': 0.25, 'cabin_dz': 0.25,
+        'door_top': 1.15, 'sill': 0.36, 'b_split_x': 0.08, 'handle_z': 1.09, 'mirror_dz': 0.22, 'mirror_dy': 0.02,
+        'skirt': (0.20, 0.40), 'arch_lip': ('trim', 0.03, 0.05), 'trunk_gap_x': None,
+        'roof_rails': True, 'exhaust': False, 'skid_key': 'chrome',
+    },
 }
+
+ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
+DESIGN_NAME = ARGS[0] if len(ARGS) > 1 else 's1'
+OUT = ARGS[-1] if ARGS else 'car.glb'
+D = DESIGNS[DESIGN_NAME]
+P = D['P']
 L, W, H = P['length'], P['width'], P['height']
 HL, HW = L / 2, W / 2
 RIM_R = P['rim_in'] * 0.0254 / 2
@@ -21,19 +61,12 @@ FRONT_X = HL - P['front_overhang']
 REAR_X = FRONT_X - P['wheelbase']
 AXLES = [FRONT_X, REAR_X]
 SIDE_Y = P['track'] / 2 + 0.025
-
-# Side profile (u = 0 rear bumper, 1 nose), belt line and plan half width, in metres
-TOP = [(0.0, 0.62), (0.012, 0.84), (0.022, 0.952), (0.045, 0.944), (0.10, 0.965), (0.17, 1.04), (0.27, 1.24), (0.36, 1.37),
-       (0.46, 1.40), (0.54, 1.39), (0.585, 1.355), (0.65, 1.19), (0.715, 1.00), (0.76, 0.935), (0.86, 0.855),
-       (0.94, 0.79), (0.972, 0.74), (0.988, 0.705), (1.0, 0.60)]
-BOTTOM = [(0.0, 0.30), (0.03, 0.215), (0.10, 0.16), (0.20, 0.135), (0.82, 0.135), (0.92, 0.16), (0.975, 0.215), (1.0, 0.30)]
-BELT = [(0.0, 0.80), (0.10, 0.92), (0.30, 0.935), (0.55, 0.945), (0.72, 0.945), (0.85, 0.90), (1.0, 0.78)]
-PLAN = [(0.0, 0.84), (0.012, 0.895), (0.045, 0.925), (0.14, 0.94), (0.84, 0.94), (0.94, 0.925), (0.982, 0.88), (1.0, 0.78)]
-# Glass and pillars along u
-WS0, WS1, RG0, RG1 = 0.715, 0.585, 0.17, 0.37
-FRONT_WIN = (0.522, 0.69)
-REAR_WIN = (0.285, 0.482)
-B_PILLAR = (0.482, 0.522)
+TOP, BOTTOM, BELT, PLAN = D['TOP'], D['BOTTOM'], D['BELT'], D['PLAN']
+WS0, WS1 = D['WS']
+RG0, RG1 = D['RG']
+FRONT_WIN, REAR_WIN, QUARTER_WIN, B_PILLAR = D['FRONT_WIN'], D['REAR_WIN'], D['QUARTER_WIN'], D['B_PILLAR']
+WINDOWS = [w for w in (FRONT_WIN, REAR_WIN, QUARTER_WIN) if w]
+FZ, RZ, CZ = D['front_dz'], D['rear_dz'], D['cabin_dz']
 
 # Cage points per half section, bottom centre to roof centre. Subdivision smooths the panels;
 # creased edges along these indices keep the feature lines sharp.
@@ -72,7 +105,7 @@ def smoothstep(a, b, x):
 def haunch(u):
     """Extra half width over the rear wheels: a sporty hip."""
     rear = (REAR_X + HL) / L
-    return 0.018 * math.exp(-((u - rear) / 0.09) ** 2)
+    return D['haunch'] * math.exp(-((u - rear) / 0.09) ** 2)
 
 
 def cage_section(u):
@@ -94,7 +127,7 @@ def cage_section(u):
 def stations():
     """Section positions: dense at the ends, and exactly on every glass and pillar boundary."""
     us = {round(0.5 - 0.5 * math.cos(math.pi * i / 56), 5) for i in range(57)}
-    us |= {WS0, WS1, RG0, RG1, *FRONT_WIN, *REAR_WIN, *B_PILLAR}
+    us |= {WS0, WS1, RG0, RG1, *B_PILLAR, *(b for w in WINDOWS for b in w)}
     return sorted(us)
 
 
@@ -106,7 +139,7 @@ def face_material(u, row, g):
     in_rg = RG0 <= u <= RG1
     if row >= ROOF_EDGE:
         return 2 if (in_ws or in_rg) else 0
-    if FRONT_WIN[0] <= u <= FRONT_WIN[1] or REAR_WIN[0] <= u <= REAR_WIN[1]:
+    if any(w[0] <= u <= w[1] for w in WINDOWS):
         return 2
     if B_PILLAR[0] <= u <= B_PILLAR[1] or in_ws:
         return 1
@@ -344,9 +377,9 @@ def hit_point(bvh, axis, a, b, offset):
 def headlight(bvh, side):
     """Dark housing, two projector bowls with lenses, an L-shaped LED guide, and a clear cover."""
     y0, y1 = side * 0.44, side * 0.83
-    surface_patch(bvh, 'lamp_housing', 'head_housing', FRONT, grid(y0, y1, 0.655, 0.728, 16, 7), 0.003)
+    surface_patch(bvh, 'lamp_housing', 'head_housing', FRONT, grid(y0, y1, 0.655 + FZ, 0.728 + FZ, 16, 7), 0.003)
     for y in (side * 0.60, side * 0.73):
-        p, n = hit_point(bvh, FRONT, y, 0.688, 0.006)
+        p, n = hit_point(bvh, FRONT, y, 0.688 + FZ, 0.006)
         if p is None:
             continue
         bm = bmesh.new()
@@ -358,31 +391,31 @@ def headlight(bvh, side):
         orient(mesh_from(bm, 'projector_lens', 'head'), p, n, 0.012)
     path = []
     for i in range(18):
-        p, _ = hit_point(bvh, FRONT, y0 + (y1 - y0) * i / 17, 0.719, 0.008)
+        p, _ = hit_point(bvh, FRONT, y0 + (y1 - y0) * i / 17, 0.719 + FZ, 0.008)
         if p is not None:
             path.append(p)
     for i in range(1, 7):
-        p, _ = hit_point(bvh, FRONT, y1 - side * 0.01, 0.719 - 0.055 * i / 6, 0.008)
+        p, _ = hit_point(bvh, FRONT, y1 - side * 0.01, 0.719 + FZ - 0.055 * i / 6, 0.008)
         if p is not None:
             path.append(p)
     if len(path) > 2:
         tube('drl', 'head', path, 0.0055)
-    surface_patch(bvh, 'lamp_lens', 'lens', FRONT, grid(y0 - side * 0.01, y1, 0.65, 0.733, 16, 7), 0.012)
+    surface_patch(bvh, 'lamp_lens', 'lens', FRONT, grid(y0 - side * 0.01, y1, 0.65 + FZ, 0.733 + FZ, 16, 7), 0.012)
 
 
 def taillight(bvh, side):
     """Dark housing with a C-shaped LED guide, under a clear cover."""
     y0, y1 = side * 0.30, side * 0.91
-    surface_patch(bvh, 'tail_housing', 'head_housing', REAR, grid(y0, y1, 0.80, 0.875, 16, 6), 0.003)
-    surface_patch(bvh, 'tail_glow', 'tail', REAR, grid(side * 0.62, side * 0.88, 0.815, 0.835, 10, 2), 0.005)
+    surface_patch(bvh, 'tail_housing', 'head_housing', REAR, grid(y0, y1, 0.80 + RZ, 0.875 + RZ, 16, 6), 0.003)
+    surface_patch(bvh, 'tail_glow', 'tail', REAR, grid(side * 0.62, side * 0.88, 0.815 + RZ, 0.835 + RZ, 10, 2), 0.005)
     path = []
     for i in range(8):
-        p, _ = hit_point(bvh, REAR, y1 - side * 0.015, 0.81 + 0.06 * i / 7, 0.008)
+        p, _ = hit_point(bvh, REAR, y1 - side * 0.015, 0.81 + RZ + 0.06 * i / 7, 0.008)
         if p is not None:
             path.append(p)
     if len(path) > 2:
         tube('tail_c', 'tail', path, 0.006)
-    surface_patch(bvh, 'tail_lens', 'lens', REAR, grid(y0, y1 + side * 0.01, 0.795, 0.88, 16, 6), 0.018)
+    surface_patch(bvh, 'tail_lens', 'lens', REAR, grid(y0, y1 + side * 0.01, 0.795 + RZ, 0.88 + RZ, 16, 6), 0.018)
 
 
 def honeycomb(bvh, axis, y0, y1, z0, z1, cell):
@@ -420,9 +453,9 @@ def gap_path(bvh, origin, pts, width=0.006):
 
 def door_lines():
     """Front door (raked leading edge), B pillar split, rear door wrapping the rear arch, sill line."""
-    top, sill = 0.935, 0.30
+    top, sill = D['door_top'], D['sill']
     lines = [[(0.985 + 0.05 * (1 - t), sill + (top - sill) * t) for t in [i / 15 for i in range(16)]],
-             [(0.03 + 0.03 * (1 - t), sill + (top - sill) * t) for t in [i / 15 for i in range(16)]]]
+             [(D['b_split_x'] + 0.03 * (1 - t), sill + (top - sill) * t) for t in [i / 15 for i in range(16)]]]
     cx, cz, r = REAR_X, TYRE_R + 0.01, TYRE_R + 0.10
     x_edge = REAR_X + r * math.cos(math.radians(35))
     rear = [(x_edge, top - (top - (cz + r * math.sin(math.radians(35)))) * t) for t in [i / 10 for i in range(11)]]
@@ -441,22 +474,22 @@ def details(body):
         for path in door_lines():
             gap_path(bvh, origin, path)
         for x in (0.60, -0.42):
-            surface_patch(bvh, 'handle', 'chrome', origin, grid(x - 0.08, x + 0.08, 0.87, 0.89, 6, 3), 0.008)
-        surface_patch(bvh, 'intake', 'grille', FRONT, grid(side * 0.50, side * 0.78, 0.30, 0.42, 8, 5), 0.003)
-    bar = [p for p, _ in (hit_point(bvh, REAR, -0.88 + 1.76 * i / 47, 0.852, 0.008) for i in range(48)) if p is not None]
+            surface_patch(bvh, 'handle', 'chrome', origin, grid(x - 0.08, x + 0.08, D['handle_z'], D['handle_z'] + 0.02, 6, 3), 0.008)
+        surface_patch(bvh, 'intake', 'grille', FRONT, grid(side * 0.50, side * 0.78, 0.30 + FZ, 0.42 + FZ, 8, 5), 0.003)
+    bar = [p for p, _ in (hit_point(bvh, REAR, -0.88 + 1.76 * i / 47, 0.852 + RZ, 0.008) for i in range(48)) if p is not None]
     tube('tail_led', 'tail', bar, 0.006)
-    honeycomb(bvh, FRONT, -0.44, 0.44, 0.575, 0.69, 0.032)
-    honeycomb(bvh, FRONT, -0.48, 0.48, 0.30, 0.465, 0.036)
-    for z in (0.568, 0.697):
+    honeycomb(bvh, FRONT, -0.44, 0.44, 0.575 + FZ, 0.69 + FZ, 0.032)
+    honeycomb(bvh, FRONT, -0.48, 0.48, 0.30 + FZ, 0.465 + FZ, 0.036)
+    for z in (0.568 + FZ, 0.697 + FZ):
         surface_patch(bvh, 'grille_frame', 'chrome', FRONT, grid(-0.45, 0.45, z - 0.004, z + 0.004, 30, 2), 0.006)
-    surface_patch(bvh, 'plate_f', 'plate', FRONT, grid(-0.24, 0.24, 0.33, 0.43, 6, 3), 0.016)
-    surface_patch(bvh, 'plate_r', 'plate', REAR, grid(-0.26, 0.26, 0.56, 0.665, 6, 3), 0.008)
-    surface_patch(bvh, 'gap', 'gap', FRONT, grid(-0.82, 0.82, 0.735, 0.741, 40, 2), 0.0015)
-    surface_patch(bvh, 'splitter', 'grille', FRONT, grid(-0.80, 0.80, 0.18, 0.24, 30, 3), 0.004)
-    surface_patch(bvh, 'gap', 'gap', REAR, grid(-0.86, 0.86, 0.80, 0.806, 40, 2), 0.0015)
-    surface_patch(bvh, 'diffuser', 'grille', REAR, grid(-0.72, 0.72, 0.31, 0.41, 28, 4), 0.004)
-    for y in (-0.52, 0.52):
-        p, n = hit_point(bvh, REAR, y, 0.36, 0.0)
+    surface_patch(bvh, 'plate_f', 'plate', FRONT, grid(-0.24, 0.24, 0.33 + FZ, 0.43 + FZ, 6, 3), 0.016)
+    surface_patch(bvh, 'plate_r', 'plate', REAR, grid(-0.26, 0.26, 0.56 + RZ, 0.665 + RZ, 6, 3), 0.008)
+    surface_patch(bvh, 'gap', 'gap', FRONT, grid(-0.82, 0.82, 0.735 + FZ, 0.741 + FZ, 40, 2), 0.0015)
+    surface_patch(bvh, 'splitter', D['skid_key'], FRONT, grid(-0.80, 0.80, 0.18 + FZ, 0.24 + FZ, 30, 3), 0.004)
+    surface_patch(bvh, 'gap', 'gap', REAR, grid(-0.86, 0.86, 0.80 + RZ, 0.806 + RZ, 40, 2), 0.0015)
+    surface_patch(bvh, 'diffuser', D['skid_key'], REAR, grid(-0.72, 0.72, 0.31 + RZ, 0.41 + RZ, 28, 4), 0.004)
+    for y in ((-0.52, 0.52) if D['exhaust'] else ()):
+        p, n = hit_point(bvh, REAR, y, 0.36 + RZ, 0.0)
         if p is not None:
             bm = bmesh.new()
             box(bm, (0, 0, 0), (0.17, 0.07, 0.06))
@@ -467,9 +500,11 @@ def details(body):
             inner = mesh_from(bm, 'exhaust_inner', 'gap')
             inner.location = p + n * 0.032
     for y in (-0.80, 0.80):
-        surface_patch(bvh, 'reflector', 'tail', REAR, grid(y - 0.06, y + 0.06, 0.44, 0.46, 4, 2), 0.004)
+        surface_patch(bvh, 'reflector', 'tail', REAR, grid(y - 0.06, y + 0.06, 0.44 + RZ, 0.46 + RZ, 4, 2), 0.004)
     surface_patch(bvh, 'gap', 'gap', TOPD, grid(1.04, 1.046, -0.86, 0.86, 2, 30), 0.0015)
-    surface_patch(bvh, 'gap', 'gap', TOPD, grid(-1.66, -1.654, -0.84, 0.84, 2, 30), 0.0015)
+    if D['trunk_gap_x'] is not None:
+        x = D['trunk_gap_x']
+        surface_patch(bvh, 'gap', 'gap', TOPD, grid(x, x + 0.006, -0.84, 0.84, 2, 30), 0.0015)
     for side in (1, -1):
         surface_patch(bvh, 'gap', 'gap', TOPD, grid(1.04, 2.2, side * 0.82, side * 0.826, 20, 2), 0.0015)
 
@@ -489,18 +524,19 @@ def window_surround(bvh):
     belt = lambda u: interp(BELT, u) + 0.018
     roof_edge = lambda u: interp(TOP, u) - 0.072
     for origin in (LEFT, RIGHT):
-        follow_strip(bvh, 'belt_chrome', 'chrome', origin, REAR_WIN[0] - 0.01, FRONT_WIN[1] + 0.01, belt, 0.014, 0.004)
-        follow_strip(bvh, 'roof_trim', 'trim', origin, REAR_WIN[0] - 0.01, FRONT_WIN[1] + 0.02, roof_edge, 0.03, 0.003)
+        follow_strip(bvh, 'belt_chrome', 'chrome', origin, WINDOWS[-1][0] - 0.01, FRONT_WIN[1] + 0.01, belt, 0.014, 0.004)
+        follow_strip(bvh, 'roof_trim', 'trim', origin, WINDOWS[-1][0] - 0.01, FRONT_WIN[1] + 0.02, roof_edge, 0.03, 0.003)
 
 
 def side_skirts(bvh):
     x0, x1 = REAR_X + TYRE_R + 0.06, FRONT_X - TYRE_R - 0.06
     for origin in (LEFT, RIGHT):
-        surface_patch(bvh, 'side_skirt', 'trim', origin, grid(x0, x1, 0.15, 0.235, 30, 4), 0.003)
+        surface_patch(bvh, 'side_skirt', 'trim', origin, grid(x0, x1, D['skirt'][0], D['skirt'][1], 30, 4), 0.003)
 
 
 def arch_lips(bvh):
-    r = TYRE_R + 0.041
+    key, radius, gap = D['arch_lip']
+    r = TYRE_R + gap
     for x in AXLES:
         for origin in (LEFT, RIGHT):
             path = []
@@ -510,23 +546,37 @@ def arch_lips(bvh):
                 if p is not None:
                     path.append(p)
             if len(path) > 2:
-                tube('arch_lip', 'paint', path, 0.011)
+                tube('arch_lip', key, path, radius)
+
+
+def roof_rails():
+    """Two black rails along the roof edges, raised on feet."""
+    if not D['roof_rails']:
+        return
+    for side in (1, -1):
+        us = [0.14 + (0.58 - 0.14) * i / 30 for i in range(31)]
+        pts = [Vector((u_to_x(u), side * (0.72 * interp(PLAN, u) - 0.03), interp(TOP, u) + 0.045)) for u in us]
+        tube('roof_rail', 'trim', pts, 0.014)
+        bm = bmesh.new()
+        for u in (0.16, 0.56):
+            box(bm, (u_to_x(u), side * (0.72 * interp(PLAN, u) - 0.03), interp(TOP, u) + 0.02), (0.08, 0.03, 0.05))
+        mesh_from(bm, 'rail_feet', 'trim', bevel=0.008)
 
 
 def mirror(side):
     bm = bmesh.new()
     box(bm, (0, 0, 0), (0.10, 0.20, 0.105))
     housing = mesh_from(bm, 'mirror', 'paint', bevel=0.03)
-    housing.location = (0.80, side * 1.035, 1.03)
+    housing.location = (0.80, side * (1.035 + D['mirror_dy']), 1.03 + D['mirror_dz'])
     housing.rotation_euler = (0, 0, side * math.radians(-8))
     bm = bmesh.new()
     box(bm, (0, 0, 0), (0.07, 0.10, 0.035))
     arm = mesh_from(bm, 'mirror_arm', 'trim', bevel=0.01)
-    arm.location = (0.82, side * 0.95, 1.00)
+    arm.location = (0.82, side * (0.95 + D['mirror_dy']), 1.00 + D['mirror_dz'])
     bm = bmesh.new()
     box(bm, (0, 0, 0), (0.004, 0.17, 0.08))
     face = mesh_from(bm, 'mirror_glass', 'chrome', bevel=0.002)
-    face.location = (0.748, side * 1.04, 1.03)
+    face.location = (0.748, side * (1.04 + D['mirror_dy']), 1.03 + D['mirror_dz'])
     face.rotation_euler = (0, 0, side * math.radians(-8))
 
 
@@ -606,13 +656,14 @@ def wheel(x, side):
 
 # ---------------------------------------------------------------- interior
 def interior(body):
+    before = set(bpy.data.objects)
     # Inner trim: the opaque shell offset inward and flipped, so the cabin is not see-through
     src = body.data
     bm = bmesh.new()
     bm.from_mesh(src)
     skip = [i for i, m in enumerate(src.materials) if m and m.name in ('glass', 'wheel_liner')]
     # Only the passenger cell needs lining; the nose and tail caps have no clean inward normal
-    x0, x1 = u_to_x(RG0 - 0.06), u_to_x(WS0 + 0.06)
+    x0, x1 = u_to_x(max(RG0 - 0.06, 0.06)), u_to_x(WS0 + 0.06)
     outside = [f for f in bm.faces if f.material_index in skip or not x0 < f.calc_center_median().x < x1]
     bmesh.ops.delete(bm, geom=outside, context='FACES')
     bm.normal_update()
@@ -677,16 +728,20 @@ def interior(body):
     sw = add_object('steering', revolve('steering', tube, 48, 'dash'))
     sw.location = (0.20, 0.38, 0.98)
     sw.rotation_euler = (0, math.radians(-24), math.radians(90))
+    for obj in set(bpy.data.objects) - before:
+        if obj.name != 'cabin_trim':
+            obj.location.z += CZ
 
 
 # ---------------------------------------------------------------- main
 def main():
-    out = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else 'sedan.glb'
+    out = OUT
     body = build_body()
     details(body)
     window_surround(body_bvh(body))
     arch_lips(body_bvh(body))
     side_skirts(body_bvh(body))
+    roof_rails()
     for side in (1, -1):
         mirror(side)
     for x in AXLES:
