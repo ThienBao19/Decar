@@ -238,6 +238,79 @@
         "from": 2021
       }
     },
+    "decar-s1": {
+      "arPath": "/models/decar-s1.ar.glb?v=7d67704636ee",
+      "credit": {
+        "author": "Decar (procedural generator)",
+        "license": "Proprietary",
+        "source": "scripts/models/generator/sedan.py"
+      },
+      "hasBrakes": true,
+      "match": [],
+      "path": "/models/decar-s1.glb?v=56b92bfd164a",
+      "studio": {
+        "builder": {
+          "rims": [
+            "rim"
+          ]
+        },
+        "forward": "+x",
+        "lengthM": 4.82,
+        "lights": {
+          "head": [
+            "headlight"
+          ],
+          "tail": [
+            "taillight"
+          ]
+        },
+        "materials": {
+          "glass": {
+            "metalness": 0,
+            "opacity": 0.55,
+            "roughness": 0.02
+          },
+          "lamp_lens": {
+            "metalness": 0,
+            "opacity": 0.18,
+            "roughness": 0.02
+          },
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.5,
+            "roughness": 0.3
+          }
+        },
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#24406b",
+              "name": "Decar Blue"
+            },
+            {
+              "hex": "#ecebe6",
+              "name": "Arctic White"
+            },
+            {
+              "hex": "#b5121b",
+              "name": "Ember Red"
+            },
+            {
+              "hex": "#3a3d42",
+              "name": "Graphite"
+            }
+          ]
+        }
+      },
+      "title": "Decar S1",
+      "years": {
+        "from": 2026
+      }
+    },
     "honda-civic-fe": {
       "arPath": "/models/honda-civic-fe.ar.glb?v=d79c209a081f",
       "credit": {

@@ -28,6 +28,16 @@
       "textures": 9,
       "triangles": 206593
     },
+    "decar-s1": {
+      "arBytes": 295012,
+      "arOutputHash": "7d67704636eea05ac8fecd4d4dc4a2cd2f47b4b847db372f250a66fbac55698e",
+      "bytes": 294788,
+      "configHash": "7a6496d3500f51be6031585a8acf0e5de7f9d2f6174c1ce4e1a61a767deff982",
+      "outputHash": "56b92bfd164adacb43fbd9b01913623c7cec5e0c01edf463c11f239a7fa186c4",
+      "sourceHash": "c5666cdcb311e927eb15d1a137f47789b0a04c89c91d6f245448590a0bc546ab",
+      "textures": 0,
+      "triangles": 115584
+    },
     "honda-civic-fe": {
       "arBytes": 372184,
       "arOutputHash": "d79c209a081fc544ab97881b587820d6fb72c5671481cbf5f3e76bffb799fbdb",
