@@ -23,16 +23,16 @@ AXLES = [FRONT_X, REAR_X]
 SIDE_Y = P['track'] / 2 + 0.025
 
 # Side profile (u = 0 rear bumper, 1 nose), belt line and plan half width, in metres
-TOP = [(0.0, 0.62), (0.012, 0.84), (0.04, 0.935), (0.10, 0.965), (0.17, 1.04), (0.27, 1.24), (0.36, 1.37),
+TOP = [(0.0, 0.62), (0.012, 0.84), (0.022, 0.952), (0.045, 0.944), (0.10, 0.965), (0.17, 1.04), (0.27, 1.24), (0.36, 1.37),
        (0.46, 1.40), (0.54, 1.39), (0.585, 1.355), (0.65, 1.19), (0.715, 1.00), (0.76, 0.935), (0.86, 0.855),
        (0.94, 0.79), (0.972, 0.74), (0.988, 0.705), (1.0, 0.60)]
-BOTTOM = [(0.0, 0.36), (0.035, 0.24), (0.10, 0.16), (0.20, 0.135), (0.82, 0.135), (0.92, 0.16), (0.975, 0.215), (1.0, 0.30)]
+BOTTOM = [(0.0, 0.30), (0.03, 0.215), (0.10, 0.16), (0.20, 0.135), (0.82, 0.135), (0.92, 0.16), (0.975, 0.215), (1.0, 0.30)]
 BELT = [(0.0, 0.80), (0.10, 0.92), (0.30, 0.935), (0.55, 0.945), (0.72, 0.945), (0.85, 0.90), (1.0, 0.78)]
 PLAN = [(0.0, 0.84), (0.012, 0.895), (0.045, 0.925), (0.14, 0.94), (0.84, 0.94), (0.94, 0.925), (0.982, 0.88), (1.0, 0.78)]
 # Glass and pillars along u
 WS0, WS1, RG0, RG1 = 0.715, 0.585, 0.17, 0.37
 FRONT_WIN = (0.522, 0.69)
-REAR_WIN = (0.335, 0.482)
+REAR_WIN = (0.285, 0.482)
 B_PILLAR = (0.482, 0.522)
 
 # Cage points per half section, bottom centre to roof centre. Subdivision smooths the panels;
@@ -109,6 +109,9 @@ def face_material(u, row, g):
     if FRONT_WIN[0] <= u <= FRONT_WIN[1] or REAR_WIN[0] <= u <= REAR_WIN[1]:
         return 2
     if B_PILLAR[0] <= u <= B_PILLAR[1] or in_ws:
+        return 1
+    # Gloss-black C pillar between the rear glass and the rear side window: a floating roof
+    if RG0 <= u < REAR_WIN[0]:
         return 1
     return 0
 
@@ -451,7 +454,20 @@ def details(body):
     surface_patch(bvh, 'gap', 'gap', FRONT, grid(-0.82, 0.82, 0.735, 0.741, 40, 2), 0.0015)
     surface_patch(bvh, 'splitter', 'grille', FRONT, grid(-0.80, 0.80, 0.18, 0.24, 30, 3), 0.004)
     surface_patch(bvh, 'gap', 'gap', REAR, grid(-0.86, 0.86, 0.80, 0.806, 40, 2), 0.0015)
-    surface_patch(bvh, 'diffuser', 'grille', REAR, grid(-0.72, 0.72, 0.22, 0.32, 28, 3), 0.004)
+    surface_patch(bvh, 'diffuser', 'grille', REAR, grid(-0.72, 0.72, 0.31, 0.41, 28, 4), 0.004)
+    for y in (-0.52, 0.52):
+        p, n = hit_point(bvh, REAR, y, 0.36, 0.0)
+        if p is not None:
+            bm = bmesh.new()
+            box(bm, (0, 0, 0), (0.17, 0.07, 0.06))
+            tip = mesh_from(bm, 'exhaust', 'chrome', bevel=0.012)
+            tip.location = p + n * 0.02
+            bm = bmesh.new()
+            box(bm, (0, 0, 0), (0.18, 0.055, 0.045))
+            inner = mesh_from(bm, 'exhaust_inner', 'gap')
+            inner.location = p + n * 0.032
+    for y in (-0.80, 0.80):
+        surface_patch(bvh, 'reflector', 'tail', REAR, grid(y - 0.06, y + 0.06, 0.44, 0.46, 4, 2), 0.004)
     surface_patch(bvh, 'gap', 'gap', TOPD, grid(1.04, 1.046, -0.86, 0.86, 2, 30), 0.0015)
     surface_patch(bvh, 'gap', 'gap', TOPD, grid(-1.66, -1.654, -0.84, 0.84, 2, 30), 0.0015)
     for side in (1, -1):
