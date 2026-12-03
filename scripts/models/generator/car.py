@@ -44,8 +44,8 @@ DESIGNS = {
         'haunch': 0.03, 'front_dz': -0.02, 'rear_dz': 0.0, 'cabin_dz': -0.05,
         'door_top': 0.91, 'sill': 0.29, 'b_split_x': 0.0, 'handle_z': 0.85, 'mirror_dz': -0.03, 'mirror_dy': 0.01,
         'skirt': (0.14, 0.225), 'arch_lip': ('paint', 0.011, 0.041), 'trunk_gap_x': -1.62,
-        'roof_rails': False, 'exhaust': True, 'skid_key': 'grille', 'cabin': 'sedan', 'tailgate': False,
-        'doors': 2, 'handles_x': (-0.12,),
+        'roof_rails': False, 'exhaust': True, 'skid_key': 'grille', 'cabin': 'coupe', 'tailgate': False,
+        'doors': 2, 'handles_x': (-0.12,), 'front': 'coupe',
     },
     'x1': {
         'P': {'length': 4.75, 'width': 1.92, 'height': 1.70, 'wheelbase': 2.92, 'track': 1.64,
@@ -200,6 +200,8 @@ MAT = {
     'head_housing': material('lamp_housing', (0.02, 0.02, 0.025), 0.6, 0.25),
     'lens': material('lamp_lens', (0.9, 0.9, 0.92), 0.0, 0.02),
     'cell': material('grille_cell', (0.02, 0.02, 0.022), 0.6, 0.28),
+    # Interior red accent: not 'taillight', so the studio never treats it as a lamp
+    'accent': material('accent_red', (0.45, 0.02, 0.03), 0.0, 0.5),
     'tail': material('taillight', (0.45, 0.01, 0.015), 0.0, 0.12, emit=(0.6, 0.0, 0.0)),
     'grille': material('grille', (0.012, 0.012, 0.014), 0.2, 0.45),
     'chrome': material('chrome', (0.8, 0.8, 0.82), 1.0, 0.08),
@@ -436,6 +438,35 @@ def taillight(bvh, side):
     surface_patch(bvh, 'tail_lens', 'lens', REAR, grid(y0, y1 + side * 0.01, 0.795 + RZ, 0.88 + RZ, 16, 6), 0.018)
 
 
+def front_coupe(bvh):
+    """Coupe face: a clean nose with a badge, a full-width LED bar, quad-LED corner lamps under clear
+    covers, a big lower intake with horizontal slats, and vertical air curtains at the corners."""
+    bar = [p for p, _ in (hit_point(bvh, FRONT, -0.80 + 1.60 * i / 47, 0.712 + FZ, 0.008) for i in range(48)) if p is not None]
+    tube('drl_bar', 'head', bar, 0.005)
+    for side in (1, -1):
+        y0, y1 = side * 0.60, side * 0.82
+        surface_patch(bvh, 'lamp_housing', 'head_housing', FRONT, grid(y0, y1, 0.655 + FZ, 0.700 + FZ, 12, 5), 0.003)
+        for y in (0.64, 0.69, 0.74, 0.79):
+            p, n = hit_point(bvh, FRONT, side * y, 0.678 + FZ, 0.008)
+            if p is not None:
+                bm = bmesh.new()
+                box(bm, (0, 0, 0), (0.032, 0.022, 0.012))
+                orient(mesh_from(bm, 'led_unit', 'head', bevel=0.003), p, n, 0.0)
+        surface_patch(bvh, 'lamp_lens', 'lens', FRONT, grid(y0, y1, 0.65 + FZ, 0.705 + FZ, 12, 5), 0.014)
+        surface_patch(bvh, 'air_curtain', 'grille', FRONT, grid(side * 0.70, side * 0.76, 0.30 + FZ, 0.48 + FZ, 4, 8), 0.003)
+    surface_patch(bvh, 'intake_back', 'grille', FRONT, grid(-0.62, 0.62, 0.26 + FZ, 0.48 + FZ, 30, 8), 0.002)
+    z = 0.29
+    while z < 0.47:
+        surface_patch(bvh, 'intake_slat', 'cell', FRONT, grid(-0.60, 0.60, z + FZ, z + 0.008 + FZ, 30, 2), 0.007)
+        z += 0.036
+    surface_patch(bvh, 'intake_frame', 'chrome', FRONT, grid(-0.62, 0.62, 0.483 + FZ, 0.491 + FZ, 30, 2), 0.006)
+    p, n = hit_point(bvh, FRONT, 0.0, 0.62 + FZ, 0.0)
+    if p is not None:
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.04, radius2=0.037, depth=0.008)
+        orient(mesh_from(bm, 'badge', 'chrome'), p, n, 0.008)
+
+
 def honeycomb(bvh, axis, y0, y1, z0, z1, cell):
     """Hexagonal cells over a dark backing, each standing out along the surface normal."""
     surface_patch(bvh, 'grille_back', 'grille', axis, grid(y0, y1, z0, z1, 24, 8), 0.001)
@@ -492,20 +523,25 @@ def door_lines():
 def details(body):
     bvh = body_bvh(body)
     for side in (1, -1):
-        headlight(bvh, side)
+        if D.get('front') != 'coupe':
+            headlight(bvh, side)
         taillight(bvh, side)
         origin = LEFT if side > 0 else RIGHT
         for path in door_lines():
             gap_path(bvh, origin, path)
         for x in D.get('handles_x', (0.60, -0.42)):
             surface_patch(bvh, 'handle', 'chrome', origin, grid(x - 0.08, x + 0.08, D['handle_z'], D['handle_z'] + 0.02, 6, 3), 0.008)
-        surface_patch(bvh, 'intake', 'grille', FRONT, grid(side * 0.50, side * 0.78, 0.30 + FZ, 0.42 + FZ, 8, 5), 0.003)
+        if D.get('front') != 'coupe':
+            surface_patch(bvh, 'intake', 'grille', FRONT, grid(side * 0.50, side * 0.78, 0.30 + FZ, 0.42 + FZ, 8, 5), 0.003)
     bar = [p for p, _ in (hit_point(bvh, REAR, -0.88 + 1.76 * i / 47, 0.852 + RZ, 0.008) for i in range(48)) if p is not None]
     tube('tail_led', 'tail', bar, 0.006)
-    honeycomb(bvh, FRONT, -0.44, 0.44, 0.575 + FZ, 0.69 + FZ, 0.032)
-    honeycomb(bvh, FRONT, -0.48, 0.48, 0.30 + FZ, 0.465 + FZ, 0.036)
-    for z in (0.568 + FZ, 0.697 + FZ):
-        surface_patch(bvh, 'grille_frame', 'chrome', FRONT, grid(-0.45, 0.45, z - 0.004, z + 0.004, 30, 2), 0.006)
+    if D.get('front') == 'coupe':
+        front_coupe(bvh)
+    else:
+        honeycomb(bvh, FRONT, -0.44, 0.44, 0.575 + FZ, 0.69 + FZ, 0.032)
+        honeycomb(bvh, FRONT, -0.48, 0.48, 0.30 + FZ, 0.465 + FZ, 0.036)
+        for z in (0.568 + FZ, 0.697 + FZ):
+            surface_patch(bvh, 'grille_frame', 'chrome', FRONT, grid(-0.45, 0.45, z - 0.004, z + 0.004, 30, 2), 0.006)
     surface_patch(bvh, 'plate_f', 'plate', FRONT, grid(-0.24, 0.24, 0.33 + FZ, 0.43 + FZ, 6, 3), 0.016)
     surface_patch(bvh, 'plate_r', 'plate', REAR, grid(-0.26, 0.26, 0.56 + RZ, 0.665 + RZ, 6, 3), 0.008)
     surface_patch(bvh, 'gap', 'gap', FRONT, grid(-0.82, 0.82, 0.735 + FZ, 0.741 + FZ, 40, 2), 0.0015)
@@ -718,13 +754,18 @@ def interior(body):
     trim.materials.clear()
     use_materials(trim, ['interior'])
     add_object('cabin_trim', trim)
-    (cabin_suv if D['cabin'] == 'suv' else cabin_sedan)()
+    {'suv': cabin_suv, 'coupe': cabin_coupe}.get(D['cabin'], cabin_sedan)()
     for obj in set(bpy.data.objects) - before:
         if obj.name != 'cabin_trim':
             obj.location.z += CZ
 
 
 def cabin_sedan():
+    seats_sedan()
+    cockpit_sedan()
+
+
+def seats_sedan():
     bm = bmesh.new()
     seat_x = -0.42
     for y in (0.38, -0.38):
@@ -737,6 +778,9 @@ def cabin_sedan():
     box(bm, (-1.10, 0, 0.42), (0.46, 1.42, 0.12))
     box(bm, (-1.30, 0, 0.75), (0.12, 1.42, 0.56), rot=math.radians(-20))
     mesh_from(bm, 'seats', 'seat', bevel=0.025)
+
+
+def cockpit_sedan():
     bm = bmesh.new()
     box(bm, (0.72, 0, 0.88), (0.46, 1.56, 0.20))
     box(bm, (0.55, 0, 0.66), (0.20, 1.44, 0.30))
@@ -775,6 +819,35 @@ def cabin_sedan():
     sw = add_object('steering', revolve('steering', tube, 48, 'dash'))
     sw.location = (0.20, 0.38, 0.98)
     sw.rotation_euler = (0, math.radians(-24), math.radians(90))
+
+
+def cabin_coupe():
+    seats_coupe()
+    cockpit_sedan()
+
+
+def seats_coupe():
+    """Bucket seats: tall bolsters, a more reclined back, an integrated headrest and a red centre stripe;
+    two small rear buckets (2+2)."""
+    bm = bmesh.new()
+    seat_x, lean = -0.42, math.radians(-16)
+    for y in (0.38, -0.38):
+        box(bm, (seat_x + 0.20, y, 0.40), (0.50, 0.46, 0.10))
+        box(bm, (seat_x - 0.03, y, 0.80), (0.10, 0.44, 0.70), rot=lean)
+        box(bm, (seat_x - 0.10, y, 1.20), (0.08, 0.28, 0.22), rot=lean)
+        for b in (0.22, -0.22):
+            box(bm, (seat_x + 0.20, y + b, 0.47), (0.46, 0.08, 0.13))
+            box(bm, (seat_x, y + b, 0.82), (0.16, 0.09, 0.62), rot=lean)
+    for y in (0.34, -0.34):
+        box(bm, (-1.08, y, 0.42), (0.42, 0.44, 0.10))
+        box(bm, (-1.28, y, 0.74), (0.10, 0.42, 0.56), rot=math.radians(-20))
+        for b in (0.20, -0.20):
+            box(bm, (-1.26, y + b, 0.74), (0.12, 0.07, 0.48), rot=math.radians(-20))
+    mesh_from(bm, 'seats', 'seat', bevel=0.022)
+    bm = bmesh.new()
+    for y in (0.38, -0.38):
+        box(bm, (seat_x + 0.025, y, 0.82), (0.012, 0.06, 0.56), rot=lean)
+    mesh_from(bm, 'seat_stripes', 'accent', bevel=0.003)
 
 
 def cabin_suv():

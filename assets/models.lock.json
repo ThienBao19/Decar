@@ -29,14 +29,14 @@
       "triangles": 206593
     },
     "decar-c1": {
-      "arBytes": 300240,
-      "arOutputHash": "464c9f4e73e37ed30b0abb5ba902b3ccc439f4feab4dff210746fddb45ff2b40",
-      "bytes": 300020,
+      "arBytes": 290516,
+      "arOutputHash": "62cda8f4b57a845ac4a31bc7080a01a624f326fda2dae8f17103974123059d9b",
+      "bytes": 290296,
       "configHash": "c32cfaaae4fbaa61aaf3b1cc9e76212816873cf076fec61b338582a181898a16",
-      "outputHash": "1626ad1b847e17c0291e6723347a9ced67433e2ef10667c443c11176b98c643b",
-      "sourceHash": "c0b80c3a3e7fcd055dfd7c6b538cc72c50cc89904b2dcfd7b155268c9af61e7e",
+      "outputHash": "d016d651bb9b740ce89922573439710e5a19a99cd0afc9004ad0a70bdb204dfb",
+      "sourceHash": "22338d2ac60571c9b1730a1a4776f0ffc707ea6cae5e2e8444c7807f98db6a94",
       "textures": 0,
-      "triangles": 115321
+      "triangles": 112137
     },
     "decar-s1": {
       "arBytes": 303560,
