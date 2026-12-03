@@ -1,0 +1,85 @@
+{
+  "id": "decar-s1",
+  "title": "Decar S1",
+  "original": true,
+  "credit": {
+    "author": "Decar (procedural generator)",
+    "license": "Proprietary",
+    "source": "scripts/models/generator/sedan.py"
+  },
+  "match": [],
+  "years": {
+    "from": 2026
+  },
+  "parts": {
+    "wheels": [
+      "tyre",
+      "rim",
+      "brake_disc"
+    ],
+    "brakes": [
+      "caliper"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "studio": {
+    "lengthM": 4.82,
+    "forward": "+x",
+    "materials": {
+      "glass": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.55
+      },
+      "paint": {
+        "metalness": 0.5,
+        "roughness": 0.3,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.03
+      },
+      "lamp_lens": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.18
+      }
+    },
+    "paint": {
+      "materials": [
+        "paint"
+      ],
+      "presets": [
+        {
+          "name": "Decar Blue",
+          "hex": "#24406b"
+        },
+        {
+          "name": "Arctic White",
+          "hex": "#ecebe6"
+        },
+        {
+          "name": "Ember Red",
+          "hex": "#b5121b"
+        },
+        {
+          "name": "Graphite",
+          "hex": "#3a3d42"
+        }
+      ]
+    },
+    "lights": {
+      "head": [
+        "headlight"
+      ],
+      "tail": [
+        "taillight"
+      ]
+    },
+    "builder": {
+      "rims": [
+        "rim"
+      ]
+    }
+  }
+}

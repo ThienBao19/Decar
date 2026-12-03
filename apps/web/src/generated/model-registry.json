@@ -23,6 +23,7 @@
       "match": [
         "bmw m3"
       ],
+      "original": false,
       "path": "/models/bmw-m3-e30.glb?v=3fd9565ea3a9",
       "studio": {
         "builder": {
@@ -116,6 +117,7 @@
         "bmw m4 competition",
         "bmw m4"
       ],
+      "original": false,
       "path": "/models/bmw-m4-g82.glb?v=bcc750f83f47",
       "studio": {
         "builder": {
@@ -238,6 +240,80 @@
         "from": 2021
       }
     },
+    "decar-s1": {
+      "arPath": "/models/decar-s1.ar.glb?v=ec6508e8da7e",
+      "credit": {
+        "author": "Decar (procedural generator)",
+        "license": "Proprietary",
+        "source": "scripts/models/generator/sedan.py"
+      },
+      "hasBrakes": true,
+      "match": [],
+      "original": true,
+      "path": "/models/decar-s1.glb?v=7372a0773865",
+      "studio": {
+        "builder": {
+          "rims": [
+            "rim"
+          ]
+        },
+        "forward": "+x",
+        "lengthM": 4.82,
+        "lights": {
+          "head": [
+            "headlight"
+          ],
+          "tail": [
+            "taillight"
+          ]
+        },
+        "materials": {
+          "glass": {
+            "metalness": 0,
+            "opacity": 0.55,
+            "roughness": 0.02
+          },
+          "lamp_lens": {
+            "metalness": 0,
+            "opacity": 0.18,
+            "roughness": 0.02
+          },
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.5,
+            "roughness": 0.3
+          }
+        },
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#24406b",
+              "name": "Decar Blue"
+            },
+            {
+              "hex": "#ecebe6",
+              "name": "Arctic White"
+            },
+            {
+              "hex": "#b5121b",
+              "name": "Ember Red"
+            },
+            {
+              "hex": "#3a3d42",
+              "name": "Graphite"
+            }
+          ]
+        }
+      },
+      "title": "Decar S1",
+      "years": {
+        "from": 2026
+      }
+    },
     "honda-civic-fe": {
       "arPath": "/models/honda-civic-fe.ar.glb?v=d79c209a081f",
       "credit": {
@@ -249,6 +325,7 @@
       "match": [
         "honda civic"
       ],
+      "original": false,
       "path": "/models/honda-civic-fe.glb?v=5edf9c3c81c3",
       "studio": {
         "builder": {
@@ -338,6 +415,7 @@
         "mazda rx-7",
         "mazda rx7"
       ],
+      "original": false,
       "path": "/models/mazda-rx7-fd.glb?v=fe4460c6606c",
       "studio": {
         "forward": "+z",
@@ -418,6 +496,7 @@
         "nissan skyline gt-r",
         "nissan skyline"
       ],
+      "original": false,
       "path": "/models/nissan-skyline-c110.glb?v=f84573076c48",
       "studio": {
         "builder": {
@@ -501,6 +580,7 @@
       },
       "hasBrakes": false,
       "match": [],
+      "original": false,
       "path": "/models/porsche-911-992.glb?v=39c24984f2ee",
       "studio": null,
       "title": "Porsche 911 (992) — generated",
@@ -518,6 +598,7 @@
         "porsche 911 gt3",
         "porsche 911"
       ],
+      "original": false,
       "path": "/models/porsche-911-gt3.glb?v=495330fa5ec3",
       "studio": null,
       "title": "Porsche 911 GT3",

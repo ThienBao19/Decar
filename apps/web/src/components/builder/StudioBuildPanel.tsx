@@ -4,6 +4,8 @@ import { useShallow } from 'zustand/react/shallow'
 import { GLASS_TINT_RANGE, LIGHT_TINTS, PAINT_FINISHES, RIDE_HEIGHT_RANGE, TRACK_RANGE, WHEEL_FINISHES } from '@decar/shared'
 
 import { getModel, listStudioModels, type ModelEntry } from '@/lib/model-registry'
+
+import { OriginalBadge } from './OriginalBadge'
 import { useStudioBuildStore } from '@/store/studio-build-store'
 
 const CALIPER_COLORS = [
@@ -60,11 +62,12 @@ const years = (m: ModelEntry) => (m.years ? `${m.years.from}${m.years.to ? `–$
 function BodyPicker({ modelId, onPick }: { modelId: string; onPick: (m: ModelEntry) => void }) {
   return (
     <div className="grid grid-cols-1 gap-1.5">
-      {listStudioModels().map((m) => (
+      {/* Decar's own cars first */}
+      {[...listStudioModels()].sort((a, b) => Number(b.original) - Number(a.original)).map((m) => (
         <button key={m.id} type="button" onClick={() => onPick(m)} aria-pressed={m.id === modelId}
-          className={`${chip(m.id === modelId)} flex justify-between text-left`}>
-          <span>{m.title}</span>
-          <span className="tabular-nums text-[#5a5a5a]">{years(m)}</span>
+          className={`${chip(m.id === modelId)} flex items-center justify-between gap-2 text-left`}>
+          <span className="flex items-center gap-2">{m.title}{m.original && <OriginalBadge />}</span>
+          {!m.original && <span className="tabular-nums text-[#5a5a5a]">{years(m)}</span>}
         </button>
       ))}
     </div>

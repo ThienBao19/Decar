@@ -8,6 +8,7 @@ import { BUILD_NAME_MAX } from '@decar/shared'
 
 import { getModel } from '@/lib/model-registry'
 import { builderApi } from '@/lib/builder-api'
+import { OriginalBadge } from '@/components/builder/OriginalBadge'
 import { StudioBuildPanel } from '@/components/builder/StudioBuildPanel'
 import { DEFAULT_PAINT, useStudioBuildStore } from '@/store/studio-build-store'
 
@@ -71,6 +72,7 @@ export default function StudioBuilderPage() {
         <div className="flex min-w-0 items-center gap-3">
           <span className="hidden text-[13px] font-semibold tracking-widest md:inline">BUILDER</span>
           <span className="hidden text-[12px] text-[#5a5a5a] md:inline">{model.title}</span>
+          {model.original && <span className="hidden md:inline"><OriginalBadge /></span>}
           <input value={config.name} onChange={(e) => update({ name: e.target.value })} maxLength={BUILD_NAME_MAX} aria-label="Build name"
             className="min-w-0 rounded border border-transparent bg-transparent px-2 py-0.5 text-[12px] text-[#bdbdbd] outline-none hover:border-[#2a2a2a] focus:border-[#444]" />
         </div>
