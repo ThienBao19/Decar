@@ -23,6 +23,7 @@
       "match": [
         "bmw m3"
       ],
+      "original": false,
       "path": "/models/bmw-m3-e30.glb?v=3fd9565ea3a9",
       "studio": {
         "builder": {
@@ -116,6 +117,7 @@
         "bmw m4 competition",
         "bmw m4"
       ],
+      "original": false,
       "path": "/models/bmw-m4-g82.glb?v=bcc750f83f47",
       "studio": {
         "builder": {
@@ -247,6 +249,7 @@
       },
       "hasBrakes": true,
       "match": [],
+      "original": true,
       "path": "/models/decar-s1.glb?v=7372a0773865",
       "studio": {
         "builder": {
@@ -322,6 +325,7 @@
       "match": [
         "honda civic"
       ],
+      "original": false,
       "path": "/models/honda-civic-fe.glb?v=5edf9c3c81c3",
       "studio": {
         "builder": {
@@ -411,6 +415,7 @@
         "mazda rx-7",
         "mazda rx7"
       ],
+      "original": false,
       "path": "/models/mazda-rx7-fd.glb?v=fe4460c6606c",
       "studio": {
         "forward": "+z",
@@ -491,6 +496,7 @@
         "nissan skyline gt-r",
         "nissan skyline"
       ],
+      "original": false,
       "path": "/models/nissan-skyline-c110.glb?v=f84573076c48",
       "studio": {
         "builder": {
@@ -574,6 +580,7 @@
       },
       "hasBrakes": false,
       "match": [],
+      "original": false,
       "path": "/models/porsche-911-992.glb?v=39c24984f2ee",
       "studio": null,
       "title": "Porsche 911 (992) — generated",
@@ -591,6 +598,7 @@
         "porsche 911 gt3",
         "porsche 911"
       ],
+      "original": false,
       "path": "/models/porsche-911-gt3.glb?v=495330fa5ec3",
       "studio": null,
       "title": "Porsche 911 GT3",

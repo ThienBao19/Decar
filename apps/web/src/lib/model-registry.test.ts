@@ -87,6 +87,10 @@ describe('model-registry', () => {
     expect(getStudioModel('Honda', 'Civic', 2021)).toBeNull()
   })
 
+  it('returns which studio models are Decar originals', () => {
+    expect(listStudioModels().filter((m) => m.original).map((m) => m.id)).toEqual(['decar-s1'])
+  })
+
   it('returns whether a model has separate brakes for caliper colours', () => {
     expect(listStudioModels().filter((m) => m.hasBrakes).map((m) => m.id)).toEqual(['bmw-m3-e30', 'bmw-m4-g82', 'decar-s1', 'nissan-skyline-c110'])
   })

@@ -1,6 +1,7 @@
 {
   "id": "decar-s1",
   "title": "Decar S1",
+  "original": true,
   "credit": {
     "author": "Decar (procedural generator)",
     "license": "Proprietary",

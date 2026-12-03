@@ -46,6 +46,8 @@ export interface ModelEntry {
   studio: StudioConfig | null
   // Separate brake_* nodes (parts.brakes), so the builder can recolour calipers
   hasBrakes: boolean
+  // A car Decar designed itself (scripts/models/generator), badged "Decar Original"
+  original: boolean
 }
 
 export interface EnvironmentEntry {

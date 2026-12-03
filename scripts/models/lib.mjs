@@ -136,7 +136,8 @@ function validateParts(parts, where, errors) {
 export function validateModel(m, folder) {
   const errors = []
   const where = `assets/models/${folder}/model.json`
-  checkKeys(m, ['id', 'title', 'credit', 'match', 'years', 'studio', 'budgetException', 'textureFixes', 'parts', 'notes'], where, errors)
+  checkKeys(m, ['id', 'title', 'credit', 'match', 'years', 'studio', 'budgetException', 'textureFixes', 'parts', 'notes', 'original'], where, errors)
+  if (m.original !== undefined && typeof m.original !== 'boolean') errors.push(`${where}.original: true for a car Decar designed itself`)
   if (m.id !== folder || !ID_PATTERN.test(m.id ?? '')) errors.push(`${where}.id: must equal the folder name and be kebab-case`)
   if (typeof m.title !== 'string' || !m.title) errors.push(`${where}.title: required`)
   validateCredit(m.credit, where, errors)
@@ -236,6 +237,8 @@ export function renderRegistry({ models, environments }, lock) {
           title: m.title, credit: m.credit, match: m.match ?? [], years: m.years ?? null, studio: m.studio ?? null,
           // brake_* nodes exist, so a viewer can recolour the calipers
           hasBrakes: Boolean(m.parts?.brakes?.length),
+          // Designed by Decar (scripts/models/generator), shown with a "Decar Original" badge
+          original: m.original === true,
         },
       ]),
     ),
