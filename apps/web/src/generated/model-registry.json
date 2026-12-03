@@ -241,7 +241,7 @@
       }
     },
     "decar-c1": {
-      "arPath": "/models/decar-c1.ar.glb?v=464c9f4e73e3",
+      "arPath": "/models/decar-c1.ar.glb?v=62cda8f4b57a",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -250,7 +250,7 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-c1.glb?v=1626ad1b847e",
+      "path": "/models/decar-c1.glb?v=d016d651bb9b",
       "studio": {
         "builder": {
           "rims": [
