@@ -1,5 +1,8 @@
 import type { Metadata } from 'next'
 import { Inter } from 'next/font/google'
+
+import { SITE_URL } from '@/lib/site-url'
+
 import { Providers } from './providers'
 import './globals.css'
 
@@ -16,7 +19,7 @@ export const metadata: Metadata = {
   },
   description:
     'Detailed technical information about vehicles — engine specs, paint colors, 3D models, and more.',
-  metadataBase: new URL((process.env.NEXTAUTH_URL ?? 'https://decar.io').replace(/^\uFEFF/, '').trim()),
+  metadataBase: new URL(SITE_URL),
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

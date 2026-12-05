@@ -33,6 +33,12 @@ export function Footer() {
               <Link href="/vehicles" className="text-[13px] text-[#898989] hover:text-[#fafafa]">
                 Vehicles
               </Link>
+              <Link href="/originals" className="text-[13px] text-[#898989] hover:text-[#fafafa]">
+                Originals
+              </Link>
+              <Link href="/builder" className="text-[13px] text-[#898989] hover:text-[#fafafa]">
+                Builder
+              </Link>
               <Link href="/pricing" className="text-[13px] text-[#898989] hover:text-[#fafafa]">
                 Pricing
               </Link>

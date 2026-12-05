@@ -1,7 +1,8 @@
-﻿import Link from 'next/link'
+import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import type { Metadata } from 'next'
 
+import { OriginalsTeaser } from '@/components/originals/OriginalsTeaser'
 import { PRO_MONTHLY_PRICE_USD } from '@/lib/pricing'
 
 export const metadata: Metadata = {
@@ -109,6 +110,9 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── DECAR ORIGINALS ─────────────────────────────────────────── */}
+      <OriginalsTeaser />
+
       {/* ── TIER COMPARISON ───────────────────────────────────────────── */}
       <section className="border-y border-[#242424] bg-[#0f0f0f] px-6 py-20">
         <div className="mx-auto max-w-4xl">
@@ -170,7 +174,7 @@ export default function HomePage() {
           The spec sheet for every vehicle ever made.
         </h2>
         <p className="mx-auto mt-4 max-w-sm text-[16px] text-[#898989]">
-          Join thousands of enthusiasts, mechanics, and buyers who trust Decar.
+          Specs, paint and a 3D studio for the cars you care about, free to start.
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link

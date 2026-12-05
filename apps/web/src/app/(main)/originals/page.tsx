@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function OriginalsPage() {
   return (
-    <main className="mx-auto max-w-6xl px-6 py-16">
+    <div className="mx-auto max-w-6xl px-6 py-16">
       <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ff8a4a]">Decar Originals</p>
       <h1 className="mt-3 max-w-3xl text-[36px] font-normal leading-tight text-[#fafafa] md:text-[44px]">
         Cars we design ourselves.
@@ -21,6 +21,6 @@ export default function OriginalsPage() {
       <div className="mt-10">
         <OriginalsShowcase />
       </div>
-    </main>
+    </div>
   )
 }
