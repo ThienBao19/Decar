@@ -1,0 +1,89 @@
+{
+  "id": "decar-h1",
+  "title": "Decar H1",
+  "original": true,
+  "credit": {
+    "author": "Decar (procedural generator)",
+    "license": "Proprietary",
+    "source": "scripts/models/generator/car.py (design h1)"
+  },
+  "match": [],
+  "years": {
+    "from": 2026
+  },
+  "parts": {
+    "wheels": [
+      "tyre",
+      "rim",
+      "brake_disc"
+    ],
+    "brakes": [
+      "caliper"
+    ],
+    "glass": [
+      "glass"
+    ]
+  },
+  "studio": {
+    "lengthM": 4.3,
+    "forward": "+x",
+    "materials": {
+      "glass": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.55
+      },
+      "paint": {
+        "metalness": 0.5,
+        "roughness": 0.3,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.03
+      },
+      "lamp_lens": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.18
+      }
+    },
+    "paint": {
+      "materials": [
+        "paint"
+      ],
+      "presets": [
+        {
+          "name": "Signal Orange",
+          "hex": "#d8622a"
+        },
+        {
+          "name": "Pearl White",
+          "hex": "#eeeee9"
+        },
+        {
+          "name": "Decar Blue",
+          "hex": "#24406b"
+        },
+        {
+          "name": "Graphite",
+          "hex": "#3a3d42"
+        },
+        {
+          "name": "Lime",
+          "hex": "#a9c23f"
+        }
+      ]
+    },
+    "lights": {
+      "head": [
+        "headlight"
+      ],
+      "tail": [
+        "taillight"
+      ]
+    },
+    "builder": {
+      "rims": [
+        "rim"
+      ]
+    }
+  }
+}

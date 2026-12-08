@@ -1,6 +1,6 @@
 # Decar procedural car generator: original cars, no external meshes or textures
 # blender --background --python scripts/models/generator/car.py -- <design> <out.glb>
-#   design: s1 (Decar S1 sedan) or x1 (Decar X1 SUV)
+#   design: s1 sedan, x1 SUV, c1 coupe, w1 wagon, h1 hatchback, v1 van, p1 pickup
 import math
 import sys
 
@@ -64,6 +64,84 @@ DESIGNS = {
         'skirt': (0.20, 0.40), 'arch_lip': ('trim', 0.03, 0.05), 'trunk_gap_x': None,
         'roof_rails': True, 'exhaust': False, 'skid_key': 'chrome', 'cabin': 'suv', 'tailgate': True,
     },
+    'w1': {
+        'P': {'length': 4.82, 'width': 1.88, 'height': 1.47, 'wheelbase': 2.88, 'track': 1.60,
+              'front_overhang': 0.96, 'rim_in': 19, 'tyre_w': 0.245, 'tyre_ratio': 0.40},
+        # Wagon: the S1 nose, a long flat roof and a near-vertical tailgate
+        'TOP': [(0.0, 0.62), (0.012, 0.80), (0.03, 1.08), (0.06, 1.33), (0.085, 1.42), (0.10, 1.44), (0.30, 1.465),
+                (0.46, 1.47), (0.54, 1.455), (0.585, 1.42), (0.65, 1.21), (0.715, 1.00), (0.76, 0.935),
+                (0.86, 0.855), (0.94, 0.79), (0.972, 0.74), (0.988, 0.705), (1.0, 0.60)],
+        'BOTTOM': [(0.0, 0.30), (0.03, 0.215), (0.10, 0.16), (0.20, 0.135), (0.82, 0.135), (0.92, 0.16), (0.975, 0.215), (1.0, 0.30)],
+        'BELT': [(0.0, 0.86), (0.08, 0.93), (0.30, 0.935), (0.55, 0.945), (0.72, 0.945), (0.85, 0.90), (1.0, 0.78)],
+        'PLAN': [(0.0, 0.86), (0.012, 0.90), (0.045, 0.925), (0.14, 0.94), (0.84, 0.94), (0.94, 0.925), (0.982, 0.88), (1.0, 0.78)],
+        'WS': (0.715, 0.585), 'RG': (0.035, 0.10),
+        'FRONT_WIN': (0.522, 0.69), 'REAR_WIN': (0.285, 0.482), 'QUARTER_WIN': (0.125, 0.265), 'B_PILLAR': (0.482, 0.522),
+        'haunch': 0.012, 'front_dz': 0.0, 'rear_dz': 0.0, 'cabin_dz': -0.04,
+        'door_top': 0.935, 'sill': 0.30, 'b_split_x': 0.03, 'handle_z': 0.87, 'mirror_dz': 0.0, 'mirror_dy': 0.0,
+        'skirt': (0.15, 0.235), 'arch_lip': ('paint', 0.011, 0.041), 'trunk_gap_x': None,
+        'roof_rails': True, 'exhaust': True, 'skid_key': 'grille', 'cabin': 'suv', 'tailgate': True,
+        'tailgate_z': {'gap': (0.80, 1.36), 'garnish': 0.69, 'brake': 1.39, 'wiper': 1.12, 'badge': 0.745},
+    },
+    'h1': {
+        'P': {'length': 4.30, 'width': 1.80, 'height': 1.48, 'wheelbase': 2.64, 'track': 1.55,
+              'front_overhang': 0.88, 'rim_in': 18, 'tyre_w': 0.225, 'tyre_ratio': 0.45},
+        # Hatchback: the S1 face on a short hood, a high roof to the rear axle, a steep hatch, a short tail
+        'TOP': [(0.0, 0.64), (0.012, 0.84), (0.03, 0.97), (0.06, 1.02), (0.085, 1.07), (0.105, 1.20), (0.125, 1.33),
+                (0.14, 1.40), (0.155, 1.435), (0.18, 1.452), (0.30, 1.475), (0.45, 1.48), (0.53, 1.47), (0.588, 1.43),
+                (0.663, 1.21), (0.734, 1.00), (0.779, 0.925), (0.856, 0.855), (0.938, 0.79), (0.971, 0.74),
+                (0.988, 0.705), (1.0, 0.60)],
+        'BOTTOM': [(0.0, 0.30), (0.03, 0.215), (0.10, 0.16), (0.20, 0.14), (0.82, 0.14), (0.92, 0.16), (0.975, 0.215), (1.0, 0.30)],
+        'BELT': [(0.0, 0.84), (0.08, 0.93), (0.30, 0.935), (0.55, 0.945), (0.70, 0.945), (0.85, 0.90), (1.0, 0.78)],
+        'PLAN': [(0.0, 0.80), (0.012, 0.855), (0.045, 0.885), (0.14, 0.90), (0.84, 0.90), (0.94, 0.885), (0.982, 0.845), (1.0, 0.75)],
+        'WS': (0.734, 0.588), 'RG': (0.085, 0.15),
+        'FRONT_WIN': (0.483, 0.706), 'REAR_WIN': (0.175, 0.438), 'QUARTER_WIN': None, 'B_PILLAR': (0.438, 0.483),
+        'haunch': 0.02, 'front_dz': 0.0, 'rear_dz': 0.0, 'cabin_dz': 0.0, 'dx': -0.15, 'mirror_dx': -0.03, 'hood_x': 1.006,
+        'door_top': 0.935, 'sill': 0.30, 'b_split_x': 0.03, 'handle_z': 0.87, 'mirror_dz': 0.0, 'mirror_dy': -0.04,
+        'skirt': (0.15, 0.235), 'arch_lip': ('paint', 0.011, 0.041), 'trunk_gap_x': None,
+        'roof_rails': False, 'exhaust': True, 'skid_key': 'grille', 'cabin': 'sedan', 'tailgate': True,
+        'tailgate_z': {'gap': (0.80, 1.06), 'gap_y': 0.68, 'garnish': 0.69, 'brake': 1.44, 'wiper': 1.22, 'badge': 0.745},
+    },
+    'v1': {
+        'P': {'length': 5.15, 'width': 1.99, 'height': 1.78, 'wheelbase': 3.03, 'track': 1.72,
+              'front_overhang': 0.95, 'rim_in': 18, 'tyre_w': 0.235, 'tyre_ratio': 0.60},
+        # Minivan: a short sloping hood, a long raked windshield, a flat roof and an upright tailgate
+        'TOP': [(0.0, 0.70), (0.012, 0.92), (0.03, 1.22), (0.055, 1.55), (0.075, 1.70), (0.095, 1.755), (0.13, 1.775),
+                (0.30, 1.78), (0.50, 1.78), (0.553, 1.775), (0.621, 1.745), (0.68, 1.63), (0.748, 1.42), (0.8155, 1.20),
+                (0.874, 1.17), (0.932, 1.14), (0.977, 1.10), (0.990, 1.06), (1.0, 0.98)],
+        'BOTTOM': [(0.0, 0.42), (0.04, 0.30), (0.12, 0.20), (0.20, 0.17), (0.82, 0.17), (0.92, 0.22), (0.975, 0.32), (1.0, 0.42)],
+        'BELT': [(0.0, 1.06), (0.08, 1.12), (0.30, 1.10), (0.55, 1.08), (0.72, 1.10), (0.82, 1.16), (1.0, 1.06)],
+        'PLAN': [(0.0, 0.90), (0.015, 0.95), (0.05, 0.985), (0.14, 0.995), (0.84, 0.995), (0.94, 0.98), (0.982, 0.94), (1.0, 0.86)],
+        'WS': (0.8155, 0.621), 'RG': (0.035, 0.085),
+        'FRONT_WIN': (0.52, 0.70), 'REAR_WIN': (0.27, 0.49), 'QUARTER_WIN': (0.10, 0.255), 'B_PILLAR': (0.49, 0.52),
+        'haunch': 0.008, 'front_dz': 0.28, 'rear_dz': 0.15, 'cabin_dz': 0.13,
+        'dx': 0.2, 'mirror_dx': 0.575, 'hood_x': 1.62,
+        'door_top': 1.10, 'sill': 0.40, 'b_split_x': -0.17, 'handle_z': 1.03, 'mirror_dz': 0.22, 'mirror_dy': 0.055,
+        'skirt': (0.20, 0.36), 'arch_lip': ('trim', 0.03, 0.05), 'trunk_gap_x': None,
+        'roof_rails': True, 'exhaust': False, 'skid_key': 'chrome', 'cabin': 'suv', 'tailgate': True,
+        'tailgate_z': {'gap': (0.95, 1.70), 'gap_y': 0.80, 'garnish': 0.83, 'brake': 1.74, 'wiper': 1.45, 'badge': 0.91},
+    },
+    'p1': {
+        'P': {'length': 5.80, 'width': 2.00, 'height': 1.89, 'wheelbase': 3.65, 'track': 1.72,
+              'front_overhang': 0.95, 'rim_in': 20, 'tyre_w': 0.275, 'tyre_ratio': 0.60},
+        # Crew-cab pickup: a long flat hood, an upright cab and an open bed cut into the rear deck
+        'TOP': [(0.0, 1.20), (0.008, 1.29), (0.02, 1.31), (0.10, 1.31), (0.31, 1.31), (0.326, 1.33), (0.330, 1.45),
+                (0.334, 1.62), (0.338, 1.76), (0.344, 1.85), (0.36, 1.885), (0.45, 1.89), (0.58, 1.885), (0.66, 1.84),
+                (0.69, 1.80), (0.72, 1.56), (0.75, 1.33), (0.80, 1.31), (0.88, 1.29), (0.94, 1.27), (0.979, 1.23),
+                (0.991, 1.17), (1.0, 1.06)],
+        'BOTTOM': [(0.0, 0.55), (0.03, 0.45), (0.10, 0.36), (0.20, 0.33), (0.82, 0.33), (0.92, 0.38), (0.975, 0.46), (1.0, 0.55)],
+        'BELT': [(0.0, 1.28), (0.30, 1.30), (0.36, 1.30), (0.55, 1.30), (0.70, 1.31), (0.85, 1.29), (1.0, 1.20)],
+        'PLAN': [(0.0, 0.96), (0.01, 0.99), (0.04, 1.0), (0.96, 1.0), (0.985, 0.97), (1.0, 0.90)],
+        'WS': (0.75, 0.69), 'RG': (0.3315, 0.3375),
+        'FRONT_WIN': (0.5793, 0.685), 'REAR_WIN': (0.348, 0.5689), 'QUARTER_WIN': None, 'B_PILLAR': (0.5689, 0.5793),
+        'haunch': 0.0, 'front_dz': 0.43, 'rear_dz': 0.40, 'cabin_dz': 0.30,
+        'dx': 0.50, 'mirror_dx': 0.40, 'hood_x': 1.45, 'cabin_dx': 0.46, 'rear_door_x': -0.90,
+        'door_top': 1.30, 'sill': 0.52, 'b_split_x': -0.10, 'handle_z': 1.22, 'mirror_dz': 0.39, 'mirror_dy': 0.07,
+        'skirt': (0.36, 0.50), 'arch_lip': ('trim', 0.035, 0.06), 'trunk_gap_x': None,
+        'roof_rails': False, 'exhaust': False, 'skid_key': 'chrome', 'cabin': 'suv', 'cargo': False, 'tailgate': True,
+        'tailgate_z': {'gap': (0.62, 1.18), 'gap_y': 0.93, 'garnish': 1.10, 'brake': 1.84, 'wiper': None, 'badge': 0.90},
+        'bed': (0.02, 0.325, 0.92),
+        'extra_stations': (0.326, 0.328, 0.330, 0.332, 0.334, 0.336, 0.338, 0.341, 0.344),
+    },
 }
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -85,6 +163,12 @@ RG0, RG1 = D['RG']
 FRONT_WIN, REAR_WIN, QUARTER_WIN, B_PILLAR = D['FRONT_WIN'], D['REAR_WIN'], D['QUARTER_WIN'], D['B_PILLAR']
 WINDOWS = [w for w in (FRONT_WIN, REAR_WIN, QUARTER_WIN) if w]
 FZ, RZ, CZ = D['front_dz'], D['rear_dz'], D['cabin_dz']
+# Moves the door, mirror, hood and cabin details along x, for bodies whose front axle is not the sedan's
+DX = D.get('dx', 0.0)
+# The mirrors and the hood's rear shut line follow the windshield base, which can move apart from the doors
+MIRROR_DX = D.get('mirror_dx', DX)
+HOOD_X = D.get('hood_x', DX + 1.04)
+CABIN_DX = D.get('cabin_dx', DX)
 
 # Cage points per half section, bottom centre to roof centre. Subdivision smooths the panels;
 # creased edges along these indices keep the feature lines sharp.
@@ -145,7 +229,7 @@ def cage_section(u):
 def stations():
     """Section positions: dense at the ends, and exactly on every glass and pillar boundary."""
     us = {round(0.5 - 0.5 * math.cos(math.pi * i / 56), 5) for i in range(57)}
-    us |= {WS0, WS1, RG0, RG1, *B_PILLAR, *(b for w in WINDOWS for b in w)}
+    us |= {WS0, WS1, RG0, RG1, *B_PILLAR, *(b for w in WINDOWS for b in w), *D.get('extra_stations', ())}
     return sorted(us)
 
 
@@ -310,6 +394,17 @@ def build_body():
             c.rotation_euler = (math.pi / 2, 0, 0)
             c.location = (x, side * (HW + 0.06), TYRE_R + 0.01)
             cutters.append(c)
+    if D.get('bed'):
+        u0, u1, floor = D['bed']
+        x0, x1 = u_to_x(u0), u_to_x(u1)
+        half = min(interp(PLAN, u) for u in (u0, u1)) - D.get('bed_wall', 0.07)
+        bm2 = bmesh.new()
+        box(bm2, ((x0 + x1) / 2, 0, floor + 1.0), (x1 - x0, 2 * half, 2.0))
+        cm = bpy.data.meshes.new('bed')
+        bm2.to_mesh(cm)
+        bm2.free()
+        cm.materials.append(MAT['liner'])
+        cutters.append(add_object('bed', cm))
     sub = body.modifiers.new('sub', 'SUBSURF')
     sub.levels = sub.render_levels = 2
     for c in cutters:
@@ -506,17 +601,23 @@ def door_lines():
     if D.get('doors', 4) == 2:
         # One long door: raked leading edge, a near-vertical trailing edge ahead of the rear arch
         steps = [i / 15 for i in range(16)]
-        return [[(0.985 + 0.05 * (1 - t), sill + (top - sill) * t) for t in steps],
+        return [[(DX + 0.985 + 0.05 * (1 - t), sill + (top - sill) * t) for t in steps],
                 [(-0.26 + 0.04 * t, sill + (top - sill) * t) for t in steps],
                 [(-0.26 + (1.03 + 0.26) * t, sill) for t in [i / 23 for i in range(24)]]]
-    lines = [[(0.985 + 0.05 * (1 - t), sill + (top - sill) * t) for t in [i / 15 for i in range(16)]],
-             [(D['b_split_x'] + 0.03 * (1 - t), sill + (top - sill) * t) for t in [i / 15 for i in range(16)]]]
+    lines = [[(DX + 0.985 + 0.05 * (1 - t), sill + (top - sill) * t) for t in [i / 15 for i in range(16)]],
+             [(DX + D['b_split_x'] + 0.03 * (1 - t), sill + (top - sill) * t) for t in [i / 15 for i in range(16)]]]
+    if D.get('rear_door_x') is not None:
+        # Rear door ending at a straight edge, as on a pickup cab
+        x = D['rear_door_x']
+        lines.append([(x, sill + (top - sill) * t) for t in [i / 15 for i in range(16)]])
+        lines.append([(x + (DX + 1.03 - x) * t, sill) for t in [i / 23 for i in range(24)]])
+        return lines
     cx, cz, r = REAR_X, TYRE_R + 0.01, TYRE_R + 0.10
     x_edge = REAR_X + r * math.cos(math.radians(35))
     rear = [(x_edge, top - (top - (cz + r * math.sin(math.radians(35)))) * t) for t in [i / 10 for i in range(11)]]
     rear += [(cx + r * math.cos(math.radians(a)), cz + r * math.sin(math.radians(a))) for a in range(35, -6, -5)]
     lines.append(rear)
-    lines.append([(rear[-1][0] + (1.03 - rear[-1][0]) * t, sill) for t in [i / 23 for i in range(24)]])
+    lines.append([(rear[-1][0] + (DX + 1.03 - rear[-1][0]) * t, sill) for t in [i / 23 for i in range(24)]])
     return lines
 
 
@@ -529,7 +630,7 @@ def details(body):
         origin = LEFT if side > 0 else RIGHT
         for path in door_lines():
             gap_path(bvh, origin, path)
-        for x in D.get('handles_x', (0.60, -0.42)):
+        for x in (h + DX for h in D.get('handles_x', (0.60, -0.42))):
             surface_patch(bvh, 'handle', 'chrome', origin, grid(x - 0.08, x + 0.08, D['handle_z'], D['handle_z'] + 0.02, 6, 3), 0.008)
         if D.get('front') != 'coupe':
             surface_patch(bvh, 'intake', 'grille', FRONT, grid(side * 0.50, side * 0.78, 0.30 + FZ, 0.42 + FZ, 8, 5), 0.003)
@@ -561,12 +662,12 @@ def details(body):
             inner.location = p + n * 0.032
     for y in (-0.80, 0.80):
         surface_patch(bvh, 'reflector', 'tail', REAR, grid(y - 0.06, y + 0.06, 0.44 + RZ, 0.46 + RZ, 4, 2), 0.004)
-    surface_patch(bvh, 'gap', 'gap', TOPD, grid(1.04, 1.046, -0.86, 0.86, 2, 30), 0.0015)
+    surface_patch(bvh, 'gap', 'gap', TOPD, grid(HOOD_X, HOOD_X + 0.006, -0.86, 0.86, 2, 30), 0.0015)
     if D['trunk_gap_x'] is not None:
         x = D['trunk_gap_x']
         surface_patch(bvh, 'gap', 'gap', TOPD, grid(x, x + 0.006, -0.84, 0.84, 2, 30), 0.0015)
     for side in (1, -1):
-        surface_patch(bvh, 'gap', 'gap', TOPD, grid(1.04, 2.2, side * 0.82, side * 0.826, 20, 2), 0.0015)
+        surface_patch(bvh, 'gap', 'gap', TOPD, grid(HOOD_X, 2.2, side * 0.82, side * 0.826, 20, 2), 0.0015)
 
 
 def follow_strip(bvh, name, key, origin, u0, u1, z_of, width, offset, n=48):
@@ -613,12 +714,15 @@ def tailgate(bvh):
     """Tailgate shut lines, a chrome garnish above the plate, a third brake light, a rear wiper and a badge."""
     if not D['tailgate']:
         return
-    for y in (-0.74, 0.74):
-        surface_patch(bvh, 'gap', 'gap', REAR, grid(y - 0.003, y + 0.003, 1.06, 1.50, 2, 16), 0.0015)
-    surface_patch(bvh, 'tailgate_garnish', 'chrome', REAR, grid(-0.34, 0.34, 0.93, 0.95, 16, 2), 0.006)
-    surface_patch(bvh, 'brake_light_high', 'tail', REAR, grid(-0.25, 0.25, 1.555, 1.572, 12, 2), 0.006)
-    surface_patch(bvh, 'rear_wiper', 'trim', REAR, grid(-0.02, 0.30, 1.30, 1.312, 10, 2), 0.012)
-    p, n = hit_point(bvh, REAR, 0.0, 1.0, 0.0)
+    tz = {'gap': (1.06, 1.50), 'gap_y': 0.74, 'garnish': 0.93, 'brake': 1.555, 'wiper': 1.30, 'badge': 1.0,
+          **D.get('tailgate_z', {})}
+    for y in (-tz['gap_y'], tz['gap_y']):
+        surface_patch(bvh, 'gap', 'gap', REAR, grid(y - 0.003, y + 0.003, *tz['gap'], 2, 16), 0.0015)
+    surface_patch(bvh, 'tailgate_garnish', 'chrome', REAR, grid(-0.34, 0.34, tz['garnish'], tz['garnish'] + 0.02, 16, 2), 0.006)
+    surface_patch(bvh, 'brake_light_high', 'tail', REAR, grid(-0.25, 0.25, tz['brake'], tz['brake'] + 0.017, 12, 2), 0.006)
+    if tz['wiper'] is not None:
+        surface_patch(bvh, 'rear_wiper', 'trim', REAR, grid(-0.02, 0.30, tz['wiper'], tz['wiper'] + 0.012, 10, 2), 0.012)
+    p, n = hit_point(bvh, REAR, 0.0, tz['badge'], 0.0)
     if p is not None:
         bm = bmesh.new()
         bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.045, radius2=0.042, depth=0.008)
@@ -643,16 +747,16 @@ def mirror(side):
     bm = bmesh.new()
     box(bm, (0, 0, 0), (0.10, 0.20, 0.105))
     housing = mesh_from(bm, 'mirror', 'paint', bevel=0.03)
-    housing.location = (0.80, side * (1.035 + D['mirror_dy']), 1.03 + D['mirror_dz'])
+    housing.location = (MIRROR_DX + 0.80, side * (1.035 + D['mirror_dy']), 1.03 + D['mirror_dz'])
     housing.rotation_euler = (0, 0, side * math.radians(-8))
     bm = bmesh.new()
     box(bm, (0, 0, 0), (0.07, 0.10, 0.035))
     arm = mesh_from(bm, 'mirror_arm', 'trim', bevel=0.01)
-    arm.location = (0.82, side * (0.95 + D['mirror_dy']), 1.00 + D['mirror_dz'])
+    arm.location = (MIRROR_DX + 0.82, side * (0.95 + D['mirror_dy']), 1.00 + D['mirror_dz'])
     bm = bmesh.new()
     box(bm, (0, 0, 0), (0.004, 0.17, 0.08))
     face = mesh_from(bm, 'mirror_glass', 'chrome', bevel=0.002)
-    face.location = (0.748, side * (1.04 + D['mirror_dy']), 1.03 + D['mirror_dz'])
+    face.location = (MIRROR_DX + 0.748, side * (1.04 + D['mirror_dy']), 1.03 + D['mirror_dz'])
     face.rotation_euler = (0, 0, side * math.radians(-8))
 
 
@@ -740,6 +844,8 @@ def interior(body):
     skip = [i for i, m in enumerate(src.materials) if m and m.name in ('glass', 'wheel_liner')]
     # Only the passenger cell needs lining; the nose and tail caps have no clean inward normal
     x0, x1 = u_to_x(max(RG0 - 0.06, 0.06)), u_to_x(WS0 + 0.06)
+    if D.get('bed'):
+        x0 = max(x0, u_to_x(D['bed'][1]) + 0.05)
     outside = [f for f in bm.faces if f.material_index in skip or not x0 < f.calc_center_median().x < x1]
     bmesh.ops.delete(bm, geom=outside, context='FACES')
     bm.normal_update()
@@ -758,6 +864,7 @@ def interior(body):
     for obj in set(bpy.data.objects) - before:
         if obj.name != 'cabin_trim':
             obj.location.z += CZ
+            obj.location.x += CABIN_DX
 
 
 def cabin_sedan():
@@ -899,13 +1006,14 @@ def cabin_suv():
         bmesh.ops.rotate(bm, verts=r['verts'], cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, 'X'))
         bmesh.ops.translate(bm, vec=(x, y, 0.60), verts=r['verts'])
     mesh_from(bm, 'cupholders_speakers', 'gap')
-    # Cargo bay: a carpeted floor and a cover behind the rear seats
-    bm = bmesh.new()
-    box(bm, (-1.80, 0, 0.40), (0.70, 1.40, 0.03))
-    mesh_from(bm, 'cargo_floor', 'interior')
-    bm = bmesh.new()
-    box(bm, (-1.82, 0, 0.88), (0.66, 1.36, 0.012))
-    mesh_from(bm, 'cargo_cover', 'trim')
+    # Cargo bay: a carpeted floor and a cover behind the rear seats (a pickup has its bed instead)
+    if D.get('cargo', True):
+        bm = bmesh.new()
+        box(bm, (-1.80, 0, 0.40), (0.70, 1.40, 0.03))
+        mesh_from(bm, 'cargo_floor', 'interior')
+        bm = bmesh.new()
+        box(bm, (-1.82, 0, 0.88), (0.66, 1.36, 0.012))
+        mesh_from(bm, 'cargo_cover', 'trim')
     # Steering wheel with a hub and three spokes
     tube = [(0.185 + 0.016 * math.cos(2 * math.pi * k / 12), 0.016 * math.sin(2 * math.pi * k / 12)) for k in range(13)]
     sw = add_object('steering', revolve('steering', tube, 48, 'dash'))

@@ -38,6 +38,26 @@
       "textures": 0,
       "triangles": 112137
     },
+    "decar-h1": {
+      "arBytes": 310404,
+      "arOutputHash": "ce63a279f1527d602093eea41ef95cbd25974f8e156e90ef497af88eb6dacf5d",
+      "bytes": 310188,
+      "configHash": "52138e2aebfbefdcb968b2f1f24a2661b8c1f74c4141fa4b885fb901cf89a1b8",
+      "outputHash": "27abf11aed6a9c475f515e55423cc5637ca762bd2faf3f1a72615b225d127a00",
+      "sourceHash": "785731b84a5de9b4e5d405284a5dfa48f8b34dbceb5891a75b3b6e617f84cc9a",
+      "textures": 0,
+      "triangles": 117768
+    },
+    "decar-p1": {
+      "arBytes": 291664,
+      "arOutputHash": "d3a59b56432fc3e095487657e8901b29d65e731341350e8577954de8fccc76b4",
+      "bytes": 291440,
+      "configHash": "b3df858a365835ffc9bfc9e035d5e61a09cf2abae6ab31217946d48799aafb76",
+      "outputHash": "aa46367e3c6f96c7057650eef00d7597c0347f0b9071ffe770dcfd583225e6cb",
+      "sourceHash": "273a964c73b2de22d8820b3851204fbb2236c5c31fd8ee58af3562cfc086ad69",
+      "textures": 0,
+      "triangles": 120702
+    },
     "decar-s1": {
       "arBytes": 303560,
       "arOutputHash": "ec6508e8da7e2b0a4fea0b7d6ae6fe4f354eb441ab36aae46a6abd841293606d",
@@ -47,6 +67,26 @@
       "sourceHash": "2942180a49e27faa7b01368656f368e0cd46755295f0a293ca7a691c30257e99",
       "textures": 0,
       "triangles": 116138
+    },
+    "decar-v1": {
+      "arBytes": 311444,
+      "arOutputHash": "3032d28bbbc6cbc89d150d57e6012ea02839ea378d76c99c7369a3f18c69c92a",
+      "bytes": 311224,
+      "configHash": "60782adacbd102062316e5ec82413d28dcafbfbef078b96a90b370a73305830c",
+      "outputHash": "849fbf989e2bf7d4057d0fadd7ffe281439f20d092114863fab2660c0097446e",
+      "sourceHash": "f1ede51d8844dd7a68f300ead14d7063de4b66d5074c8006463e968a7ab53ca3",
+      "textures": 0,
+      "triangles": 122714
+    },
+    "decar-w1": {
+      "arBytes": 329068,
+      "arOutputHash": "9694aa5c139cd25a0dcec0b63660b3d8dafe3258a020275891117453fd49cf25",
+      "bytes": 328848,
+      "configHash": "7a6496d3500f51be6031585a8acf0e5de7f9d2f6174c1ce4e1a61a767deff982",
+      "outputHash": "256f22b4a87354e758e85dfeb559c45e6af579e9ef8c75d26755fcff28b707ca",
+      "sourceHash": "52eeabe58dae3b432d2f7f2063cb64b0d879b3d8ab208e17444ed7b291e7eda0",
+      "textures": 0,
+      "triangles": 125254
     },
     "decar-x1": {
       "arBytes": 322892,

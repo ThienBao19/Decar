@@ -32,7 +32,12 @@ export interface CameraPose {
 }
 
 // Poses scale with the car so every model is framed the same way
-export function poseFor(view: ViewName, size: THREE.Vector3, forward: StudioConfig['forward']): CameraPose {
+export function poseFor(
+  view: ViewName,
+  size: THREE.Vector3,
+  forward: StudioConfig['forward'],
+  eyeOverride: StudioConfig['eye'] = {},
+): CameraPose {
   const f = FORWARD[forward]
   const r = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize()
   const length = Math.max(size.x, size.z)
@@ -42,8 +47,9 @@ export function poseFor(view: ViewName, size: THREE.Vector3, forward: StudioConf
     new THREE.Vector3().addScaledVector(f, d * fw).addScaledVector(r, d * side).setY(height)
   if (view === 'interior') {
     const width = Math.abs(f.x) > 0 ? size.z : size.x
+    const e = { ...EYE, ...eyeOverride }
     // Left is up x forward, the opposite of r
-    const eye = new THREE.Vector3().addScaledVector(f, -length * EYE.back).addScaledVector(r, -width * EYE.left).setY(size.y * EYE.height)
+    const eye = new THREE.Vector3().addScaledVector(f, -length * e.back).addScaledVector(r, -width * e.left).setY(size.y * e.height)
     // Slightly down, toward the dashboard and the road ahead
     const look = f.clone().setY(-0.15).normalize().multiplyScalar(INTERIOR_LOOK_M)
     return { position: eye, target: eye.clone().add(look) }

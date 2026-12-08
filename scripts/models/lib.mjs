@@ -74,7 +74,13 @@ function validateCredit(credit, where, errors) {
 }
 
 function validateStudio(studio, where, errors) {
-  checkKeys(studio, ['lengthM', 'forward', 'materials', 'paint', 'lights', 'builder'], where, errors)
+  checkKeys(studio, ['lengthM', 'forward', 'materials', 'paint', 'lights', 'builder', 'eye'], where, errors)
+  if (studio.eye) {
+    checkKeys(studio.eye, ['back', 'left', 'height'], `${where}.eye`, errors)
+    for (const [key, v] of Object.entries(studio.eye)) {
+      if (!(typeof v === 'number' && v > -0.5 && v < 1)) errors.push(`${where}.eye.${key}: a fraction of the body between -0.5 and 1`)
+    }
+  }
   // Builder 2.0: which materials are the rims (not the tyres) and the livery decals
   if (studio.builder) {
     checkKeys(studio.builder, ['rims', 'livery'], `${where}.builder`, errors)

@@ -31,4 +31,12 @@ describe('poseFor interior', () => {
     expect(position.z).toBeLessThan(0)
     expect(target.x).toBeGreaterThan(position.x)
   })
+
+  it('uses a per-model eye override and keeps defaults for omitted keys', () => {
+    const base = poseFor('interior', SIZE, '+z').position
+    const moved = poseFor('interior', SIZE, '+z', { back: -0.02, height: 0.7 }).position
+    expect(moved.z).toBeCloseTo(SIZE.z * 0.02)
+    expect(moved.y).toBeCloseTo(SIZE.y * 0.7)
+    expect(moved.x).toBeCloseTo(base.x)
+  })
 })
