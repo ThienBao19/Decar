@@ -4,7 +4,7 @@ import { OriginalsShowcase } from '@/components/originals/OriginalsShowcase'
 
 export const metadata: Metadata = {
   title: 'Decar Originals',
-  description: 'Cars Decar designs itself: a sedan, an SUV and a coupe, built from scratch and customizable in the Builder.',
+  description: 'Cars Decar designs itself: seven body styles from a hatchback to a pickup, built from scratch and customizable in the Builder.',
 }
 
 export default function OriginalsPage() {

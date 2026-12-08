@@ -1,0 +1,1639 @@
+{
+ "source": "NHTSA vPIC",
+ "types": {
+  "AFFORDABLE ALUMINUM|affordable aluminum": [
+   "Trailer"
+  ],
+  "AFFORDABLE TRAILERS|affordable trailers": [
+   "Trailer"
+  ],
+  "ASHFORD MFG|travel park": [
+   "Trailer"
+  ],
+  "AUDI|a3": [
+   "Passenger Car"
+  ],
+  "AUDI|a4": [
+   "Passenger Car"
+  ],
+  "AUDI|a4 allroad": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|a5": [
+   "Passenger Car"
+  ],
+  "AUDI|a6": [
+   "Passenger Car"
+  ],
+  "AUDI|a6 allroad": [
+   "Passenger Car"
+  ],
+  "AUDI|a7": [
+   "Passenger Car"
+  ],
+  "AUDI|a8 l": [
+   "Passenger Car"
+  ],
+  "AUDI|e-tron": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|e-tron gt": [
+   "Passenger Car"
+  ],
+  "AUDI|q3": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|q4": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|q5": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|q5 e": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|q6": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|q7": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|q8": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|r8": [
+   "Passenger Car"
+  ],
+  "AUDI|rs 3": [
+   "Passenger Car"
+  ],
+  "AUDI|rs 5": [
+   "Passenger Car"
+  ],
+  "AUDI|rs 6 avant": [
+   "Passenger Car"
+  ],
+  "AUDI|rs 7": [
+   "Passenger Car"
+  ],
+  "AUDI|rs e-tron gt": [
+   "Passenger Car"
+  ],
+  "AUDI|rs q8": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|s e-tron gt": [
+   "Passenger Car"
+  ],
+  "AUDI|s3": [
+   "Passenger Car"
+  ],
+  "AUDI|s4": [
+   "Passenger Car"
+  ],
+  "AUDI|s5": [
+   "Passenger Car"
+  ],
+  "AUDI|s6": [
+   "Passenger Car"
+  ],
+  "AUDI|s7": [
+   "Passenger Car"
+  ],
+  "AUDI|s8": [
+   "Passenger Car"
+  ],
+  "AUDI|sq5": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|sq6": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|sq7": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|sq8": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "AUDI|tt": [
+   "Passenger Car"
+  ],
+  "AUDI|tts": [
+   "Passenger Car"
+  ],
+  "BMW|228i": [
+   "Passenger Car"
+  ],
+  "BMW|230i": [
+   "Passenger Car"
+  ],
+  "BMW|330e": [
+   "Passenger Car"
+  ],
+  "BMW|330i": [
+   "Passenger Car"
+  ],
+  "BMW|340i": [
+   "Passenger Car"
+  ],
+  "BMW|430i": [
+   "Passenger Car"
+  ],
+  "BMW|530e": [
+   "Passenger Car"
+  ],
+  "BMW|530i": [
+   "Passenger Car"
+  ],
+  "BMW|540i": [
+   "Passenger Car"
+  ],
+  "BMW|550e": [
+   "Passenger Car"
+  ],
+  "BMW|740i": [
+   "Passenger Car"
+  ],
+  "BMW|750e": [
+   "Passenger Car"
+  ],
+  "BMW|760i": [
+   "Passenger Car"
+  ],
+  "BMW|840i": [
+   "Passenger Car"
+  ],
+  "BMW|alpina b8": [
+   "Passenger Car"
+  ],
+  "BMW|c 400 gt": [
+   "Motorcycle"
+  ],
+  "BMW|c 400 x": [
+   "Motorcycle"
+  ],
+  "BMW|ce 02": [
+   "Motorcycle"
+  ],
+  "BMW|ce 04": [
+   "Motorcycle"
+  ],
+  "BMW|f 750 gs": [
+   "Motorcycle"
+  ],
+  "BMW|f 800 gs": [
+   "Motorcycle"
+  ],
+  "BMW|f 850 gs": [
+   "Motorcycle"
+  ],
+  "BMW|f 900": [
+   "Motorcycle"
+  ],
+  "BMW|f 900 gs": [
+   "Motorcycle"
+  ],
+  "BMW|f 900 gs adventure": [
+   "Motorcycle"
+  ],
+  "BMW|f 900 gs-p": [
+   "Motorcycle"
+  ],
+  "BMW|f 900 r": [
+   "Motorcycle"
+  ],
+  "BMW|f 900 xr": [
+   "Motorcycle"
+  ],
+  "BMW|g 310 gs": [
+   "Motorcycle"
+  ],
+  "BMW|g 310 r": [
+   "Motorcycle"
+  ],
+  "BMW|i4": [
+   "Passenger Car"
+  ],
+  "BMW|i5": [
+   "Passenger Car"
+  ],
+  "BMW|i7": [
+   "Passenger Car"
+  ],
+  "BMW|ix": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "BMW|k 1600 b": [
+   "Motorcycle"
+  ],
+  "BMW|k 1600 gt": [
+   "Motorcycle"
+  ],
+  "BMW|k 1600 gtl": [
+   "Motorcycle"
+  ],
+  "BMW|m 1000": [
+   "Motorcycle"
+  ],
+  "BMW|m 1000 r": [
+   "Motorcycle"
+  ],
+  "BMW|m 1000 rr": [
+   "Motorcycle"
+  ],
+  "BMW|m 1000 xr": [
+   "Motorcycle"
+  ],
+  "BMW|m2": [
+   "Passenger Car"
+  ],
+  "BMW|m235": [
+   "Passenger Car"
+  ],
+  "BMW|m235i": [
+   "Passenger Car"
+  ],
+  "BMW|m240i": [
+   "Passenger Car"
+  ],
+  "BMW|m3": [
+   "Passenger Car"
+  ],
+  "BMW|m340i": [
+   "Passenger Car"
+  ],
+  "BMW|m4": [
+   "Passenger Car"
+  ],
+  "BMW|m440i": [
+   "Passenger Car"
+  ],
+  "BMW|m5": [
+   "Passenger Car"
+  ],
+  "BMW|m550i": [
+   "Passenger Car"
+  ],
+  "BMW|m8": [
+   "Passenger Car"
+  ],
+  "BMW|m850i": [
+   "Passenger Car"
+  ],
+  "BMW|r 12": [
+   "Motorcycle"
+  ],
+  "BMW|r 12 ninet": [
+   "Motorcycle"
+  ],
+  "BMW|r 1250 gs": [
+   "Motorcycle"
+  ],
+  "BMW|r 1250 gs adventure": [
+   "Motorcycle"
+  ],
+  "BMW|r 1250 r": [
+   "Motorcycle"
+  ],
+  "BMW|r 1250 rs": [
+   "Motorcycle"
+  ],
+  "BMW|r 1250 rt": [
+   "Motorcycle"
+  ],
+  "BMW|r 1300 gs": [
+   "Motorcycle"
+  ],
+  "BMW|r 1300 gs adventure": [
+   "Motorcycle"
+  ],
+  "BMW|r 18": [
+   "Motorcycle"
+  ],
+  "BMW|r 18 b": [
+   "Motorcycle"
+  ],
+  "BMW|r 18 classic": [
+   "Motorcycle"
+  ],
+  "BMW|r 18 roctane": [
+   "Motorcycle"
+  ],
+  "BMW|r 18 transcontinental": [
+   "Motorcycle"
+  ],
+  "BMW|r ninet": [
+   "Motorcycle"
+  ],
+  "BMW|s 1000 r": [
+   "Motorcycle"
+  ],
+  "BMW|s 1000 rr": [
+   "Motorcycle"
+  ],
+  "BMW|s 1000 xr": [
+   "Motorcycle"
+  ],
+  "BMW|x1": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "BMW|x2": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "BMW|x3": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "BMW|x4": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "BMW|x5": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "BMW|x6": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "BMW|x7": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "BMW|xm": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "BMW|z4": [
+   "Passenger Car"
+  ],
+  "BRADFORD #1|bradford #1": [
+   "Trailer"
+  ],
+  "BRADFORD BUILT|bradford built": [
+   "Trailer"
+  ],
+  "CADILLAC|celestiq": [
+   "Passenger Car"
+  ],
+  "CADILLAC|ct4": [
+   "Passenger Car"
+  ],
+  "CADILLAC|ct5": [
+   "Passenger Car"
+  ],
+  "CADILLAC|escalade": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CADILLAC|escalade esv": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CADILLAC|escalade iq": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CADILLAC|escalade iql": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CADILLAC|lyriq": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CADILLAC|optiq": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CADILLAC|vistiq": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CADILLAC|xt5": [
+   "Incomplete Vehicle",
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CHEVROLET|3500": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|3500hg": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|4500": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|4500hd": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|4500hg": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|4500xd": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|5500hd": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|5500hg": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|5500xd": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|5500xg": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|6500xd": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|7500xd": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|blazer": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CHEVROLET|bolt euv": [
+   "Passenger Car"
+  ],
+  "CHEVROLET|bolt ev": [
+   "Passenger Car"
+  ],
+  "CHEVROLET|bolt incomplete": [
+   "Incomplete Vehicle"
+  ],
+  "CHEVROLET|brightdrop": [
+   "Truck"
+  ],
+  "CHEVROLET|camaro": [
+   "Passenger Car"
+  ],
+  "CHEVROLET|colorado": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "CHEVROLET|corvette": [
+   "Passenger Car"
+  ],
+  "CHEVROLET|equinox": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CHEVROLET|express": [
+   "Bus",
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "CHEVROLET|malibu": [
+   "Passenger Car"
+  ],
+  "CHEVROLET|onix": [
+   "Passenger Car"
+  ],
+  "CHEVROLET|silverado": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "CHEVROLET|silverado hd": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "CHEVROLET|suburban": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CHEVROLET|suburban hd": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CHEVROLET|tahoe": [
+   "Incomplete Vehicle",
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CHEVROLET|trailblazer": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CHEVROLET|traverse": [
+   "Incomplete Vehicle",
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CHEVROLET|traverse limited": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "CHEVROLET|trax": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "EAGLE FORD TANKS & TRAILERS LLC|eagle ford tanks & trailers llc": [
+   "Trailer"
+  ],
+  "FERRARI|12cilindri": [
+   "Passenger Car"
+  ],
+  "FERRARI|296": [
+   "Passenger Car"
+  ],
+  "FERRARI|812": [
+   "Passenger Car"
+  ],
+  "FERRARI|daytona sp3": [
+   "Passenger Car"
+  ],
+  "FERRARI|f8": [
+   "Passenger Car"
+  ],
+  "FERRARI|monza sp1/sp2": [
+   "Passenger Car"
+  ],
+  "FERRARI|portofino m": [
+   "Passenger Car"
+  ],
+  "FERRARI|purosangue": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "FERRARI|roma": [
+   "Passenger Car"
+  ],
+  "FERRARI|sf90": [
+   "Passenger Car"
+  ],
+  "FORDS TRAILER SALES|fords trailer sales": [
+   "Trailer"
+  ],
+  "FORD|'34": [
+   "Passenger Car"
+  ],
+  "FORD|bronco": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "FORD|bronco sport": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "FORD|commercial chassis": [
+   "Incomplete Vehicle"
+  ],
+  "FORD|e-350": [
+   "Incomplete Vehicle"
+  ],
+  "FORD|e-450": [
+   "Incomplete Vehicle"
+  ],
+  "FORD|edge": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "FORD|escape": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "FORD|expedition": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "FORD|expedition max": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "FORD|explorer": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "FORD|f-150": [
+   "Truck"
+  ],
+  "FORD|f-250": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "FORD|f-350": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "FORD|f-450": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "FORD|f-550": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "FORD|f-600": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "FORD|f-650": [
+   "Incomplete Vehicle"
+  ],
+  "FORD|f-750": [
+   "Incomplete Vehicle"
+  ],
+  "FORD|gt mkii": [
+   "Passenger Car"
+  ],
+  "FORD|maverick": [
+   "Truck"
+  ],
+  "FORD|motorhome chassis": [
+   "Incomplete Vehicle"
+  ],
+  "FORD|mustang": [
+   "Passenger Car"
+  ],
+  "FORD|mustang gtd": [
+   "Passenger Car"
+  ],
+  "FORD|mustang mach-e": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "FORD|ranger": [
+   "Truck"
+  ],
+  "FORD|transit": [
+   "Bus",
+   "Incomplete Vehicle",
+   "Multipurpose Passenger Vehicle (MPV)",
+   "Truck"
+  ],
+  "FORD|transit connect": [
+   "Truck"
+  ],
+  "HONDA|accord": [
+   "Passenger Car"
+  ],
+  "HONDA|adv150": [
+   "Motorcycle"
+  ],
+  "HONDA|adv160": [
+   "Motorcycle"
+  ],
+  "HONDA|africa twin": [
+   "Motorcycle"
+  ],
+  "HONDA|africa twin adventure sports": [
+   "Motorcycle"
+  ],
+  "HONDA|cb1000r": [
+   "Motorcycle"
+  ],
+  "HONDA|cb300f": [
+   "Motorcycle"
+  ],
+  "HONDA|cb300r": [
+   "Motorcycle"
+  ],
+  "HONDA|cb500f": [
+   "Motorcycle"
+  ],
+  "HONDA|cb500x": [
+   "Motorcycle"
+  ],
+  "HONDA|cb650r": [
+   "Motorcycle"
+  ],
+  "HONDA|cbf300": [
+   "Motorcycle"
+  ],
+  "HONDA|cbr1000rr": [
+   "Motorcycle"
+  ],
+  "HONDA|cbr300r": [
+   "Motorcycle"
+  ],
+  "HONDA|cbr500r": [
+   "Motorcycle"
+  ],
+  "HONDA|cbr600rr": [
+   "Motorcycle"
+  ],
+  "HONDA|cbr650r": [
+   "Motorcycle"
+  ],
+  "HONDA|civic": [
+   "Passenger Car"
+  ],
+  "HONDA|civic si": [
+   "Passenger Car"
+  ],
+  "HONDA|civic type r": [
+   "Passenger Car"
+  ],
+  "HONDA|cr-v": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HONDA|crf110f": [
+   "Motorcycle"
+  ],
+  "HONDA|crf125f": [
+   "Motorcycle"
+  ],
+  "HONDA|crf150f": [
+   "Motorcycle"
+  ],
+  "HONDA|crf150r": [
+   "Motorcycle"
+  ],
+  "HONDA|crf230f": [
+   "Motorcycle"
+  ],
+  "HONDA|crf250f": [
+   "Motorcycle"
+  ],
+  "HONDA|crf250l": [
+   "Motorcycle"
+  ],
+  "HONDA|crf250r": [
+   "Motorcycle"
+  ],
+  "HONDA|crf250rx": [
+   "Motorcycle"
+  ],
+  "HONDA|crf300l": [
+   "Motorcycle"
+  ],
+  "HONDA|crf450r": [
+   "Motorcycle"
+  ],
+  "HONDA|crf450rl": [
+   "Motorcycle"
+  ],
+  "HONDA|crf450rx": [
+   "Motorcycle"
+  ],
+  "HONDA|crf450x": [
+   "Motorcycle"
+  ],
+  "HONDA|crf50f": [
+   "Motorcycle"
+  ],
+  "HONDA|fireblade": [
+   "Motorcycle"
+  ],
+  "HONDA|foreman": [
+   "Motorcycle"
+  ],
+  "HONDA|foreman rubicon": [
+   "Motorcycle"
+  ],
+  "HONDA|fourtrax": [
+   "Motorcycle"
+  ],
+  "HONDA|fourtrax foreman rubicon": [
+   "Motorcycle"
+  ],
+  "HONDA|fury": [
+   "Motorcycle"
+  ],
+  "HONDA|gold wing": [
+   "Motorcycle"
+  ],
+  "HONDA|gold wing tour": [
+   "Motorcycle"
+  ],
+  "HONDA|grom": [
+   "Motorcycle"
+  ],
+  "HONDA|hr-v": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HONDA|monkey": [
+   "Motorcycle"
+  ],
+  "HONDA|navi": [
+   "Motorcycle"
+  ],
+  "HONDA|nc700x": [
+   "Motorcycle"
+  ],
+  "HONDA|nc750x": [
+   "Motorcycle"
+  ],
+  "HONDA|nps50 (ruckus)": [
+   "Motorcycle"
+  ],
+  "HONDA|nss300 (forza)": [
+   "Motorcycle"
+  ],
+  "HONDA|nt1100": [
+   "Motorcycle"
+  ],
+  "HONDA|nx500": [
+   "Motorcycle"
+  ],
+  "HONDA|odyssey": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HONDA|passport": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HONDA|pcx": [
+   "Motorcycle"
+  ],
+  "HONDA|pcx150": [
+   "Motorcycle"
+  ],
+  "HONDA|pilot": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HONDA|prologue": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HONDA|rancher": [
+   "Motorcycle"
+  ],
+  "HONDA|rebel 1100": [
+   "Motorcycle"
+  ],
+  "HONDA|rebel 300": [
+   "Motorcycle"
+  ],
+  "HONDA|rebel 500": [
+   "Motorcycle"
+  ],
+  "HONDA|recon": [
+   "Motorcycle"
+  ],
+  "HONDA|ridgeline": [
+   "Truck"
+  ],
+  "HONDA|rincon": [
+   "Motorcycle"
+  ],
+  "HONDA|rubicon": [
+   "Motorcycle"
+  ],
+  "HONDA|scl500": [
+   "Motorcycle"
+  ],
+  "HONDA|st1300": [
+   "Motorcycle"
+  ],
+  "HONDA|st1300pa": [
+   "Motorcycle"
+  ],
+  "HONDA|sxs1000m (pioneer 1000)": [
+   "Motorcycle"
+  ],
+  "HONDA|sxs1000s (talon 1000)": [
+   "Motorcycle"
+  ],
+  "HONDA|sxs500m (pioneer 500)": [
+   "Motorcycle"
+  ],
+  "HONDA|sxs520m (pioneer 520)": [
+   "Motorcycle"
+  ],
+  "HONDA|sxs5m2 (pioneer 520)": [
+   "Motorcycle"
+  ],
+  "HONDA|sxs700m (pioneer 700)": [
+   "Motorcycle"
+  ],
+  "HONDA|trail125": [
+   "Motorcycle"
+  ],
+  "HONDA|transalp": [
+   "Motorcycle"
+  ],
+  "HONDA|trx250": [
+   "Motorcycle"
+  ],
+  "HONDA|trx250x": [
+   "Motorcycle"
+  ],
+  "HONDA|trx500 (rubicon)": [
+   "Motorcycle"
+  ],
+  "HONDA|trx90x": [
+   "Motorcycle"
+  ],
+  "HONDA|vt1300 (fury)": [
+   "Motorcycle"
+  ],
+  "HONDA|vt750 (shadow aero 750)": [
+   "Motorcycle"
+  ],
+  "HONDA|vt750 (shadow phantom 750)": [
+   "Motorcycle"
+  ],
+  "HONDA|xr150l": [
+   "Motorcycle"
+  ],
+  "HONDA|xr650l": [
+   "Motorcycle"
+  ],
+  "HYUNDAI TRANSLEAD TRAILERS|hyundai translead trailers": [
+   "Trailer"
+  ],
+  "HYUNDAI|elantra": [
+   "Passenger Car"
+  ],
+  "HYUNDAI|elantra n": [
+   "Passenger Car"
+  ],
+  "HYUNDAI|ioniq 5": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HYUNDAI|ioniq 5 n": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HYUNDAI|ioniq 6": [
+   "Passenger Car"
+  ],
+  "HYUNDAI|kona": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HYUNDAI|kona n": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HYUNDAI|nexo": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HYUNDAI|palisade": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HYUNDAI|santa cruz": [
+   "Truck"
+  ],
+  "HYUNDAI|santa fe": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HYUNDAI|sonata": [
+   "Passenger Car"
+  ],
+  "HYUNDAI|tucson": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "HYUNDAI|venue": [
+   "Passenger Car"
+  ],
+  "HYUNDAI|xcient": [
+   "Truck"
+  ],
+  "KIA|carnival": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "KIA|ev6": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "KIA|ev9": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "KIA|forte": [
+   "Passenger Car"
+  ],
+  "KIA|k4": [
+   "Passenger Car"
+  ],
+  "KIA|k5": [
+   "Passenger Car"
+  ],
+  "KIA|niro": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "KIA|rio": [
+   "Passenger Car"
+  ],
+  "KIA|seltos": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "KIA|sorento": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "KIA|soul": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "KIA|sportage": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "KIA|stinger": [
+   "Passenger Car"
+  ],
+  "KIA|telluride": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "LAMBORGHINI|huracan": [
+   "Passenger Car"
+  ],
+  "LAMBORGHINI|revuelto": [
+   "Passenger Car"
+  ],
+  "LAMBORGHINI|urus": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "LEXUS|es": [
+   "Passenger Car"
+  ],
+  "LEXUS|gx": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "LEXUS|is": [
+   "Passenger Car"
+  ],
+  "LEXUS|lc": [
+   "Passenger Car"
+  ],
+  "LEXUS|ls": [
+   "Passenger Car"
+  ],
+  "LEXUS|lx": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "LEXUS|nx": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "LEXUS|rc": [
+   "Passenger Car"
+  ],
+  "LEXUS|rx": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "LEXUS|rz": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "LEXUS|tx": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "LEXUS|ux": [
+   "Passenger Car"
+  ],
+  "LYFORD OVERLAND|lyford overland": [
+   "Trailer"
+  ],
+  "MAZDA|cx-30": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MAZDA|cx-5": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MAZDA|cx-50": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MAZDA|cx-70": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MAZDA|cx-9": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MAZDA|cx-90": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MAZDA|mazda3": [
+   "Passenger Car"
+  ],
+  "MAZDA|mx-30": [
+   "Passenger Car"
+  ],
+  "MAZDA|mx-5": [
+   "Passenger Car"
+  ],
+  "MCLAREN|720s": [
+   "Passenger Car"
+  ],
+  "MCLAREN|750s": [
+   "Passenger Car"
+  ],
+  "MCLAREN|artura": [
+   "Passenger Car"
+  ],
+  "MCLAREN|gt": [
+   "Passenger Car"
+  ],
+  "MCLAREN|gts": [
+   "Passenger Car"
+  ],
+  "MEDFORD STEEL|medford steel": [
+   "Trailer"
+  ],
+  "MERCEDES-BENZ|amg gt": [
+   "Passenger Car"
+  ],
+  "MERCEDES-BENZ|c-class": [
+   "Passenger Car"
+  ],
+  "MERCEDES-BENZ|cla-class": [
+   "Passenger Car"
+  ],
+  "MERCEDES-BENZ|cle": [
+   "Passenger Car"
+  ],
+  "MERCEDES-BENZ|cls-class": [
+   "Passenger Car"
+  ],
+  "MERCEDES-BENZ|e-class": [
+   "Passenger Car"
+  ],
+  "MERCEDES-BENZ|eqb-class": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MERCEDES-BENZ|eqe-class sedan": [
+   "Passenger Car"
+  ],
+  "MERCEDES-BENZ|eqe-class suv": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MERCEDES-BENZ|eqs-class sedan": [
+   "Passenger Car"
+  ],
+  "MERCEDES-BENZ|eqs-class suv": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MERCEDES-BENZ|esprinter": [
+   "Bus",
+   "Incomplete Vehicle",
+   "Multipurpose Passenger Vehicle (MPV)",
+   "Truck"
+  ],
+  "MERCEDES-BENZ|g-class": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MERCEDES-BENZ|gla-class": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MERCEDES-BENZ|glb-class": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MERCEDES-BENZ|glc-class": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MERCEDES-BENZ|gle-class": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MERCEDES-BENZ|gls-class": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "MERCEDES-BENZ|metris": [
+   "Bus",
+   "Incomplete Vehicle",
+   "Multipurpose Passenger Vehicle (MPV)",
+   "Truck"
+  ],
+  "MERCEDES-BENZ|s-class": [
+   "Passenger Car"
+  ],
+  "MERCEDES-BENZ|sl-class": [
+   "Passenger Car"
+  ],
+  "MERCEDES-BENZ|sprinter": [
+   "Bus",
+   "Incomplete Vehicle",
+   "Multipurpose Passenger Vehicle (MPV)",
+   "Truck"
+  ],
+  "MGS GRAND SPORT (MARDIKIAN)|miami": [
+   "Passenger Car"
+  ],
+  "MILFORD PIPE & SUPPLY|milford pipe & supply": [
+   "Trailer"
+  ],
+  "MONARCH-MCLAREN|luggage trailer": [
+   "Trailer"
+  ],
+  "NISSAN|altima": [
+   "Passenger Car"
+  ],
+  "NISSAN|ariya hatchback": [
+   "Passenger Car"
+  ],
+  "NISSAN|ariya mpv": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "NISSAN|armada": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "NISSAN|frontier": [
+   "Truck"
+  ],
+  "NISSAN|gt-r": [
+   "Passenger Car"
+  ],
+  "NISSAN|kicks": [
+   "Passenger Car"
+  ],
+  "NISSAN|kicks mpv": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "NISSAN|kicks play": [
+   "Passenger Car"
+  ],
+  "NISSAN|leaf": [
+   "Passenger Car"
+  ],
+  "NISSAN|maxima": [
+   "Passenger Car"
+  ],
+  "NISSAN|murano": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "NISSAN|nissan z": [
+   "Passenger Car"
+  ],
+  "NISSAN|nv200": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "NISSAN|pathfinder": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "NISSAN|rogue": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "NISSAN|sentra": [
+   "Passenger Car"
+  ],
+  "NISSAN|titan": [
+   "Truck"
+  ],
+  "NISSAN|versa": [
+   "Passenger Car"
+  ],
+  "PORSCHE|718 boxster": [
+   "Passenger Car"
+  ],
+  "PORSCHE|718 cayman": [
+   "Passenger Car"
+  ],
+  "PORSCHE|718 spyder": [
+   "Passenger Car"
+  ],
+  "PORSCHE|911": [
+   "Passenger Car"
+  ],
+  "PORSCHE|cayenne": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "PORSCHE|macan": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "PORSCHE|panamera": [
+   "Passenger Car"
+  ],
+  "PORSCHE|taycan": [
+   "Passenger Car"
+  ],
+  "STAFFORD'S TRAILERS|stafford's trailers": [
+   "Trailer"
+  ],
+  "STANFORD CUSTOMS|classic sedan": [
+   "Passenger Car"
+  ],
+  "STANFORD CUSTOMS|cordova sedan": [
+   "Passenger Car"
+  ],
+  "STANFORD CUSTOMS|malibu sedan": [
+   "Passenger Car"
+  ],
+  "SUBARU|ascent": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "SUBARU|brz": [
+   "Passenger Car"
+  ],
+  "SUBARU|crosstrek": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "SUBARU|forester": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "SUBARU|impreza": [
+   "Passenger Car"
+  ],
+  "SUBARU|legacy": [
+   "Passenger Car"
+  ],
+  "SUBARU|outback": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "SUBARU|solterra": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "SUBARU|wrx": [
+   "Passenger Car"
+  ],
+  "SWINFORD MFG|swinford mfg": [
+   "Trailer"
+  ],
+  "TEKIAR|tekiar": [
+   "Trailer"
+  ],
+  "TESLA|cybertruck": [
+   "Truck"
+  ],
+  "TESLA|model 3": [
+   "Passenger Car"
+  ],
+  "TESLA|model s": [
+   "Passenger Car"
+  ],
+  "TESLA|model x": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TESLA|model y": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TESLA|semi": [
+   "Truck"
+  ],
+  "TOYOTA|4runner": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TOYOTA|bz4x": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TOYOTA|camry": [
+   "Passenger Car"
+  ],
+  "TOYOTA|corolla": [
+   "Passenger Car"
+  ],
+  "TOYOTA|corolla cross": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TOYOTA|crown": [
+   "Passenger Car"
+  ],
+  "TOYOTA|crown signia": [
+   "Passenger Car"
+  ],
+  "TOYOTA|gr corolla": [
+   "Passenger Car"
+  ],
+  "TOYOTA|gr86": [
+   "Passenger Car"
+  ],
+  "TOYOTA|grand highlander": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TOYOTA|highlander": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TOYOTA|land cruiser": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TOYOTA|mirai": [
+   "Passenger Car"
+  ],
+  "TOYOTA|prius": [
+   "Passenger Car"
+  ],
+  "TOYOTA|prius prime (phev)": [
+   "Passenger Car"
+  ],
+  "TOYOTA|rav4": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TOYOTA|rav4 prime (phev)": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TOYOTA|sequoia": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TOYOTA|sienna": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "TOYOTA|supra": [
+   "Passenger Car"
+  ],
+  "TOYOTA|tacoma": [
+   "Truck"
+  ],
+  "TOYOTA|tundra": [
+   "Truck"
+  ],
+  "TOYOTA|venza": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLKSWAGEN|arteon": [
+   "Passenger Car"
+  ],
+  "VOLKSWAGEN|atlas": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLKSWAGEN|atlas cross sport": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLKSWAGEN|golf gti": [
+   "Passenger Car"
+  ],
+  "VOLKSWAGEN|golf r": [
+   "Passenger Car"
+  ],
+  "VOLKSWAGEN|gti": [
+   "Passenger Car"
+  ],
+  "VOLKSWAGEN|id. buzz": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLKSWAGEN|id.4": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLKSWAGEN|jetta": [
+   "Passenger Car"
+  ],
+  "VOLKSWAGEN|jetta gli": [
+   "Passenger Car"
+  ],
+  "VOLKSWAGEN|taos": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLKSWAGEN|tiguan": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLVO TRUCK|acl": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|cacl": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|cwg": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|fe": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|ne42": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|ne64": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|nr64": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|vah": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO TRUCK|vhd": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO TRUCK|vn": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|vnl": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO TRUCK|vnl (4)": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO TRUCK|vnm": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO TRUCK|vnr": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO TRUCK|vnr (4)": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO TRUCK|vnx": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO TRUCK|wah": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|wca": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|wg": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|wheb": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|whl": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|whlb": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|whr": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|wia": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|wx": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|wxll": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO TRUCK|wxlm": [
+   "Incomplete Vehicle"
+  ],
+  "VOLVO|b10m": [
+   "Bus"
+  ],
+  "VOLVO|b12b": [
+   "Bus"
+  ],
+  "VOLVO|b12m": [
+   "Bus"
+  ],
+  "VOLVO|b12r": [
+   "Bus"
+  ],
+  "VOLVO|b13r": [
+   "Bus"
+  ],
+  "VOLVO|b5r": [
+   "Bus"
+  ],
+  "VOLVO|b5tl": [
+   "Bus"
+  ],
+  "VOLVO|b7r": [
+   "Bus"
+  ],
+  "VOLVO|b8l": [
+   "Bus"
+  ],
+  "VOLVO|b8r": [
+   "Bus"
+  ],
+  "VOLVO|b9l": [
+   "Bus"
+  ],
+  "VOLVO|b9r": [
+   "Bus"
+  ],
+  "VOLVO|b9s": [
+   "Bus"
+  ],
+  "VOLVO|b9tl": [
+   "Bus"
+  ],
+  "VOLVO|be": [
+   "Bus"
+  ],
+  "VOLVO|bfe": [
+   "Bus"
+  ],
+  "VOLVO|brh": [
+   "Bus"
+  ],
+  "VOLVO|brlh": [
+   "Bus"
+  ],
+  "VOLVO|bxr": [
+   "Bus"
+  ],
+  "VOLVO|bxrb": [
+   "Bus"
+  ],
+  "VOLVO|bxxr": [
+   "Bus"
+  ],
+  "VOLVO|c40": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLVO|cab behind engine": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO|cab over engine ht": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO|cab over engine lt": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO|ec40": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLVO|ex30": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLVO|ex40": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLVO|ex90": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLVO|f12 w/f7 cab": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO|f6 w/f7 cab": [
+   "Incomplete Vehicle",
+   "Truck"
+  ],
+  "VOLVO|s60": [
+   "Passenger Car"
+  ],
+  "VOLVO|s90": [
+   "Passenger Car"
+  ],
+  "VOLVO|v60": [
+   "Passenger Car"
+  ],
+  "VOLVO|v60cc": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLVO|v90cc": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLVO|volvo trailers": [
+   "Trailer"
+  ],
+  "VOLVO|vs": [
+   "Truck"
+  ],
+  "VOLVO|vt": [
+   "Truck"
+  ],
+  "VOLVO|xc40": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLVO|xc60": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ],
+  "VOLVO|xc90": [
+   "Multipurpose Passenger Vehicle (MPV)"
+  ]
+ }
+}

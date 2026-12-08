@@ -31,6 +31,8 @@ export interface StudioConfig {
   lights?: { head?: string[]; tail?: string[] }
   // Builder 2.0: rim (not tyre) and livery materials; wheels, brakes and glass come from the parts contract
   builder?: { rims?: string[]; livery?: string[] }
+  // Driver's eye for the interior view, as fractions of the body; omitted keys use the defaults
+  eye?: { back?: number; left?: number; height?: number }
 }
 
 export interface ModelEntry {

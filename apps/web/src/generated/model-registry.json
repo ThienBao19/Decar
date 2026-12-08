@@ -318,6 +318,166 @@
         "from": 2026
       }
     },
+    "decar-h1": {
+      "arPath": "/models/decar-h1.ar.glb?v=ce63a279f152",
+      "credit": {
+        "author": "Decar (procedural generator)",
+        "license": "Proprietary",
+        "source": "scripts/models/generator/car.py (design h1)"
+      },
+      "hasBrakes": true,
+      "match": [],
+      "original": true,
+      "path": "/models/decar-h1.glb?v=27abf11aed6a",
+      "studio": {
+        "builder": {
+          "rims": [
+            "rim"
+          ]
+        },
+        "forward": "+x",
+        "lengthM": 4.3,
+        "lights": {
+          "head": [
+            "headlight"
+          ],
+          "tail": [
+            "taillight"
+          ]
+        },
+        "materials": {
+          "glass": {
+            "metalness": 0,
+            "opacity": 0.55,
+            "roughness": 0.02
+          },
+          "lamp_lens": {
+            "metalness": 0,
+            "opacity": 0.18,
+            "roughness": 0.02
+          },
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.5,
+            "roughness": 0.3
+          }
+        },
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#d8622a",
+              "name": "Signal Orange"
+            },
+            {
+              "hex": "#eeeee9",
+              "name": "Pearl White"
+            },
+            {
+              "hex": "#24406b",
+              "name": "Decar Blue"
+            },
+            {
+              "hex": "#3a3d42",
+              "name": "Graphite"
+            },
+            {
+              "hex": "#a9c23f",
+              "name": "Lime"
+            }
+          ]
+        }
+      },
+      "title": "Decar H1",
+      "years": {
+        "from": 2026
+      }
+    },
+    "decar-p1": {
+      "arPath": "/models/decar-p1.ar.glb?v=d3a59b56432f",
+      "credit": {
+        "author": "Decar (procedural generator)",
+        "license": "Proprietary",
+        "source": "scripts/models/generator/car.py (design p1)"
+      },
+      "hasBrakes": true,
+      "match": [],
+      "original": true,
+      "path": "/models/decar-p1.glb?v=aa46367e3c6f",
+      "studio": {
+        "builder": {
+          "rims": [
+            "rim"
+          ]
+        },
+        "eye": {
+          "back": -0.03,
+          "height": 0.77
+        },
+        "forward": "+x",
+        "lengthM": 5.8,
+        "lights": {
+          "head": [
+            "headlight"
+          ],
+          "tail": [
+            "taillight"
+          ]
+        },
+        "materials": {
+          "glass": {
+            "metalness": 0,
+            "opacity": 0.55,
+            "roughness": 0.02
+          },
+          "lamp_lens": {
+            "metalness": 0,
+            "opacity": 0.18,
+            "roughness": 0.02
+          },
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.5,
+            "roughness": 0.3
+          }
+        },
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#4a4e52",
+              "name": "Iron Grey"
+            },
+            {
+              "hex": "#e9eae6",
+              "name": "Glacier White"
+            },
+            {
+              "hex": "#8a2a22",
+              "name": "Ranch Red"
+            },
+            {
+              "hex": "#2c3d33",
+              "name": "Forest Green"
+            },
+            {
+              "hex": "#b49a76",
+              "name": "Desert Sand"
+            }
+          ]
+        }
+      },
+      "title": "Decar P1",
+      "years": {
+        "from": 2026
+      }
+    },
     "decar-s1": {
       "arPath": "/models/decar-s1.ar.glb?v=ec6508e8da7e",
       "credit": {
@@ -388,6 +548,166 @@
         }
       },
       "title": "Decar S1",
+      "years": {
+        "from": 2026
+      }
+    },
+    "decar-v1": {
+      "arPath": "/models/decar-v1.ar.glb?v=3032d28bbbc6",
+      "credit": {
+        "author": "Decar (procedural generator)",
+        "license": "Proprietary",
+        "source": "scripts/models/generator/car.py (design v1)"
+      },
+      "hasBrakes": true,
+      "match": [],
+      "original": true,
+      "path": "/models/decar-v1.glb?v=849fbf989e2b",
+      "studio": {
+        "builder": {
+          "rims": [
+            "rim"
+          ]
+        },
+        "eye": {
+          "back": 0.012,
+          "height": 0.7
+        },
+        "forward": "+x",
+        "lengthM": 5.15,
+        "lights": {
+          "head": [
+            "headlight"
+          ],
+          "tail": [
+            "taillight"
+          ]
+        },
+        "materials": {
+          "glass": {
+            "metalness": 0,
+            "opacity": 0.55,
+            "roughness": 0.02
+          },
+          "lamp_lens": {
+            "metalness": 0,
+            "opacity": 0.18,
+            "roughness": 0.02
+          },
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.5,
+            "roughness": 0.3
+          }
+        },
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#eeeee9",
+              "name": "Pearl White"
+            },
+            {
+              "hex": "#3a3d42",
+              "name": "Graphite"
+            },
+            {
+              "hex": "#24406b",
+              "name": "Decar Blue"
+            },
+            {
+              "hex": "#b8a88a",
+              "name": "Champagne"
+            },
+            {
+              "hex": "#6b1d22",
+              "name": "Deep Red"
+            }
+          ]
+        }
+      },
+      "title": "Decar V1",
+      "years": {
+        "from": 2026
+      }
+    },
+    "decar-w1": {
+      "arPath": "/models/decar-w1.ar.glb?v=9694aa5c139c",
+      "credit": {
+        "author": "Decar (procedural generator)",
+        "license": "Proprietary",
+        "source": "scripts/models/generator/car.py (design w1)"
+      },
+      "hasBrakes": true,
+      "match": [],
+      "original": true,
+      "path": "/models/decar-w1.glb?v=256f22b4a873",
+      "studio": {
+        "builder": {
+          "rims": [
+            "rim"
+          ]
+        },
+        "forward": "+x",
+        "lengthM": 4.82,
+        "lights": {
+          "head": [
+            "headlight"
+          ],
+          "tail": [
+            "taillight"
+          ]
+        },
+        "materials": {
+          "glass": {
+            "metalness": 0,
+            "opacity": 0.55,
+            "roughness": 0.02
+          },
+          "lamp_lens": {
+            "metalness": 0,
+            "opacity": 0.18,
+            "roughness": 0.02
+          },
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.5,
+            "roughness": 0.3
+          }
+        },
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#c9ccd0",
+              "name": "Arctic Silver"
+            },
+            {
+              "hex": "#24406b",
+              "name": "Decar Blue"
+            },
+            {
+              "hex": "#3d4a3a",
+              "name": "Moss Green"
+            },
+            {
+              "hex": "#3a3d42",
+              "name": "Graphite"
+            },
+            {
+              "hex": "#eeeee9",
+              "name": "Pearl White"
+            }
+          ]
+        }
+      },
+      "title": "Decar W1",
       "years": {
         "from": 2026
       }

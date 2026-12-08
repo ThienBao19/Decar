@@ -152,7 +152,7 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
       // Compile off the render path so the car's first frames don't hitch
       await renderer.compileAsync(scene, camera)
       if (isDisposed) return
-      const pose = poseFor(initialView, size, studio.forward)
+      const pose = poseFor(initialView, size, studio.forward, studio.eye)
       camera.position.copy(pose.position)
       controls.target.copy(pose.target)
       applyLimits(controls, initialView, false)
@@ -239,7 +239,7 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
       window.__studioShowView = (next) => {
         const rig = rigRef.current
         if (!rig) return
-        const pose = poseFor(next, rig.handles.size, rig.studio.forward)
+        const pose = poseFor(next, rig.handles.size, rig.studio.forward, rig.studio.eye)
         camera.position.copy(pose.position)
         controls.target.copy(pose.target)
         camera.fov = fovFor(next)
@@ -323,7 +323,7 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
     if (!rig) return
     rig.controls.autoRotate = false
     applyLimits(rig.controls, next, true)
-    rig.goal = poseFor(next, rig.handles.size, rig.studio.forward)
+    rig.goal = poseFor(next, rig.handles.size, rig.studio.forward, rig.studio.eye)
     rig.view = next
     setView(next)
   }, [])

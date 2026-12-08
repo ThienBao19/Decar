@@ -62,10 +62,62 @@ const CONTENT: Record<string, OriginalContent> = {
       'Bucket seats with tall bolsters, 2+2 layout',
     ],
   },
+  'decar-h1': {
+    bodyType: 'Hatchback',
+    tagline: 'Short overhangs, a steep hatch and room for five.',
+    description:
+      'The H1 is a compact five-door hatchback: 4.3 m long, with a short hood, an upright hatch and a tall glasshouse for a light cabin.',
+    specs: { lengthMm: 4300, widthMm: 1800, heightMm: 1480, wheelbaseMm: 2640, wheels: '18 in, 225/45' },
+    highlights: [
+      'Steeply raked hatch with a full-width LED bar',
+      'Short hood and wheels pushed to the corners',
+      'Five doors with a gloss-black B pillar',
+      'Upright seating with a split-folding rear bench',
+    ],
+  },
+  'decar-w1': {
+    bodyType: 'Wagon',
+    tagline: 'The sedan\'s stance with a long roof and a real load bay.',
+    description:
+      'The W1 is a five-door estate built on the S1\'s proportions: the same long hood, a roof that runs straight back to an upright tailgate, and roof rails on top.',
+    specs: { lengthMm: 4820, widthMm: 1880, heightMm: 1470, wheelbaseMm: 2880, wheels: '19 in, 245/40' },
+    highlights: [
+      'Long roof with integrated roof rails',
+      'Three side windows and a wraparound rear quarter',
+      'Upright tailgate with a full-width LED bar',
+      'Covered cargo bay behind a 60/40 bench',
+    ],
+  },
+  'decar-v1': {
+    bodyType: 'Van',
+    tagline: 'A one-box people carrier with a flat roof and a big glasshouse.',
+    description:
+      'The V1 is a family minivan: a short sloping nose, a long raked windshield, a flat 1.78 m roof and an upright tailgate over a wide, low load floor.',
+    specs: { lengthMm: 5150, widthMm: 1990, heightMm: 1780, wheelbaseMm: 3030, wheels: '18 in, 235/60' },
+    highlights: [
+      'Long raked windshield and a flat roof with rails',
+      'Four side windows for a bright second and third row',
+      'Upright tailgate with a high brake light',
+      'High seating position and a slab dash',
+    ],
+  },
+  'decar-p1': {
+    bodyType: 'Pickup',
+    tagline: 'A crew cab, a long flat hood and an open bed.',
+    description:
+      'The P1 is a full-size crew-cab pickup: 5.8 m long on a 3.65 m wheelbase, with an upright cab, four doors and an open cargo bed behind it.',
+    specs: { lengthMm: 5800, widthMm: 2000, heightMm: 1890, wheelbaseMm: 3650, wheels: '20 in, 275/60' },
+    highlights: [
+      'Crew cab with four full-size doors',
+      'Open cargo bed with a lined floor',
+      'Tall ride height with black arch cladding',
+      'Drop tailgate with a full-width tail bar',
+    ],
+  },
 }
 
-// Page order: the sedan first, then the SUV, then the coupe
-const ORDER = ['decar-s1', 'decar-x1', 'decar-c1']
+// Page order: the first three launched, then the rest of the range
+const ORDER = ['decar-s1', 'decar-x1', 'decar-c1', 'decar-p1', 'decar-h1', 'decar-w1', 'decar-v1']
 
 export function getOriginal(id: string): Original | null {
   const model = getModel(id)

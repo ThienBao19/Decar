@@ -32,7 +32,7 @@ export function OriginalsShowcase() {
 
   return (
     <div>
-      <div role="tablist" aria-label="Decar Originals" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div role="tablist" aria-label="Decar Originals" className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {ORIGINALS.map((o) => {
           const isActive = o.model.id === selected.model.id
           return (
