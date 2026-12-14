@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Vehicle caching layer: NHTSA API -> Prisma (Supabase PostgreSQL)
  *
  * Strategy: on-demand caching
@@ -144,9 +144,13 @@ export async function searchVehicles(params: {
     return { data: [], total: 0, fromNHTSA: false }
   }
 
-  const nhtsaModels = params.year
-    ? await getModelsForMakeYear(params.make, params.year)
-    : await getModelsForMake(params.make)
+  // Always a model-year list: the all-years list has decades-old nameplates that
+  // would be cached as this year's cars
+  const year = nhtsaSearchYear(params.year)
+  if (year === null) {
+    return { data: [], total: 0, fromNHTSA: false }
+  }
+  const nhtsaModels = await getModelsForMakeYear(params.make, year)
 
   // Filter by model name if specified
   let filtered = nhtsaModels
@@ -159,7 +163,7 @@ export async function searchVehicles(params: {
 
   // Cache results to DB in background (non-blocking)
   const toCache = filtered.slice(0, 50) // limit batch size
-  cacheNHTSAModels(toCache, params.year ?? new Date().getFullYear()).catch(() => {
+  cacheNHTSAModels(toCache, year).catch(() => {
     // Silent fail for cache writes
   })
 
@@ -169,10 +173,10 @@ export async function searchVehicles(params: {
   return {
     data: sliced.map((m) => ({
       id: `nhtsa-${m.Make_ID}-${m.Model_ID}`,
-      slug: slugify(m.Make_Name, m.Model_Name, params.year ?? new Date().getFullYear()),
-      make: m.Make_Name,
+      slug: slugify(m.Make_Name, m.Model_Name, year),
+      make: catalogMake(m.Make_Name),
       model: m.Model_Name,
-      year: params.year ?? new Date().getFullYear(),
+      year,
       market: 'US',
       trimLevel: null,
       bodyType: null,
@@ -184,6 +188,25 @@ export async function searchVehicles(params: {
   }
 }
 
+// -- NHTSA search helpers --
+
+// Oldest model year the search will look up; newest is next year's models
+export const NHTSA_MIN_YEAR = 1990
+
+// The model year to look up: the requested one if it is a sane year, else this year;
+// null for a year outside the range, so nothing is fetched or cached
+export function nhtsaSearchYear(year: number | undefined, now: Date = new Date()): number | null {
+  const current = now.getFullYear()
+  if (year === undefined) return current
+  if (!Number.isInteger(year) || year < NHTSA_MIN_YEAR || year > current + 1) return null
+  return year
+}
+
+// The catalogue stores makes in upper case, as vPIC's own make list does
+export function catalogMake(name: string): string {
+  return name.trim().toUpperCase()
+}
+
 // -- Cache NHTSA models to local DB --
 
 async function cacheNHTSAModels(models: NHTSAModel[], year: number): Promise<void> {
@@ -193,7 +216,7 @@ async function cacheNHTSAModels(models: NHTSAModel[], year: number): Promise<voi
       await prisma.vehicle.upsert({
         where: { slug },
         create: {
-          make: m.Make_Name,
+          make: catalogMake(m.Make_Name),
           model: m.Model_Name,
           year,
           market: 'US',
@@ -243,7 +266,7 @@ export async function getVehicleById(id: string) {
 export function getYearRange(): number[] {
   const currentYear = new Date().getFullYear() + 1
   const years: number[] = []
-  for (let y = currentYear; y >= 1990; y--) {
+  for (let y = currentYear; y >= NHTSA_MIN_YEAR; y--) {
     years.push(y)
   }
   return years
