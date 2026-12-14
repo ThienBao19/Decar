@@ -73,6 +73,19 @@ The run report is `artifacts/new-car/<id>.json`; the command exits non-zero when
 with the base's own dimensions reproduces the base model exactly (same node signatures), so the
 derivation adds no drift. Compare two builds with `node scripts/models/glb-signature.mjs a.glb b.glb`.
 
+## Data from Obsidian
+
+The Obsidian vault is a second way in for data (`scripts/obsidian/`). The vault is `OBSIDIAN_VAULT`,
+or else the vault Obsidian has open. Data lives in each note's Properties (flat keys, so they can be
+edited in Obsidian's Properties panel); notes whose name starts with `_` are templates and skipped.
+
+| Folder | Command | What it does |
+|---|---|---|
+| `Decar/Xe Decar/` | `pnpm car:sync [--dry-run] [--no-snapshot]` | One note per Decar original: the car spec with flat keys (`lengthMm`…, `rimIn`…, `front`, `roof`, `roofRails`, `exhaust`, `cladding`, `spokes`, `twinSpokes`, `paint: ["Name #rrggbb"]`, `tagline`, `highlights`; the note body is the page description). Runs `car:new` only for notes that are new or differ from `assets/models/<id>/spec.json`. |
+| `Decar/Thông số xe/` | `pnpm obsidian:import [--dry-run] [--production]` | One note per real vehicle: `slug`, or `make` + `model` + `year` (all trims and markets), `bodyType`, the four dimensions in mm, `colors: ["Name #rrggbb"]` (first is primary), a required `source`, and optionally all seven engine fields. Replaces the vehicles' exterior colours and upserts exterior/engine. Writes to `apps/api/.env` `DATABASE_URL` and refuses a database off this machine without `--production`. |
+
+The vault has a template note in each folder explaining every property.
+
 ## Adding or updating a model
 
 1. Check the license. Allowed: `CC0-1.0`, `CC-BY-4.0` (credit is shown on `/credits`), `Proprietary` (ours), `Purchased`. Never non-commercial (NC) or "Editorial" models, and never a file whose origin can't be shown: record the author and source URL (or the script that generates it) in `credit`. `models:check` rejects any other license value.

@@ -1,0 +1,50 @@
+{
+  "id": "decar-h2",
+  "title": "Decar H2",
+  "style": "hatchback",
+  "dimensions": {
+    "lengthMm": 4250,
+    "widthMm": 1860,
+    "heightMm": 1440,
+    "wheelbaseMm": 2640
+  },
+  "wheels": {
+    "rimIn": 19,
+    "tyreWidthMm": 235,
+    "tyreRatio": 0.35
+  },
+  "look": {
+    "front": "standard",
+    "roof": "black",
+    "roofRails": false,
+    "exhaust": true,
+    "cladding": "body",
+    "wheel": {
+      "spokes": 6,
+      "twin": true
+    }
+  },
+  "paint": [
+    {
+      "name": "Volt Yellow",
+      "hex": "#d9c21f"
+    },
+    {
+      "name": "Pure White",
+      "hex": "#eeeeea"
+    },
+    {
+      "name": "Carbon Grey",
+      "hex": "#3b3e43"
+    }
+  ],
+  "page": {
+    "tagline": "A wide, low hot hatch with a black roof.",
+    "description": "The Decar H2 is the hot version of the H1 hatchback: lower, wider and on bigger wheels, written as a note in Obsidian and built by the Decar pipeline.",
+    "highlights": [
+      "Wider track and lower roof than the H1",
+      "Gloss-black roof and twin exhausts",
+      "19 in six twin-spoke wheels"
+    ]
+  }
+}

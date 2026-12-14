@@ -396,6 +396,76 @@
         "from": 2026
       }
     },
+    "decar-h2": {
+      "arPath": "/models/decar-h2.ar.glb?v=9c5961c75fdc",
+      "credit": {
+        "author": "Decar (procedural generator)",
+        "license": "Proprietary",
+        "source": "scripts/models/new-car.mjs (spec decar-h2, from design h1)"
+      },
+      "hasBrakes": true,
+      "match": [],
+      "original": true,
+      "path": "/models/decar-h2.glb?v=e629bb4f7c62",
+      "studio": {
+        "builder": {
+          "rims": [
+            "rim"
+          ]
+        },
+        "forward": "+x",
+        "lengthM": 4.25,
+        "lights": {
+          "head": [
+            "headlight"
+          ],
+          "tail": [
+            "taillight"
+          ]
+        },
+        "materials": {
+          "glass": {
+            "metalness": 0,
+            "opacity": 0.55,
+            "roughness": 0.02
+          },
+          "lamp_lens": {
+            "metalness": 0,
+            "opacity": 0.18,
+            "roughness": 0.02
+          },
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.5,
+            "roughness": 0.3
+          }
+        },
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#d9c21f",
+              "name": "Volt Yellow"
+            },
+            {
+              "hex": "#eeeeea",
+              "name": "Pure White"
+            },
+            {
+              "hex": "#3b3e43",
+              "name": "Carbon Grey"
+            }
+          ]
+        }
+      },
+      "title": "Decar H2",
+      "years": {
+        "from": 2026
+      }
+    },
     "decar-p1": {
       "arPath": "/models/decar-p1.ar.glb?v=d3a59b56432f",
       "credit": {
