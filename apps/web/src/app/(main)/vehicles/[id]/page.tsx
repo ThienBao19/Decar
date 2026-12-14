@@ -12,6 +12,7 @@ import { VehicleDriveSection } from '@/components/viewer/VehicleDriveSection'
 import { SaveComparisonButton } from '@/components/vehicle/SaveComparisonButton'
 import { formatPower, formatTorque } from '@/lib/engine-format'
 import { resolveStudioModel } from '@/lib/model-registry'
+import { resolveStandIn } from '@/lib/stand-in'
 import { prisma } from '@/lib/prisma'
 const StudioViewer = dynamic(
   () => import('@/components/viewer/StudioViewer').then((m) => m.StudioViewer),
@@ -68,6 +69,8 @@ export default async function VehicleDetailPage({ params }: PageProps) {
   const vehicleTitle = `${v.year} ${v.make} ${v.model}`
   const assignment = await prisma.vehicleModel.findUnique({ where: { vehicleId: v.id }, select: { assetId: true } })
   const studioModel = resolveStudioModel(v, assignment)
+  // No model of its own (and no admin "photos only" choice): show a same-style Decar body, labelled
+  const standIn = studioModel || assignment ? null : resolveStandIn(v)
 
   return (
     <div className="mx-auto max-w-5xl px-6 py-12">
@@ -109,6 +112,23 @@ export default async function VehicleDetailPage({ params }: PageProps) {
       {studioModel && (
         <div className="mb-8 overflow-hidden rounded-xl border border-[#2e2e2e]" style={{ height: 480 }}>
           <StudioViewer model={studioModel} title={vehicleTitle} />
+        </div>
+      )}
+
+      {/* Stand-in 3D view: the Decar original of the same body style, never presented as the real car */}
+      {standIn && (
+        <div className="mb-8 overflow-hidden rounded-xl border border-[#2e2e2e]">
+          <p className="border-b border-[#2e2e2e] bg-[#141414] px-4 py-3 text-[12px] leading-relaxed text-[#898989]">
+            <span className="mr-2 rounded-full border border-[#ff6a1a]/40 px-2 py-0.5 text-[11px] uppercase tracking-wider text-[#ff8a4a]">
+              Simulation
+            </span>
+            Body-style stand-in ({standIn.model.title}), not a 3D model of the {vehicleTitle}.
+            {standIn.initialPaint ? ' Shown in its factory colours.' : ''}
+          </p>
+          <div style={{ height: 480 }}>
+            <StudioViewer model={standIn.model} title={`${vehicleTitle} (simulated body style)`}
+              initialPaint={standIn.initialPaint} />
+          </div>
         </div>
       )}
 

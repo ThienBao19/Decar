@@ -73,7 +73,7 @@ export function fitCar(car: THREE.Object3D, lengthM: number): THREE.Vector3 {
   return box.getSize(new THREE.Vector3())
 }
 
-export function setPaint(handles: CarHandles, hex: string | null) {
+export function setPaint(handles: Pick<CarHandles, 'paint' | 'originalPaint'>, hex: string | null) {
   handles.paint.forEach((m, i) => m.color.copy(hex ? new THREE.Color(hex) : handles.originalPaint[i]!))
 }
 
