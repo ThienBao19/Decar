@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
 import { carSpecFromNote, sameJson } from './car-notes.mjs'
+import { draftFileName, draftNote, groupKey, missingGroups } from './todo-notes.mjs'
 import { vehicleDataFromNote } from './vehicle-notes.mjs'
 import { parseColour, parseNote, parseProperties } from './vault.mjs'
 
@@ -140,5 +141,40 @@ describe('parseProperties', () => {
 
   it('throws on a line it cannot read', () => {
     assert.throws(() => parseProperties('  stray text'), /Cannot read/)
+  })
+})
+
+describe('missingGroups', () => {
+  const classify = (make, model) => (model === 'Trailer' ? 'trailer' : 'sedan')
+  const vehicles = [
+    { make: 'TOYOTA', model: 'Camry', year: 2024, bodyType: null },
+    { make: 'TOYOTA', model: 'Camry', year: 2024, bodyType: null },
+    { make: 'TOYOTA', model: 'Camry', year: 2025, bodyType: null },
+    { make: 'HONDA', model: 'Civic', year: 2025, bodyType: 'Sedan' },
+    { make: 'ACME', model: 'Trailer', year: 2025, bodyType: null },
+    { make: 'AUDI', model: 'A4', year: 2025, bodyType: null },
+  ]
+
+  it('returns passenger groups without data, newest first, counting their vehicles', () => {
+    const groups = missingGroups(vehicles, classify)
+    assert.deepEqual(groups.map((g) => `${g.make} ${g.model} ${g.year} ${g.count}`), ['AUDI A4 2025 1', 'TOYOTA Camry 2025 1', 'TOYOTA Camry 2024 2'])
+  })
+
+  it('leaves out groups the vault already has', () => {
+    const groups = missingGroups(vehicles, classify, new Set([groupKey('Toyota', 'camry', 2025)]))
+    assert.equal(groups.some((g) => g.year === 2025 && g.model === 'Camry'), false)
+  })
+})
+
+describe('draftNote', () => {
+  const g = { make: 'MERCEDES-BENZ', model: 'GLC 300', year: 2025, style: 'suv', count: 2 }
+
+  it('returns a draft the vehicle parser reads back, with a safe file name', () => {
+    const { data } = parseNote(draftNote(g))
+    assert.equal(data.draft, true)
+    assert.deepEqual([data.make, data.model, data.year, data.bodyType], ['MERCEDES-BENZ', 'GLC 300', 2025, 'SUV'])
+    assert.equal(data.lengthMm, null)
+    assert.equal(draftFileName(g), 'Mercedes-Benz GLC 300 2025.md')
+    assert.equal(draftFileName({ ...g, model: 'A/B: C' }), 'Mercedes-Benz A-B- C 2025.md')
   })
 })
