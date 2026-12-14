@@ -1,0 +1,53 @@
+{
+  "id": "decar-x3",
+  "title": "Decar X3",
+  "style": "suv",
+  "dimensions": {
+    "lengthMm": 4650,
+    "widthMm": 1930,
+    "heightMm": 1620,
+    "wheelbaseMm": 2860
+  },
+  "wheels": {
+    "rimIn": 21,
+    "tyreWidthMm": 265,
+    "tyreRatio": 0.4
+  },
+  "look": {
+    "front": "led-bar",
+    "roof": "black",
+    "roofRails": false,
+    "exhaust": true,
+    "cladding": "body",
+    "wheel": {
+      "spokes": 5,
+      "twin": true
+    }
+  },
+  "paint": [
+    {
+      "name": "Signal Orange",
+      "hex": "#c4521c"
+    },
+    {
+      "name": "Arctic White",
+      "hex": "#ecedea"
+    },
+    {
+      "name": "Racing Blue",
+      "hex": "#1f3f8a"
+    },
+    {
+      "name": "Graphite",
+      "hex": "#3a3d42"
+    }
+  ],
+  "page": {
+    "tagline": "A low, sporty crossover with a contrast roof.",
+    "highlights": [
+      "Full-width LED light bar instead of separate headlights",
+      "Gloss-black floating roof and body-colour arches",
+      "21 in five twin-spoke wheels and twin exhausts"
+    ]
+  }
+}

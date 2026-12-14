@@ -26,6 +26,18 @@ const CABIN_Z = 1.0
 const MIRROR_Z = 1.03
 // car.py's tailgate() defaults, for bases that do not set tailgate_z
 export const DEFAULT_TAILGATE = { gap: [1.06, 1.5], gap_y: 0.74, garnish: 0.93, brake: 1.555, wiper: 1.3, badge: 1.0 }
+// Optional look of a spec; anything left out keeps the base design's choice
+export const LOOK_OPTIONS = {
+  front: ['standard', 'led-bar'],
+  roof: ['body', 'black'],
+  cladding: ['body', 'rugged'],
+}
+export const SPOKE_RANGE = [5, 12]
+// Wheel-arch lips and the splitter/diffuser finish of each cladding, from S1 (body) and X1 (rugged)
+const CLADDING = {
+  body: { arch_lip: ['paint', 0.011, 0.041], skid_key: 'grille' },
+  rugged: { arch_lip: ['trim', 0.03, 0.05], skid_key: 'chrome' },
+}
 const ID_PATTERN = /^decar-[a-z0-9]+(-[a-z0-9]+)*$/
 const HEX_PATTERN = /^#[0-9a-f]{6}$/i
 
@@ -73,6 +85,34 @@ function checkDimensions(dims, base, errors) {
   }
 }
 
+function checkLook(look, errors) {
+  if (look === undefined) return
+  if (typeof look !== 'object' || look === null) return errors.push('look: an object')
+  for (const [key, values] of Object.entries(LOOK_OPTIONS)) {
+    if (look[key] !== undefined && !values.includes(look[key])) errors.push(`look.${key}: one of ${values.join(', ')}`)
+  }
+  for (const key of ['roofRails', 'exhaust']) {
+    if (look[key] !== undefined && typeof look[key] !== 'boolean') errors.push(`look.${key}: true or false`)
+  }
+  const wheel = look.wheel
+  if (wheel === undefined) return
+  if (!Number.isInteger(wheel.spokes) || !within(wheel.spokes, SPOKE_RANGE)) errors.push(`look.wheel.spokes: whole number ${SPOKE_RANGE.join('-')}`)
+  if (wheel.twin !== undefined && typeof wheel.twin !== 'boolean') errors.push('look.wheel.twin: true or false')
+}
+
+// Design keys of a spec's look; keys the look does not set are left to the base
+export function lookDesign(base, look = {}) {
+  const baseCladding = base.skid_key === 'chrome' ? 'rugged' : 'body'
+  return {
+    ...(look.front ? { front: look.front === 'led-bar' ? 'coupe' : null } : {}),
+    ...(look.roof ? { black_roof: look.roof === 'black' } : {}),
+    ...(look.roofRails === undefined ? {} : { roof_rails: look.roofRails }),
+    ...(look.exhaust === undefined ? {} : { exhaust: look.exhaust }),
+    ...(look.cladding && look.cladding !== baseCladding ? CLADDING[look.cladding] : {}),
+    ...(look.wheel ? { wheel_spokes: look.wheel.spokes, wheel_twin: look.wheel.twin ?? false } : {}),
+  }
+}
+
 function checkPaint(paint, errors) {
   if (!Array.isArray(paint) || paint.length < 1 || paint.length > 8) return errors.push('paint: 1-8 presets')
   if (paint.some((p) => typeof p?.name !== 'string' || !HEX_PATTERN.test(p?.hex ?? ''))) {
@@ -89,6 +129,7 @@ export function validateSpec(spec, base) {
   checkDimensions(spec.dimensions, base, dimErrors)
   checkWheels(spec.wheels, base, errors)
   checkPaint(spec.paint, errors)
+  checkLook(spec.look, errors)
   return [...errors, ...dimErrors]
 }
 
@@ -172,6 +213,7 @@ export function deriveDesign(base, spec) {
     ...(base.bed ? { bed: [base.bed[0], base.bed[1], round(base.bed[2] * kz)] } : {}),
     ...deriveTailgate(base, kz, ky),
     ...deriveX(base, P),
+    ...lookDesign(base, spec.look),
     derived: { from: STYLE_BASES[spec.style], spec: spec.id },
   }
 }

@@ -938,6 +938,80 @@
         "from": 2026
       }
     },
+    "decar-x3": {
+      "arPath": "/models/decar-x3.ar.glb?v=652ddaffab96",
+      "credit": {
+        "author": "Decar (procedural generator)",
+        "license": "Proprietary",
+        "source": "scripts/models/new-car.mjs (spec decar-x3, from design x1)"
+      },
+      "hasBrakes": true,
+      "match": [],
+      "original": true,
+      "path": "/models/decar-x3.glb?v=1ab479ce9cc3",
+      "studio": {
+        "builder": {
+          "rims": [
+            "rim"
+          ]
+        },
+        "forward": "+x",
+        "lengthM": 4.65,
+        "lights": {
+          "head": [
+            "headlight"
+          ],
+          "tail": [
+            "taillight"
+          ]
+        },
+        "materials": {
+          "glass": {
+            "metalness": 0,
+            "opacity": 0.55,
+            "roughness": 0.02
+          },
+          "lamp_lens": {
+            "metalness": 0,
+            "opacity": 0.18,
+            "roughness": 0.02
+          },
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.5,
+            "roughness": 0.3
+          }
+        },
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#c4521c",
+              "name": "Signal Orange"
+            },
+            {
+              "hex": "#ecedea",
+              "name": "Arctic White"
+            },
+            {
+              "hex": "#1f3f8a",
+              "name": "Racing Blue"
+            },
+            {
+              "hex": "#3a3d42",
+              "name": "Graphite"
+            }
+          ]
+        }
+      },
+      "title": "Decar X3",
+      "years": {
+        "from": 2026
+      }
+    },
     "honda-civic-fe": {
       "arPath": "/models/honda-civic-fe.ar.glb?v=d79c209a081f",
       "credit": {
