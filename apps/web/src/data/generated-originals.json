@@ -1,4 +1,21 @@
 {
+  "decar-h2": {
+    "bodyType": "Hatchback",
+    "tagline": "A wide, low hot hatch with a black roof.",
+    "description": "The Decar H2 is the hot version of the H1 hatchback: lower, wider and on bigger wheels, written as a note in Obsidian and built by the Decar pipeline.",
+    "specs": {
+      "lengthMm": 4250,
+      "widthMm": 1860,
+      "heightMm": 1440,
+      "wheelbaseMm": 2640,
+      "wheels": "19 in, 235/35"
+    },
+    "highlights": [
+      "Wider track and lower roof than the H1",
+      "Gloss-black roof and twin exhausts",
+      "19 in six twin-spoke wheels"
+    ]
+  },
   "decar-s2": {
     "bodyType": "Sedan",
     "tagline": "A 4.55 m sedan from the Decar generator.",

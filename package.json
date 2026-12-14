@@ -19,7 +19,9 @@
     "format:check": "prettier --check \"**/*.{ts,tsx,js,json,md}\"",
     "start": "node apps/api/dist/src/server.js",
     "car:new": "node scripts/models/new-car.mjs",
-    "models:test": "node --test scripts/models/generator/derive.test.mjs scripts/models/car-pipeline.test.mjs"
+    "models:test": "node --test scripts/models/generator/derive.test.mjs scripts/models/car-pipeline.test.mjs scripts/obsidian/obsidian.test.mjs",
+    "car:sync": "node scripts/obsidian/sync-cars.mjs",
+    "obsidian:import": "node scripts/obsidian/import-vehicles.mjs"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",
