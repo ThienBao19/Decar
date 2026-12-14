@@ -67,6 +67,8 @@ interface Props {
   initialView?: ViewName
   // Builder 2.0: applied live; the studio's own paint presets and AR are hidden
   build?: StudioBuildConfig
+  // Paint applied when the car loads, e.g. a stand-in body in the real car's factory colour
+  initialPaint?: string | null
 }
 
 async function loadCar(path: string): Promise<THREE.Group> {
@@ -105,13 +107,13 @@ function createControls(camera: THREE.PerspectiveCamera, dom: HTMLElement, isSna
   return controls
 }
 
-export function StudioViewer({ model, title, isSnapshot = false, initialView = 'front34', build }: Props) {
+export function StudioViewer({ model, title, isSnapshot = false, initialView = 'front34', build, initialPaint = null }: Props) {
   const isBuilder = build !== undefined
   const mountRef = useRef<HTMLDivElement>(null)
   const rigRef = useRef<Rig | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [view, setView] = useState<ViewName>(initialView)
-  const [paint, setPaintState] = useState<string | null>(null)
+  const [paint, setPaintState] = useState<string | null>(initialPaint)
   const [isLightsOn, setLightsOn] = useState(false)
   // Bumped when fitted wheels change, so the build is applied to them
   const [wheelsVersion, setWheelsVersion] = useState(0)
@@ -143,6 +145,7 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
       scene.environment = env
       scene.environmentIntensity = 0.85
       const handles = prepareCar(car, studio)
+      if (initialPaint) setPaint(handles, initialPaint)
       const size = fitCar(car, studio.lengthM)
       parts.contact.scale.set(size.x * 1.2, size.z * 1.2, 1)
       scene.add(car)
@@ -284,7 +287,7 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
     }
     // isBuilder only decides whether handles are collected; changing it remounts the viewer
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [model.path, studio, isSnapshot, initialView])
+  }, [model.path, studio, isSnapshot, initialView, initialPaint])
 
   // Wheel library: fit another model's wheels, or put the car's own back
   const donor = wheelDonor(build?.wheels.source, model.id)
