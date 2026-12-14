@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 
-import { DEFAULT_TAILGATE, LIMITS, STYLE_BASES, deriveDesign, loadBaseDesign, overhangs, validateSpec } from './derive.mjs'
+import { DEFAULT_TAILGATE, LIMITS, STYLE_BASES, deriveDesign, loadBaseDesign, lookDesign, overhangs, validateSpec } from './derive.mjs'
 
 const MM = 1000
 
@@ -76,5 +76,33 @@ describe('validateSpec', () => {
     const base = await loadBaseDesign('sedan')
     const spec = { ...specFor(base, 'sedan'), wheels: { rimIn: 22, tyreWidthMm: 285, tyreRatio: 0.6 } }
     assert.ok(validateSpec(spec, base).some((e) => e.startsWith('wheels:')))
+  })
+})
+
+describe('lookDesign', () => {
+  it('returns nothing for no look, so the base design stands', async () => {
+    assert.deepEqual(lookDesign(await loadBaseDesign('sedan')), {})
+  })
+
+  it('returns the design keys of every look option', async () => {
+    const base = await loadBaseDesign('sedan')
+    const d = lookDesign(base, {
+      front: 'led-bar', roof: 'black', roofRails: true, exhaust: false, cladding: 'rugged', wheel: { spokes: 5, twin: true },
+    })
+    assert.deepEqual(d, {
+      front: 'coupe', black_roof: true, roof_rails: true, exhaust: false,
+      arch_lip: ['trim', 0.03, 0.05], skid_key: 'chrome', wheel_spokes: 5, wheel_twin: true,
+    })
+  })
+
+  it('keeps the base arch lips when the cladding matches the base', async () => {
+    const base = await loadBaseDesign('pickup')
+    assert.deepEqual(lookDesign(base, { cladding: 'rugged' }), {})
+  })
+
+  it('returns errors for unknown look values', async () => {
+    const base = await loadBaseDesign('sedan')
+    const spec = { ...specFor(base, 'sedan'), look: { front: 'mesh', roofRails: 'yes', wheel: { spokes: 3 } } }
+    assert.equal(validateSpec(spec, base).length, 3)
   })
 })

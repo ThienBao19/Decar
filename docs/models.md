@@ -44,13 +44,19 @@ screenshots as the `model-snapshots` artifact for review.
   "dimensions": { "lengthMm": 5180, "widthMm": 1990, "heightMm": 1800, "wheelbaseMm": 3150 },
   "wheels": { "rimIn": 21, "tyreWidthMm": 275, "tyreRatio": 0.45 },
   "paint": [{ "name": "Obsidian", "hex": "#1f2226" }],
+  "look": { "front": "led-bar", "roof": "black", "roofRails": false, "exhaust": true, "cladding": "body", "wheel": { "spokes": 5, "twin": true } },
   "page": { "tagline": "optional Originals page copy", "description": "...", "highlights": ["..."] }
 }
 ```
 
 1. **Validate** against the base design of the style (`sedan` S1, `suv` X1, `coupe` C1, `wagon` W1,
    `hatchback` H1, `van` V1, `pickup` P1): length and wheelbase within 12%, width 8%, height 10%,
-   overhangs 0.6–1.3 m, tyre diameter within 8%. `wheels` and `page` are optional.
+   overhangs 0.6–1.3 m, tyre diameter within 8%. `wheels`, `look` and `page` are optional.
+   `look` gives the car its own face on the shared body; each key left out keeps the base's choice:
+   `front` `standard` (headlights, grille) or `led-bar` (full-width light bar), `roof` `body` or
+   `black` (gloss-black roof panel), `roofRails`, `exhaust`, `cladding` `body` (painted arch lips,
+   grille-finish splitter) or `rugged` (black arch cladding, silver skid plates), and
+   `wheel: { spokes: 5-12, twin }`.
 2. **Derive** the full design (`scripts/models/generator/derive.mjs`): heights and widths scale,
    the extra length is shared by the overhangs, and every detail `car.py` places in absolute metres
    (doors, mirrors, hood line, lamp lifts, tailgate) moves with the axle or tail it belongs to.

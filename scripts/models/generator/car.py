@@ -122,7 +122,10 @@ def face_material(u, row, g):
     in_ws = WS1 <= u <= WS0
     in_rg = RG0 <= u <= RG1
     if row >= ROOF_EDGE:
-        return 2 if (in_ws or in_rg) else 0
+        if in_ws or in_rg:
+            return 2
+        # Optional contrast roof: the roof panel between the glass in gloss black
+        return 1 if D.get('black_roof') and RG1 < u < WS1 else 0
     if any(w[0] <= u <= w[1] for w in WINDOWS):
         return 2
     if B_PILLAR[0] <= u <= B_PILLAR[1] or in_ws:
@@ -694,13 +697,18 @@ def wheel(x, side):
     rim = add_object('rim', revolve('rim', [(r, y * out) for (r, y) in barrel], 72, 'rim'))
     bm = bmesh.new()
     face_y = out * tw * 0.40
-    for k in range(10):
-        a = 2 * math.pi * k / 10
-        mid = (0.06 + RIM_R - 0.035) / 2
-        r = box(bm, (0, 0, 0), (RIM_R - 0.035 - 0.06, 0.035, 0.03))
-        bmesh.ops.translate(bm, vec=(mid, 0, 0), verts=r['verts'])
-        bmesh.ops.rotate(bm, verts=r['verts'], cent=(0, 0, 0), matrix=Matrix.Rotation(-a, 3, 'Y'))
-        bmesh.ops.translate(bm, vec=(0, face_y - out * 0.012, 0), verts=r['verts'])
+    # Spoke count and pairing are design options (wheel_spokes, wheel_twin); 10 single spokes by default
+    n = D.get('wheel_spokes', 10)
+    twin = D.get('wheel_twin', False)
+    width = 0.035 * (0.6 if twin else 1.0) * min(1.6, 10 / n)
+    for k in range(n):
+        for split in ((-0.045, 0.045) if twin else (0.0,)):
+            a = 2 * math.pi * k / n + split * 10 / n
+            mid = (0.06 + RIM_R - 0.035) / 2
+            r = box(bm, (0, 0, 0), (RIM_R - 0.035 - 0.06, width, 0.03))
+            bmesh.ops.translate(bm, vec=(mid, 0, 0), verts=r['verts'])
+            bmesh.ops.rotate(bm, verts=r['verts'], cent=(0, 0, 0), matrix=Matrix.Rotation(-a, 3, 'Y'))
+            bmesh.ops.translate(bm, vec=(0, face_y - out * 0.012, 0), verts=r['verts'])
     hub = bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=0.075, radius2=0.06, depth=0.05)
     bmesh.ops.rotate(bm, verts=hub['verts'], cent=(0, 0, 0), matrix=Matrix.Rotation(-out * math.pi / 2, 3, 'X'))
     bmesh.ops.translate(bm, vec=(0, face_y - out * 0.01, 0), verts=hub['verts'])

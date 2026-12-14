@@ -32,5 +32,22 @@
       "4 paint colours: Obsidian, Glacier White, Deep Teal, Bronze",
       "Size, triangle budget and parts contract checked automatically"
     ]
+  },
+  "decar-x3": {
+    "bodyType": "SUV",
+    "tagline": "A low, sporty crossover with a contrast roof.",
+    "description": "The Decar X3 was built automatically from a short spec: the X1 suv design resized to 4650 x 1930 x 1620 mm on a 2860 mm wheelbase.",
+    "specs": {
+      "lengthMm": 4650,
+      "widthMm": 1930,
+      "heightMm": 1620,
+      "wheelbaseMm": 2860,
+      "wheels": "21 in, 265/40"
+    },
+    "highlights": [
+      "Full-width LED light bar instead of separate headlights",
+      "Gloss-black floating roof and body-colour arches",
+      "21 in five twin-spoke wheels and twin exhausts"
+    ]
   }
 }
