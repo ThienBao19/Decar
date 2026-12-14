@@ -68,15 +68,25 @@
       "textures": 0,
       "triangles": 116138
     },
-    "decar-v1": {
-      "arBytes": 311444,
-      "arOutputHash": "3032d28bbbc6cbc89d150d57e6012ea02839ea378d76c99c7369a3f18c69c92a",
-      "bytes": 311224,
-      "configHash": "60782adacbd102062316e5ec82413d28dcafbfbef078b96a90b370a73305830c",
-      "outputHash": "849fbf989e2bf7d4057d0fadd7ffe281439f20d092114863fab2660c0097446e",
-      "sourceHash": "f1ede51d8844dd7a68f300ead14d7063de4b66d5074c8006463e968a7ab53ca3",
+    "decar-s2": {
+      "arBytes": 302916,
+      "arOutputHash": "9b75eb0060ad55553a72b5a89d81efc0f93ff8b694307b8067a741a7a12bdb71",
+      "bytes": 302696,
+      "configHash": "2fe866a742a6cbcb58c77261e7a568b51facdce4fd92481750c3663e63699a8d",
+      "outputHash": "3620938f38cb865dd468ab269daba460e952aaec30b6253cf9146719a433f835",
+      "sourceHash": "dd1d6e6a2c18014a8e98fea480d21c43531e50e791de8181b52c378a7725cd8e",
       "textures": 0,
-      "triangles": 122714
+      "triangles": 116064
+    },
+    "decar-v1": {
+      "arBytes": 316936,
+      "arOutputHash": "b065ce069525f802878a06b277a8bd3a8392c676239d8e9fadc4836539d4e0d0",
+      "bytes": 316712,
+      "configHash": "60782adacbd102062316e5ec82413d28dcafbfbef078b96a90b370a73305830c",
+      "outputHash": "8b3f3af8ab726ba46c242aa7d4b49fe3bf03eb2fba26a76137a1b1e59a8da169",
+      "sourceHash": "14bac2bccfdd9ea3f0aea6c0713f219ab4e695d80e4f4a0a40f0b377f3bfe84c",
+      "textures": 0,
+      "triangles": 126460
     },
     "decar-w1": {
       "arBytes": 329068,
@@ -97,6 +107,16 @@
       "sourceHash": "817303b6f6003c0b4d8de48055aa953fe5db25f39930540c2f3b6dddaa7a44b9",
       "textures": 0,
       "triangles": 123784
+    },
+    "decar-x2": {
+      "arBytes": 315400,
+      "arOutputHash": "090642161e96def221c15357eea056b7ddc18f2dad64bb8902f1f1707ce2f7e9",
+      "bytes": 315180,
+      "configHash": "70cdc93307a4962eaa32d39271ae732428de8ed4fdd2268499c74c86f83432c9",
+      "outputHash": "80be0823536eaf8f67b268fccdf103d5500e387f72ef77ba21a975510321dbce",
+      "sourceHash": "5a4058274d791cad68046c7433d2f272d30f0db908a6f32b678d415fd0b51f24",
+      "textures": 0,
+      "triangles": 124882
     },
     "honda-civic-fe": {
       "arBytes": 372184,

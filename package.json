@@ -17,7 +17,9 @@
     "models:snapshot": "node scripts/models/snapshot.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,js,json,md}\"",
     "format:check": "prettier --check \"**/*.{ts,tsx,js,json,md}\"",
-    "start": "node apps/api/dist/src/server.js"
+    "start": "node apps/api/dist/src/server.js",
+    "car:new": "node scripts/models/new-car.mjs",
+    "models:test": "node --test scripts/models/generator/derive.test.mjs scripts/models/car-pipeline.test.mjs"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",

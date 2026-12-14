@@ -1,0 +1,36 @@
+{
+  "decar-s2": {
+    "bodyType": "Sedan",
+    "tagline": "A 4.55 m sedan from the Decar generator.",
+    "description": "The Decar S2 was built automatically from a short spec: the S1 sedan design resized to 4550 x 1800 x 1430 mm on a 2700 mm wheelbase.",
+    "specs": {
+      "lengthMm": 4550,
+      "widthMm": 1800,
+      "heightMm": 1430,
+      "wheelbaseMm": 2700,
+      "wheels": "18 in, 225/45"
+    },
+    "highlights": [
+      "Generated from the sedan design, resized to its own dimensions",
+      "4 paint colours: Ruby Red, Silver, Midnight, Pearl White",
+      "Size, triangle budget and parts contract checked automatically"
+    ]
+  },
+  "decar-x2": {
+    "bodyType": "SUV",
+    "tagline": "A 5.18 m suv from the Decar generator.",
+    "description": "The Decar X2 was built automatically from a short spec: the X1 suv design resized to 5180 x 1990 x 1800 mm on a 3150 mm wheelbase.",
+    "specs": {
+      "lengthMm": 5180,
+      "widthMm": 1990,
+      "heightMm": 1800,
+      "wheelbaseMm": 3150,
+      "wheels": "21 in, 275/45"
+    },
+    "highlights": [
+      "Generated from the suv design, resized to its own dimensions",
+      "4 paint colours: Obsidian, Glacier White, Deep Teal, Bronze",
+      "Size, triangle budget and parts contract checked automatically"
+    ]
+  }
+}

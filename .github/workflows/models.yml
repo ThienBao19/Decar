@@ -35,6 +35,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm models:test
+
       - run: pnpm models:check
 
       - run: pnpm --filter @decar/web exec playwright install --with-deps chromium

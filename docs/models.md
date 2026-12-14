@@ -27,10 +27,45 @@ apps/web/src/generated/model-registry.json  build output, read via lib/model-reg
 | `pnpm models:build` | Rebuilds every model whose source or build config changed (always from `source.glb`), writes the lock and the registry. `--force` rebuilds all. |
 | `pnpm models:check` | Runs in CI. Fails on an invalid manifest, a disallowed license, output that doesn't match the lock (hand edits, forgotten rebuild), a stale registry, stray files, size/triangle budgets, or studio keys that match no material. |
 | `pnpm models:snapshot` | Renders each studio model from five camera presets (four outside, the driver's seat) into `artifacts/model-snapshots/index.html`, loading each model once and reading the canvas directly (`window.__studioShowView` / `__studioCapture` in snapshot mode). Needs the web app running (`SNAPSHOT_BASE_URL`, default `http://localhost:3000`). |
+| `pnpm car:new <spec.json>` | Builds a new Decar original from a short spec, end to end (see [Generating a car](#generating-a-car)). `--dry-run` prints the derived design only; `--no-snapshot` skips the renders. |
+| `pnpm models:test` | Unit tests of the generator's design derivation and the car pipeline (`node:test`). |
 
 The **3D models** workflow runs `models:check` and `models:snapshot` on every
 pull request that touches models or the studio viewer, and attaches the
 screenshots as the `model-snapshots` artifact for review.
+
+## Generating a car
+
+`pnpm car:new scripts/models/specs/decar-x2.json` turns a spec into a finished, registered car:
+
+```json
+{
+  "id": "decar-x2", "title": "Decar X2", "style": "suv",
+  "dimensions": { "lengthMm": 5180, "widthMm": 1990, "heightMm": 1800, "wheelbaseMm": 3150 },
+  "wheels": { "rimIn": 21, "tyreWidthMm": 275, "tyreRatio": 0.45 },
+  "paint": [{ "name": "Obsidian", "hex": "#1f2226" }],
+  "page": { "tagline": "optional Originals page copy", "description": "...", "highlights": ["..."] }
+}
+```
+
+1. **Validate** against the base design of the style (`sedan` S1, `suv` X1, `coupe` C1, `wagon` W1,
+   `hatchback` H1, `van` V1, `pickup` P1): length and wheelbase within 12%, width 8%, height 10%,
+   overhangs 0.6–1.3 m, tyre diameter within 8%. `wheels` and `page` are optional.
+2. **Derive** the full design (`scripts/models/generator/derive.mjs`): heights and widths scale,
+   the extra length is shared by the overhangs, and every detail `car.py` places in absolute metres
+   (doors, mirrors, hood line, lamp lifts, tailgate) moves with the axle or tail it belongs to.
+   Written to `assets/models/<id>/design.json` next to a copy of the spec.
+3. **Generate** the body in headless Blender (`BLENDER_PATH`, or the default install path).
+4. **Register**: `model.json` from the base car's studio setup with the spec's name, length and paint,
+   page copy in `apps/web/src/data/generated-originals.json`, then `models:build` and `models:check`.
+5. **QA**: the `body` node must match the spec (length ±1.5%, width −2/+3.5%, roof height ±3%),
+   exhausts/mirrors/rails may stick out only a little, and the triangle and file budgets hold.
+6. **Snapshots** and a contact sheet (`artifacts/model-snapshots/<id>/sheet.jpg`) when
+   `SNAPSHOT_BASE_URL` points at the running web app.
+
+The run report is `artifacts/new-car/<id>.json`; the command exits non-zero when QA fails. Deriving
+with the base's own dimensions reproduces the base model exactly (same node signatures), so the
+derivation adds no drift. Compare two builds with `node scripts/models/glb-signature.mjs a.glb b.glb`.
 
 ## Adding or updating a model
 
@@ -179,6 +214,9 @@ headless Blender, from dimensions only, with no external meshes or textures:
 ```powershell
 & "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --background --python scripts/models/generator/car.py -- s1 assets/models/decar-s1/source.glb
 ```
+
+The hand-tuned designs live in `scripts/models/generator/designs/<name>.json`; `car.py` also accepts a
+path to any design `.json` (what `pnpm car:new` passes).
 
 Its `match` is empty, so it never stands in for a catalogue vehicle; it is a builder body. Re-run the
 script, then `pnpm models:build`, after changing the design.

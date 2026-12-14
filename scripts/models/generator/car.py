@@ -1,7 +1,10 @@
 # Decar procedural car generator: original cars, no external meshes or textures
 # blender --background --python scripts/models/generator/car.py -- <design> <out.glb>
-#   design: s1 sedan, x1 SUV, c1 coupe, w1 wagon, h1 hatchback, v1 van, p1 pickup
+#   design: a name in designs/ (s1 sedan, x1 SUV, c1 coupe, w1 wagon, h1 hatchback, v1 van, p1 pickup)
+#   or a path to a design .json file
+import json
 import math
+import os
 import sys
 
 import bmesh
@@ -10,144 +13,23 @@ from mathutils import Matrix, Vector
 from mathutils.bvhtree import BVHTree
 
 # ---------------------------------------------------------------- designs: our own proportions
-# Profiles run along u (0 = rear bumper, 1 = nose) in metres. Detail heights are the sedan's;
-# front_dz / rear_dz / cabin_dz lift the lamps, grilles, plates and the cabin for taller bodies.
-DESIGNS = {
-    's1': {
-        'P': {'length': 4.82, 'width': 1.88, 'height': 1.40, 'wheelbase': 2.88, 'track': 1.60,
-              'front_overhang': 0.96, 'rim_in': 20, 'tyre_w': 0.255, 'tyre_ratio': 0.35},
-        'TOP': [(0.0, 0.62), (0.012, 0.84), (0.022, 0.952), (0.045, 0.944), (0.10, 0.965), (0.17, 1.04), (0.27, 1.24),
-                (0.36, 1.37), (0.46, 1.40), (0.54, 1.39), (0.585, 1.355), (0.65, 1.19), (0.715, 1.00), (0.76, 0.935),
-                (0.86, 0.855), (0.94, 0.79), (0.972, 0.74), (0.988, 0.705), (1.0, 0.60)],
-        'BOTTOM': [(0.0, 0.30), (0.03, 0.215), (0.10, 0.16), (0.20, 0.135), (0.82, 0.135), (0.92, 0.16), (0.975, 0.215), (1.0, 0.30)],
-        'BELT': [(0.0, 0.80), (0.10, 0.92), (0.30, 0.935), (0.55, 0.945), (0.72, 0.945), (0.85, 0.90), (1.0, 0.78)],
-        'PLAN': [(0.0, 0.84), (0.012, 0.895), (0.045, 0.925), (0.14, 0.94), (0.84, 0.94), (0.94, 0.925), (0.982, 0.88), (1.0, 0.78)],
-        'WS': (0.715, 0.585), 'RG': (0.17, 0.37),
-        'FRONT_WIN': (0.522, 0.69), 'REAR_WIN': (0.285, 0.482), 'QUARTER_WIN': None, 'B_PILLAR': (0.482, 0.522),
-        'haunch': 0.018, 'front_dz': 0.0, 'rear_dz': 0.0, 'cabin_dz': 0.0,
-        'door_top': 0.935, 'sill': 0.30, 'b_split_x': 0.03, 'handle_z': 0.87, 'mirror_dz': 0.0, 'mirror_dy': 0.0,
-        'skirt': (0.15, 0.235), 'arch_lip': ('paint', 0.011, 0.041), 'trunk_gap_x': -1.66,
-        'roof_rails': False, 'exhaust': True, 'skid_key': 'grille', 'cabin': 'sedan', 'tailgate': False,
-    },
-    'c1': {
-        'P': {'length': 4.70, 'width': 1.90, 'height': 1.33, 'wheelbase': 2.75, 'track': 1.62,
-              'front_overhang': 0.98, 'rim_in': 20, 'tyre_w': 0.265, 'tyre_ratio': 0.35},
-        # Fastback: one long roof line from the windshield to a duck-tail
-        'TOP': [(0.0, 0.62), (0.012, 0.83), (0.022, 0.935), (0.045, 0.928), (0.10, 0.95), (0.18, 1.04), (0.28, 1.20),
-                (0.38, 1.31), (0.46, 1.33), (0.52, 1.32), (0.56, 1.29), (0.63, 1.13), (0.70, 0.96), (0.76, 0.90),
-                (0.86, 0.83), (0.94, 0.77), (0.972, 0.72), (0.988, 0.69), (1.0, 0.59)],
-        'BOTTOM': [(0.0, 0.29), (0.03, 0.205), (0.10, 0.15), (0.20, 0.125), (0.82, 0.125), (0.92, 0.15), (0.975, 0.205), (1.0, 0.29)],
-        'BELT': [(0.0, 0.80), (0.10, 0.92), (0.30, 0.95), (0.45, 0.93), (0.60, 0.92), (0.72, 0.92), (0.85, 0.88), (1.0, 0.76)],
-        'PLAN': [(0.0, 0.84), (0.012, 0.90), (0.045, 0.935), (0.14, 0.95), (0.84, 0.95), (0.94, 0.935), (0.982, 0.89), (1.0, 0.79)],
-        'WS': (0.70, 0.56), 'RG': (0.15, 0.36),
-        'FRONT_WIN': (0.455, 0.675), 'REAR_WIN': (0.36, 0.445), 'QUARTER_WIN': None, 'B_PILLAR': (0.445, 0.455),
-        'haunch': 0.03, 'front_dz': -0.02, 'rear_dz': 0.0, 'cabin_dz': -0.05,
-        'door_top': 0.91, 'sill': 0.29, 'b_split_x': 0.0, 'handle_z': 0.85, 'mirror_dz': -0.03, 'mirror_dy': 0.01,
-        'skirt': (0.14, 0.225), 'arch_lip': ('paint', 0.011, 0.041), 'trunk_gap_x': -1.62,
-        'roof_rails': False, 'exhaust': True, 'skid_key': 'grille', 'cabin': 'coupe', 'tailgate': False,
-        'doors': 2, 'handles_x': (-0.12,), 'front': 'coupe',
-    },
-    'x1': {
-        'P': {'length': 4.75, 'width': 1.92, 'height': 1.70, 'wheelbase': 2.92, 'track': 1.64,
-              'front_overhang': 0.92, 'rim_in': 21, 'tyre_w': 0.275, 'tyre_ratio': 0.45},
-        # Roof falls gently to a spoiler over the tailgate; a more raked windshield
-        'TOP': [(0.0, 0.80), (0.012, 1.00), (0.03, 1.28), (0.06, 1.50), (0.085, 1.58), (0.10, 1.59), (0.30, 1.66),
-                (0.50, 1.70), (0.56, 1.695), (0.585, 1.68), (0.65, 1.50), (0.725, 1.26), (0.78, 1.225), (0.88, 1.205),
-                (0.95, 1.18), (0.982, 1.12), (1.0, 0.96)],
-        'BOTTOM': [(0.0, 0.45), (0.04, 0.32), (0.12, 0.22), (0.20, 0.20), (0.82, 0.20), (0.92, 0.24), (0.975, 0.34), (1.0, 0.44)],
-        'BELT': [(0.0, 1.10), (0.08, 1.26), (0.20, 1.22), (0.30, 1.19), (0.55, 1.17), (0.72, 1.18), (0.85, 1.19), (1.0, 1.12)],
-        'PLAN': [(0.0, 0.88), (0.015, 0.93), (0.05, 0.955), (0.14, 0.96), (0.84, 0.96), (0.94, 0.95), (0.982, 0.92), (1.0, 0.84)],
-        'WS': (0.725, 0.585), 'RG': (0.035, 0.10),
-        'FRONT_WIN': (0.53, 0.705), 'REAR_WIN': (0.305, 0.505), 'QUARTER_WIN': (0.17, 0.28), 'B_PILLAR': (0.505, 0.53),
-        'haunch': 0.012, 'front_dz': 0.36, 'rear_dz': 0.25, 'cabin_dz': 0.25,
-        'door_top': 1.15, 'sill': 0.36, 'b_split_x': 0.08, 'handle_z': 1.09, 'mirror_dz': 0.22, 'mirror_dy': 0.02,
-        'skirt': (0.20, 0.40), 'arch_lip': ('trim', 0.03, 0.05), 'trunk_gap_x': None,
-        'roof_rails': True, 'exhaust': False, 'skid_key': 'chrome', 'cabin': 'suv', 'tailgate': True,
-    },
-    'w1': {
-        'P': {'length': 4.82, 'width': 1.88, 'height': 1.47, 'wheelbase': 2.88, 'track': 1.60,
-              'front_overhang': 0.96, 'rim_in': 19, 'tyre_w': 0.245, 'tyre_ratio': 0.40},
-        # Wagon: the S1 nose, a long flat roof and a near-vertical tailgate
-        'TOP': [(0.0, 0.62), (0.012, 0.80), (0.03, 1.08), (0.06, 1.33), (0.085, 1.42), (0.10, 1.44), (0.30, 1.465),
-                (0.46, 1.47), (0.54, 1.455), (0.585, 1.42), (0.65, 1.21), (0.715, 1.00), (0.76, 0.935),
-                (0.86, 0.855), (0.94, 0.79), (0.972, 0.74), (0.988, 0.705), (1.0, 0.60)],
-        'BOTTOM': [(0.0, 0.30), (0.03, 0.215), (0.10, 0.16), (0.20, 0.135), (0.82, 0.135), (0.92, 0.16), (0.975, 0.215), (1.0, 0.30)],
-        'BELT': [(0.0, 0.86), (0.08, 0.93), (0.30, 0.935), (0.55, 0.945), (0.72, 0.945), (0.85, 0.90), (1.0, 0.78)],
-        'PLAN': [(0.0, 0.86), (0.012, 0.90), (0.045, 0.925), (0.14, 0.94), (0.84, 0.94), (0.94, 0.925), (0.982, 0.88), (1.0, 0.78)],
-        'WS': (0.715, 0.585), 'RG': (0.035, 0.10),
-        'FRONT_WIN': (0.522, 0.69), 'REAR_WIN': (0.285, 0.482), 'QUARTER_WIN': (0.125, 0.265), 'B_PILLAR': (0.482, 0.522),
-        'haunch': 0.012, 'front_dz': 0.0, 'rear_dz': 0.0, 'cabin_dz': -0.04,
-        'door_top': 0.935, 'sill': 0.30, 'b_split_x': 0.03, 'handle_z': 0.87, 'mirror_dz': 0.0, 'mirror_dy': 0.0,
-        'skirt': (0.15, 0.235), 'arch_lip': ('paint', 0.011, 0.041), 'trunk_gap_x': None,
-        'roof_rails': True, 'exhaust': True, 'skid_key': 'grille', 'cabin': 'suv', 'tailgate': True,
-        'tailgate_z': {'gap': (0.80, 1.36), 'garnish': 0.69, 'brake': 1.39, 'wiper': 1.12, 'badge': 0.745},
-    },
-    'h1': {
-        'P': {'length': 4.30, 'width': 1.80, 'height': 1.48, 'wheelbase': 2.64, 'track': 1.55,
-              'front_overhang': 0.88, 'rim_in': 18, 'tyre_w': 0.225, 'tyre_ratio': 0.45},
-        # Hatchback: the S1 face on a short hood, a high roof to the rear axle, a steep hatch, a short tail
-        'TOP': [(0.0, 0.64), (0.012, 0.84), (0.03, 0.97), (0.06, 1.02), (0.085, 1.07), (0.105, 1.20), (0.125, 1.33),
-                (0.14, 1.40), (0.155, 1.435), (0.18, 1.452), (0.30, 1.475), (0.45, 1.48), (0.53, 1.47), (0.588, 1.43),
-                (0.663, 1.21), (0.734, 1.00), (0.779, 0.925), (0.856, 0.855), (0.938, 0.79), (0.971, 0.74),
-                (0.988, 0.705), (1.0, 0.60)],
-        'BOTTOM': [(0.0, 0.30), (0.03, 0.215), (0.10, 0.16), (0.20, 0.14), (0.82, 0.14), (0.92, 0.16), (0.975, 0.215), (1.0, 0.30)],
-        'BELT': [(0.0, 0.84), (0.08, 0.93), (0.30, 0.935), (0.55, 0.945), (0.70, 0.945), (0.85, 0.90), (1.0, 0.78)],
-        'PLAN': [(0.0, 0.80), (0.012, 0.855), (0.045, 0.885), (0.14, 0.90), (0.84, 0.90), (0.94, 0.885), (0.982, 0.845), (1.0, 0.75)],
-        'WS': (0.734, 0.588), 'RG': (0.085, 0.15),
-        'FRONT_WIN': (0.483, 0.706), 'REAR_WIN': (0.175, 0.438), 'QUARTER_WIN': None, 'B_PILLAR': (0.438, 0.483),
-        'haunch': 0.02, 'front_dz': 0.0, 'rear_dz': 0.0, 'cabin_dz': 0.0, 'dx': -0.15, 'mirror_dx': -0.03, 'hood_x': 1.006,
-        'door_top': 0.935, 'sill': 0.30, 'b_split_x': 0.03, 'handle_z': 0.87, 'mirror_dz': 0.0, 'mirror_dy': -0.04,
-        'skirt': (0.15, 0.235), 'arch_lip': ('paint', 0.011, 0.041), 'trunk_gap_x': None,
-        'roof_rails': False, 'exhaust': True, 'skid_key': 'grille', 'cabin': 'sedan', 'tailgate': True,
-        'tailgate_z': {'gap': (0.80, 1.06), 'gap_y': 0.68, 'garnish': 0.69, 'brake': 1.44, 'wiper': 1.22, 'badge': 0.745},
-    },
-    'v1': {
-        'P': {'length': 5.15, 'width': 1.99, 'height': 1.78, 'wheelbase': 3.03, 'track': 1.72,
-              'front_overhang': 0.95, 'rim_in': 18, 'tyre_w': 0.235, 'tyre_ratio': 0.60},
-        # Minivan: a short sloping hood, a long raked windshield, a flat roof and an upright tailgate
-        'TOP': [(0.0, 0.70), (0.012, 0.92), (0.03, 1.22), (0.055, 1.55), (0.075, 1.70), (0.095, 1.755), (0.13, 1.775),
-                (0.30, 1.78), (0.50, 1.78), (0.553, 1.775), (0.621, 1.745), (0.68, 1.63), (0.748, 1.42), (0.8155, 1.20),
-                (0.874, 1.17), (0.932, 1.14), (0.977, 1.10), (0.990, 1.06), (1.0, 0.98)],
-        'BOTTOM': [(0.0, 0.42), (0.04, 0.30), (0.12, 0.20), (0.20, 0.17), (0.82, 0.17), (0.92, 0.22), (0.975, 0.32), (1.0, 0.42)],
-        'BELT': [(0.0, 1.06), (0.08, 1.12), (0.30, 1.10), (0.55, 1.08), (0.72, 1.10), (0.82, 1.16), (1.0, 1.06)],
-        'PLAN': [(0.0, 0.90), (0.015, 0.95), (0.05, 0.985), (0.14, 0.995), (0.84, 0.995), (0.94, 0.98), (0.982, 0.94), (1.0, 0.86)],
-        'WS': (0.8155, 0.621), 'RG': (0.035, 0.085),
-        'FRONT_WIN': (0.52, 0.70), 'REAR_WIN': (0.27, 0.49), 'QUARTER_WIN': (0.10, 0.255), 'B_PILLAR': (0.49, 0.52),
-        'haunch': 0.008, 'front_dz': 0.28, 'rear_dz': 0.15, 'cabin_dz': 0.13,
-        'dx': 0.2, 'mirror_dx': 0.575, 'hood_x': 1.62,
-        'door_top': 1.10, 'sill': 0.40, 'b_split_x': -0.17, 'handle_z': 1.03, 'mirror_dz': 0.22, 'mirror_dy': 0.055,
-        'skirt': (0.20, 0.36), 'arch_lip': ('trim', 0.03, 0.05), 'trunk_gap_x': None,
-        'roof_rails': True, 'exhaust': False, 'skid_key': 'chrome', 'cabin': 'suv', 'tailgate': True,
-        'tailgate_z': {'gap': (0.95, 1.70), 'gap_y': 0.80, 'garnish': 0.83, 'brake': 1.74, 'wiper': 1.45, 'badge': 0.91},
-    },
-    'p1': {
-        'P': {'length': 5.80, 'width': 2.00, 'height': 1.89, 'wheelbase': 3.65, 'track': 1.72,
-              'front_overhang': 0.95, 'rim_in': 20, 'tyre_w': 0.275, 'tyre_ratio': 0.60},
-        # Crew-cab pickup: a long flat hood, an upright cab and an open bed cut into the rear deck
-        'TOP': [(0.0, 1.20), (0.008, 1.29), (0.02, 1.31), (0.10, 1.31), (0.31, 1.31), (0.326, 1.33), (0.330, 1.45),
-                (0.334, 1.62), (0.338, 1.76), (0.344, 1.85), (0.36, 1.885), (0.45, 1.89), (0.58, 1.885), (0.66, 1.84),
-                (0.69, 1.80), (0.72, 1.56), (0.75, 1.33), (0.80, 1.31), (0.88, 1.29), (0.94, 1.27), (0.979, 1.23),
-                (0.991, 1.17), (1.0, 1.06)],
-        'BOTTOM': [(0.0, 0.55), (0.03, 0.45), (0.10, 0.36), (0.20, 0.33), (0.82, 0.33), (0.92, 0.38), (0.975, 0.46), (1.0, 0.55)],
-        'BELT': [(0.0, 1.28), (0.30, 1.30), (0.36, 1.30), (0.55, 1.30), (0.70, 1.31), (0.85, 1.29), (1.0, 1.20)],
-        'PLAN': [(0.0, 0.96), (0.01, 0.99), (0.04, 1.0), (0.96, 1.0), (0.985, 0.97), (1.0, 0.90)],
-        'WS': (0.75, 0.69), 'RG': (0.3315, 0.3375),
-        'FRONT_WIN': (0.5793, 0.685), 'REAR_WIN': (0.348, 0.5689), 'QUARTER_WIN': None, 'B_PILLAR': (0.5689, 0.5793),
-        'haunch': 0.0, 'front_dz': 0.43, 'rear_dz': 0.40, 'cabin_dz': 0.30,
-        'dx': 0.50, 'mirror_dx': 0.40, 'hood_x': 1.45, 'cabin_dx': 0.46, 'rear_door_x': -0.90,
-        'door_top': 1.30, 'sill': 0.52, 'b_split_x': -0.10, 'handle_z': 1.22, 'mirror_dz': 0.39, 'mirror_dy': 0.07,
-        'skirt': (0.36, 0.50), 'arch_lip': ('trim', 0.035, 0.06), 'trunk_gap_x': None,
-        'roof_rails': False, 'exhaust': False, 'skid_key': 'chrome', 'cabin': 'suv', 'cargo': False, 'tailgate': True,
-        'tailgate_z': {'gap': (0.62, 1.18), 'gap_y': 0.93, 'garnish': 1.10, 'brake': 1.84, 'wiper': None, 'badge': 0.90},
-        'bed': (0.02, 0.325, 0.92),
-        'extra_stations': (0.326, 0.328, 0.330, 0.332, 0.334, 0.336, 0.338, 0.341, 0.344),
-    },
-}
+# Each design is designs/<name>.json. Profiles run along u (0 = rear bumper, 1 = nose) in metres.
+# Detail heights are the sedan's; front_dz / rear_dz / cabin_dz lift the lamps, grilles, plates and
+# the cabin for taller bodies.
+DESIGN_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'designs')
+
+
+def load_design(name_or_path):
+    """A design is a JSON file: a name such as 's1' reads designs/s1.json, anything ending in .json is a path."""
+    path = name_or_path if name_or_path.endswith('.json') else os.path.join(DESIGN_DIR, name_or_path + '.json')
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 DESIGN_NAME = ARGS[0] if len(ARGS) > 1 else 's1'
 OUT = ARGS[-1] if ARGS else 'car.glb'
-D = DESIGNS[DESIGN_NAME]
+D = load_design(DESIGN_NAME)
 P = D['P']
 L, W, H = P['length'], P['width'], P['height']
 HL, HW = L / 2, W / 2

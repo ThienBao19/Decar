@@ -552,8 +552,82 @@
         "from": 2026
       }
     },
+    "decar-s2": {
+      "arPath": "/models/decar-s2.ar.glb?v=9b75eb0060ad",
+      "credit": {
+        "author": "Decar (procedural generator)",
+        "license": "Proprietary",
+        "source": "scripts/models/new-car.mjs (spec decar-s2, from design s1)"
+      },
+      "hasBrakes": true,
+      "match": [],
+      "original": true,
+      "path": "/models/decar-s2.glb?v=3620938f38cb",
+      "studio": {
+        "builder": {
+          "rims": [
+            "rim"
+          ]
+        },
+        "forward": "+x",
+        "lengthM": 4.55,
+        "lights": {
+          "head": [
+            "headlight"
+          ],
+          "tail": [
+            "taillight"
+          ]
+        },
+        "materials": {
+          "glass": {
+            "metalness": 0,
+            "opacity": 0.55,
+            "roughness": 0.02
+          },
+          "lamp_lens": {
+            "metalness": 0,
+            "opacity": 0.18,
+            "roughness": 0.02
+          },
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.5,
+            "roughness": 0.3
+          }
+        },
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#8a1f24",
+              "name": "Ruby Red"
+            },
+            {
+              "hex": "#c3c6ca",
+              "name": "Silver"
+            },
+            {
+              "hex": "#1c2433",
+              "name": "Midnight"
+            },
+            {
+              "hex": "#eeeee9",
+              "name": "Pearl White"
+            }
+          ]
+        }
+      },
+      "title": "Decar S2",
+      "years": {
+        "from": 2026
+      }
+    },
     "decar-v1": {
-      "arPath": "/models/decar-v1.ar.glb?v=3032d28bbbc6",
+      "arPath": "/models/decar-v1.ar.glb?v=b065ce069525",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -562,7 +636,7 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-v1.glb?v=849fbf989e2b",
+      "path": "/models/decar-v1.glb?v=8b3f3af8ab72",
       "studio": {
         "builder": {
           "rims": [
@@ -786,6 +860,80 @@
         }
       },
       "title": "Decar X1",
+      "years": {
+        "from": 2026
+      }
+    },
+    "decar-x2": {
+      "arPath": "/models/decar-x2.ar.glb?v=090642161e96",
+      "credit": {
+        "author": "Decar (procedural generator)",
+        "license": "Proprietary",
+        "source": "scripts/models/new-car.mjs (spec decar-x2, from design x1)"
+      },
+      "hasBrakes": true,
+      "match": [],
+      "original": true,
+      "path": "/models/decar-x2.glb?v=80be0823536e",
+      "studio": {
+        "builder": {
+          "rims": [
+            "rim"
+          ]
+        },
+        "forward": "+x",
+        "lengthM": 5.18,
+        "lights": {
+          "head": [
+            "headlight"
+          ],
+          "tail": [
+            "taillight"
+          ]
+        },
+        "materials": {
+          "glass": {
+            "metalness": 0,
+            "opacity": 0.55,
+            "roughness": 0.02
+          },
+          "lamp_lens": {
+            "metalness": 0,
+            "opacity": 0.18,
+            "roughness": 0.02
+          },
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.5,
+            "roughness": 0.3
+          }
+        },
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#1f2226",
+              "name": "Obsidian"
+            },
+            {
+              "hex": "#e9eae6",
+              "name": "Glacier White"
+            },
+            {
+              "hex": "#1f4a4f",
+              "name": "Deep Teal"
+            },
+            {
+              "hex": "#7a5a3a",
+              "name": "Bronze"
+            }
+          ]
+        }
+      },
+      "title": "Decar X2",
       "years": {
         "from": 2026
       }

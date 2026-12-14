@@ -1,0 +1,85 @@
+{
+  "credit": {
+    "author": "Decar (procedural generator)",
+    "license": "Proprietary",
+    "source": "scripts/models/new-car.mjs (spec decar-s2, from design s1)"
+  },
+  "id": "decar-s2",
+  "match": [],
+  "original": true,
+  "parts": {
+    "brakes": [
+      "caliper"
+    ],
+    "glass": [
+      "glass"
+    ],
+    "wheels": [
+      "tyre",
+      "rim",
+      "brake_disc"
+    ]
+  },
+  "studio": {
+    "builder": {
+      "rims": [
+        "rim"
+      ]
+    },
+    "forward": "+x",
+    "lengthM": 4.55,
+    "lights": {
+      "head": [
+        "headlight"
+      ],
+      "tail": [
+        "taillight"
+      ]
+    },
+    "materials": {
+      "glass": {
+        "metalness": 0,
+        "opacity": 0.55,
+        "roughness": 0.02
+      },
+      "lamp_lens": {
+        "metalness": 0,
+        "opacity": 0.18,
+        "roughness": 0.02
+      },
+      "paint": {
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.03,
+        "metalness": 0.5,
+        "roughness": 0.3
+      }
+    },
+    "paint": {
+      "materials": [
+        "paint"
+      ],
+      "presets": [
+        {
+          "hex": "#8a1f24",
+          "name": "Ruby Red"
+        },
+        {
+          "hex": "#c3c6ca",
+          "name": "Silver"
+        },
+        {
+          "hex": "#1c2433",
+          "name": "Midnight"
+        },
+        {
+          "hex": "#eeeee9",
+          "name": "Pearl White"
+        }
+      ]
+    }
+  },
+  "title": "Decar S2",
+  "years": {
+    "from": 2026
+  }
+}
