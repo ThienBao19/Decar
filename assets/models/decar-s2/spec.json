@@ -1,0 +1,34 @@
+{
+  "id": "decar-s2",
+  "title": "Decar S2",
+  "style": "sedan",
+  "dimensions": {
+    "lengthMm": 4550,
+    "widthMm": 1800,
+    "heightMm": 1430,
+    "wheelbaseMm": 2700
+  },
+  "wheels": {
+    "rimIn": 18,
+    "tyreWidthMm": 225,
+    "tyreRatio": 0.45
+  },
+  "paint": [
+    {
+      "name": "Ruby Red",
+      "hex": "#8a1f24"
+    },
+    {
+      "name": "Silver",
+      "hex": "#c3c6ca"
+    },
+    {
+      "name": "Midnight",
+      "hex": "#1c2433"
+    },
+    {
+      "name": "Pearl White",
+      "hex": "#eeeee9"
+    }
+  ]
+}

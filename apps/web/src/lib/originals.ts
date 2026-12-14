@@ -1,6 +1,8 @@
 // Decar Originals: cars Decar designs itself with scripts/models/generator/car.py.
 // The 3D models come from the registry (model.json "original": true); this file holds the page copy.
 // Specs mirror the generator's DESIGNS table; originals.test.ts checks them against the models.
+import generated from '@/data/generated-originals.json'
+
 import { getModel, type ModelEntry } from './model-registry'
 
 export interface OriginalSpecs {
@@ -116,12 +118,17 @@ const CONTENT: Record<string, OriginalContent> = {
   },
 }
 
-// Page order: the first three launched, then the rest of the range
-const ORDER = ['decar-s1', 'decar-x1', 'decar-c1', 'decar-p1', 'decar-h1', 'decar-w1', 'decar-v1']
+// Cars built by the pipeline (pnpm car:new) bring their own page copy
+const GENERATED = generated as Record<string, OriginalContent>
+const ALL_CONTENT: Record<string, OriginalContent> = { ...GENERATED, ...CONTENT }
+
+// Page order: the first three launched, the rest of the hand-designed range, then generated cars
+const CURATED_ORDER = ['decar-s1', 'decar-x1', 'decar-c1', 'decar-p1', 'decar-h1', 'decar-w1', 'decar-v1']
+const ORDER = [...CURATED_ORDER, ...Object.keys(GENERATED).filter((id) => !CURATED_ORDER.includes(id)).sort()]
 
 export function getOriginal(id: string): Original | null {
   const model = getModel(id)
-  const content = CONTENT[id]
+  const content = ALL_CONTENT[id]
   return model?.original && content ? { model, ...content } : null
 }
 

@@ -1,0 +1,34 @@
+{
+  "id": "decar-x2",
+  "title": "Decar X2",
+  "style": "suv",
+  "dimensions": {
+    "lengthMm": 5180,
+    "widthMm": 1990,
+    "heightMm": 1800,
+    "wheelbaseMm": 3150
+  },
+  "wheels": {
+    "rimIn": 21,
+    "tyreWidthMm": 275,
+    "tyreRatio": 0.45
+  },
+  "paint": [
+    {
+      "name": "Obsidian",
+      "hex": "#1f2226"
+    },
+    {
+      "name": "Glacier White",
+      "hex": "#e9eae6"
+    },
+    {
+      "name": "Deep Teal",
+      "hex": "#1f4a4f"
+    },
+    {
+      "name": "Bronze",
+      "hex": "#7a5a3a"
+    }
+  ]
+}

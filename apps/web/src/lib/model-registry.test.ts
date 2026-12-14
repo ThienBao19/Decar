@@ -4,6 +4,9 @@ import {
   assetUrl, findModelForVehicle, getStudioModel, listCredits, listStudioModels, modelPath, resolveStudioModel,
 } from './model-registry'
 
+// The hand-designed Decar originals; pipeline-generated ones come on top
+const CURATED_ORIGINALS = ['decar-c1', 'decar-h1', 'decar-p1', 'decar-s1', 'decar-v1', 'decar-w1', 'decar-x1']
+
 describe('model-registry', () => {
   it('returns the model whose longest alias matches', () => {
     expect(findModelForVehicle('BMW', 'M4 Competition')?.id).toBe('bmw-m4-g82')
@@ -71,7 +74,10 @@ describe('model-registry', () => {
   })
 
   it('lists only studio models', () => {
-    expect(listStudioModels().map((m) => m.id)).toEqual(['bmw-m3-e30', 'bmw-m4-g82', 'decar-c1', 'decar-h1', 'decar-p1', 'decar-s1', 'decar-v1', 'decar-w1', 'decar-x1', 'honda-civic-fe', 'mazda-rx7-fd', 'nissan-skyline-c110'])
+    // Generated cars (pnpm car:new) join this list, so check membership rather than the exact list
+    const ids = listStudioModels().map((m) => m.id)
+    expect(listStudioModels().every((m) => m.studio !== null)).toBe(true)
+    expect(ids).toEqual(expect.arrayContaining(['bmw-m3-e30', 'bmw-m4-g82', 'honda-civic-fe', 'mazda-rx7-fd', 'nissan-skyline-c110', ...CURATED_ORIGINALS]))
   })
 
   it('returns a classic body only for its own years, never for a current car of the same name', () => {
@@ -88,10 +94,15 @@ describe('model-registry', () => {
   })
 
   it('returns which studio models are Decar originals', () => {
-    expect(listStudioModels().filter((m) => m.original).map((m) => m.id)).toEqual(['decar-c1', 'decar-h1', 'decar-p1', 'decar-s1', 'decar-v1', 'decar-w1', 'decar-x1'])
+    const originals = listStudioModels().filter((m) => m.original).map((m) => m.id)
+    expect(originals).toEqual(expect.arrayContaining(CURATED_ORIGINALS))
+    expect(originals.every((id) => id.startsWith('decar-'))).toBe(true)
+    expect(originals).not.toContain('bmw-m4-g82')
   })
 
   it('returns whether a model has separate brakes for caliper colours', () => {
-    expect(listStudioModels().filter((m) => m.hasBrakes).map((m) => m.id)).toEqual(['bmw-m3-e30', 'bmw-m4-g82', 'decar-c1', 'decar-h1', 'decar-p1', 'decar-s1', 'decar-v1', 'decar-w1', 'decar-x1', 'nissan-skyline-c110'])
+    const withBrakes = listStudioModels().filter((m) => m.hasBrakes).map((m) => m.id)
+    expect(withBrakes).toEqual(expect.arrayContaining(['bmw-m3-e30', 'bmw-m4-g82', 'nissan-skyline-c110', ...CURATED_ORIGINALS]))
+    expect(withBrakes).not.toContain('honda-civic-fe')
   })
 })
