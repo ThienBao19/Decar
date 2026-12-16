@@ -162,6 +162,25 @@ describe('GET /vehicles/:id/export/pdf', () => {
     expect(res.body).toContain('PETROL')
   })
 
+  it('should leave unknown dimensions out of the HTML output', async () => {
+    const exterior = { ...FULL_VEHICLE.exterior, lengthMm: 0, widthMm: 0, heightMm: 0, wheelbaseMm: 0 }
+    vi.mocked(getVehicle).mockResolvedValueOnce({ ...FULL_VEHICLE, exterior } as never)
+    const { app } = buildApp()
+    await app.ready()
+
+    const token = app.jwt.sign({ userId: 'user_1', tier: 'PRO' })
+    const res = await app.inject({
+      method: 'GET',
+      url: '/vehicles/veh_1/export/pdf',
+      headers: { authorization: `Bearer ${token}` },
+    })
+
+    expect(res.statusCode).toBe(200)
+    expect(res.body).toContain('Body type')
+    expect(res.body).not.toContain('0 mm<')
+    expect(res.body).not.toContain('Wheelbase')
+  })
+
   it('should include exterior dimensions in the HTML output', async () => {
     vi.mocked(getVehicle).mockResolvedValueOnce(FULL_VEHICLE as never)
     const { app } = buildApp()

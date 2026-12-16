@@ -10,6 +10,7 @@ import { getUploadedGalleryImages } from '@/lib/vehicle-media'
 import { VehicleImageGallery } from '@/components/vehicle/VehicleImageGallery'
 import { VehicleDriveSection } from '@/components/viewer/VehicleDriveSection'
 import { SaveComparisonButton } from '@/components/vehicle/SaveComparisonButton'
+import { dimensionRows } from '@/lib/dimensions'
 import { formatPower, formatTorque } from '@/lib/engine-format'
 import { resolveStudioModel } from '@/lib/model-registry'
 import { resolveStandIn } from '@/lib/stand-in'
@@ -63,6 +64,7 @@ export default async function VehicleDetailPage({ params }: PageProps) {
 
   // Derive display values
   const fuelLabel = v.engine?.fuelType ?? 'N/A'
+  const dimensions = dimensionRows(v.exterior)
   // Real photos an admin uploaded come first, then the stock renders
   const uploaded = await getUploadedGalleryImages(v.id)
   const galleryImages = [...uploaded, ...getVehicleGalleryUrls(v.make, v.model, v.year)]
@@ -185,16 +187,11 @@ export default async function VehicleDetailPage({ params }: PageProps) {
           )}
 
           {/* Dimensions */}
-          {v.exterior && (
+          {dimensions.length > 0 && (
             <section>
               <h2 className="mb-3 text-[15px] font-semibold text-[#fafafa]">Dimensions</h2>
               <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                {[
-                  { label: 'Length', value: `${v.exterior.lengthMm} mm` },
-                  { label: 'Width', value: `${v.exterior.widthMm} mm` },
-                  { label: 'Height', value: `${v.exterior.heightMm} mm` },
-                  { label: 'Wheelbase', value: `${v.exterior.wheelbaseMm} mm` },
-                ].map(({ label, value }) => (
+                {dimensions.map(({ label, value }) => (
                   <div key={label} className="rounded-lg border border-[#2e2e2e] bg-[#1c1c1c] px-4 py-3">
                     <dt className="text-[11px] uppercase tracking-widest text-[#4d4d4d]">{label}</dt>
                     <dd className="mt-1 text-[14px] font-medium text-[#fafafa]">{value}</dd>

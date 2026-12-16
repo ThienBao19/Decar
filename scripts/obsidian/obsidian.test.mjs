@@ -160,6 +160,14 @@ describe('missingGroups', () => {
     assert.deepEqual(groups.map((g) => `${g.make} ${g.model} ${g.year} ${g.count}`), ['AUDI A4 2025 1', 'TOYOTA Camry 2025 1', 'TOYOTA Camry 2024 2'])
   })
 
+  it('returns groups that have a body type but unknown dimensions', () => {
+    const groups = missingGroups([
+      { make: 'TOYOTA', model: 'RAV4', year: 2025, bodyType: 'Small Sport Utility Vehicle 2WD', hasDimensions: false },
+      { make: 'HONDA', model: 'Civic', year: 2025, bodyType: 'Sedan', hasDimensions: true },
+    ], classify)
+    assert.deepEqual(groups.map((g) => g.model), ['RAV4'])
+  })
+
   it('leaves out groups the vault already has', () => {
     const groups = missingGroups(vehicles, classify, new Set([groupKey('Toyota', 'camry', 2025)]))
     assert.equal(groups.some((g) => g.year === 2025 && g.model === 'Camry'), false)

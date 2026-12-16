@@ -53,6 +53,18 @@ function buildWhere(params: VehicleSearchParams): Prisma.VehicleWhereInput {
   }
 }
 
+interface Dimensions {
+  lengthMm: number
+  widthMm: number
+  heightMm: number
+  wheelbaseMm: number
+}
+
+// Enrichment stores 0 for a dimension its source does not have
+function hasDimensions(e: Dimensions | null): boolean {
+  return e !== null && [e.lengthMm, e.widthMm, e.heightMm, e.wheelbaseMm].every((mm) => mm > 0)
+}
+
 export async function searchVehicles(
   prisma: PrismaClient,
   redis: Redis | null,
@@ -74,7 +86,9 @@ export async function searchVehicles(
       take: limit,
       select: {
         id: true, slug: true, make: true, model: true, year: true, market: true, trimLevel: true,
-        exterior: { select: { bodyType: true } },
+        exterior: {
+          select: { bodyType: true, lengthMm: true, widthMm: true, heightMm: true, wheelbaseMm: true },
+        },
       },
       orderBy: [{ make: 'asc' }, { model: 'asc' }, { year: 'desc' }],
     }),
@@ -91,6 +105,7 @@ export async function searchVehicles(
       market: v.market,
       trimLevel: v.trimLevel,
       bodyType: v.exterior?.bodyType ?? null,
+      hasDimensions: hasDimensions(v.exterior),
       thumbnailUrl: null, // signed URLs come from the media service at request time
     })),
     total,

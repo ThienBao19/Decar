@@ -32,7 +32,7 @@ const VEHICLE_DETAIL = {
 
 const SEARCH_RESULT = {
   data: [{ id: 'veh_1', slug: 'toyota-camry-2024-us', make: 'Toyota', model: 'Camry',
-           year: 2024, market: 'US', trimLevel: null, bodyType: 'Sedan', thumbnailUrl: null }],
+           year: 2024, market: 'US', trimLevel: null, bodyType: 'Sedan', hasDimensions: true, thumbnailUrl: null }],
   total: 1, page: 1, limit: 24, hasMore: false,
 }
 
