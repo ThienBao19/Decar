@@ -85,7 +85,7 @@ edited in Obsidian's Properties panel); notes whose name starts with `_` are tem
 | `Decar/Thông số xe/` | `pnpm obsidian:import [--dry-run] [--production]` | One note per real vehicle: `slug`, or `make` + `model` + `year` (all trims and markets), `bodyType`, the four dimensions in mm, `colors: ["Name #rrggbb"]` (first is primary), a required `source`, and optionally all seven engine fields. Replaces the vehicles' exterior colours and upserts exterior/engine. Writes to `apps/api/.env` `DATABASE_URL` and refuses a database off this machine without `--production`. |
 
 `pnpm obsidian:todo [--limit N] [--make NAME] [--dry-run]` writes draft notes (`draft: true`) into
-`Decar/Thông số xe/` for catalogue cars with no exterior data yet: passenger bodies only, newest
+`Decar/Thông số xe/` for catalogue cars with no exterior data yet (or a body type only, dimensions 0): passenger bodies only, newest
 years first, 25 per run, pre-filled with make, model, year and the body type `classifyBodyStyle()`
 guesses. It reads the public catalogue API (`CATALOG_API_URL`), never overwrites a note and skips
 cars the vault already has; `obsidian:import` skips drafts until `draft` is set to false. It imports

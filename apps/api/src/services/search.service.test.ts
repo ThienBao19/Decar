@@ -5,10 +5,11 @@ import { parseSearchParams, searchVehicles } from './search.service.js'
 
 const ROW = {
   id: 'veh_1', slug: 'toyota-camry-2024-xse-us', make: 'Toyota', model: 'Camry', year: 2024,
-  market: 'US', trimLevel: 'XSE V6', exterior: { bodyType: 'Sedan' },
+  market: 'US', trimLevel: 'XSE V6',
+  exterior: { bodyType: 'Sedan', lengthMm: 4885, widthMm: 1840, heightMm: 1445, wheelbaseMm: 2825 },
 }
 
-function makePrisma(rows = [ROW], total = rows.length) {
+function makePrisma(rows: object[] = [ROW], total = rows.length) {
   const findMany = vi.fn().mockResolvedValue(rows)
   const count = vi.fn().mockResolvedValue(total)
   return { prisma: { vehicle: { findMany, count } } as unknown as PrismaClient, findMany, count }
@@ -27,10 +28,20 @@ describe('searchVehicles', () => {
     expect(result).toEqual({
       data: [{
         id: 'veh_1', slug: 'toyota-camry-2024-xse-us', make: 'Toyota', model: 'Camry', year: 2024,
-        market: 'US', trimLevel: 'XSE V6', bodyType: 'Sedan', thumbnailUrl: null,
+        market: 'US', trimLevel: 'XSE V6', bodyType: 'Sedan', hasDimensions: true, thumbnailUrl: null,
       }],
       total: 30, page: 1, limit: 24, hasMore: true,
     })
+  })
+
+  it('returns hasDimensions false when a dimension is unknown (0) or there is no exterior', async () => {
+    const { prisma } = makePrisma([
+      { ...ROW, exterior: { ...ROW.exterior, lengthMm: 0, widthMm: 0, heightMm: 0, wheelbaseMm: 0 } },
+      { ...ROW, exterior: { ...ROW.exterior, wheelbaseMm: 0 } },
+      { ...ROW, exterior: null },
+    ])
+    const { data } = await searchVehicles(prisma, null, {})
+    expect(data.map((v) => v.hasDimensions)).toEqual([false, false, false])
   })
 
   it('builds a case-insensitive where clause from every filter', async () => {

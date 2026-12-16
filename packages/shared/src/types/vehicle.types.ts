@@ -60,6 +60,7 @@ export interface VehicleListItemDTO {
   market: string
   trimLevel: string | null
   bodyType: string | null
+  hasDimensions: boolean // false while any of the four dimensions is unknown
   thumbnailUrl: string | null
 }
 

@@ -30,6 +30,11 @@ export function exportRoutes(app: FastifyInstance): Promise<void> {
   return Promise.resolve()
 }
 
+// 0 means the source had no figure, so the row is left out
+function dimensionRow(label: string, mm: number): string {
+  return mm > 0 ? `<tr><td>${label}</td><td>${mm} mm</td></tr>` : ''
+}
+
 function buildPdfHtml(v: VehicleDetailDTO): string {
   const title = `${v.year} ${v.make} ${v.model}${v.trimLevel ? ` ${v.trimLevel}` : ''}`
   const generated = new Date().toLocaleDateString('en-US', {
@@ -91,10 +96,10 @@ ${v.exterior ? `
 <h2>Exterior Dimensions</h2>
 <table>
   <tr><td>Body type</td><td>${escHtml(v.exterior.bodyType)}</td></tr>
-  <tr><td>Length</td><td>${v.exterior.lengthMm} mm</td></tr>
-  <tr><td>Width</td><td>${v.exterior.widthMm} mm</td></tr>
-  <tr><td>Height</td><td>${v.exterior.heightMm} mm</td></tr>
-  <tr><td>Wheelbase</td><td>${v.exterior.wheelbaseMm} mm</td></tr>
+  ${dimensionRow('Length', v.exterior.lengthMm)}
+  ${dimensionRow('Width', v.exterior.widthMm)}
+  ${dimensionRow('Height', v.exterior.heightMm)}
+  ${dimensionRow('Wheelbase', v.exterior.wheelbaseMm)}
 </table>` : ''}
 
 ${v.exterior?.colors.length ? `

@@ -7,6 +7,9 @@ const FILE_UNSAFE = /[\\/:*?"<>|#^[\]]/g
 
 export const groupKey = (make, model, year) => `${String(make).trim().toLowerCase()}|${String(model).trim().toLowerCase()}|${year}`
 
+// Enrichment saves a body type with all dimensions 0, so a body type alone is not enough
+const lacksData = (v) => !v.bodyType || v.hasDimensions === false
+
 // One entry per make + model + year that lacks exterior data and has a passenger body,
 // newest years first, then by make and model; groups already in the vault are left out
 export function missingGroups(vehicles, classify, existing = new Set()) {
@@ -15,7 +18,7 @@ export function missingGroups(vehicles, classify, existing = new Set()) {
     const key = groupKey(v.make, v.model, v.year)
     if (existing.has(key)) continue
     const group = groups.get(key) ?? { make: v.make, model: v.model, year: v.year, missing: false, count: 0 }
-    groups.set(key, { ...group, missing: group.missing || !v.bodyType, count: group.count + 1 })
+    groups.set(key, { ...group, missing: group.missing || lacksData(v), count: group.count + 1 })
   }
   return [...groups.values()]
     .filter((g) => g.missing)
