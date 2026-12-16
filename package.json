@@ -21,7 +21,8 @@
     "car:new": "node scripts/models/new-car.mjs",
     "models:test": "node --test scripts/models/generator/derive.test.mjs scripts/models/car-pipeline.test.mjs scripts/obsidian/obsidian.test.mjs",
     "car:sync": "node scripts/obsidian/sync-cars.mjs",
-    "obsidian:import": "node scripts/obsidian/import-vehicles.mjs"
+    "obsidian:import": "node scripts/obsidian/import-vehicles.mjs",
+    "obsidian:todo": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/obsidian/make-todo.mjs"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",

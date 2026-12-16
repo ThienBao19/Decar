@@ -1,5 +1,6 @@
 // pnpm obsidian:import [--dry-run] [--production]
 //
+// Notes with `draft: true` (from pnpm obsidian:todo) are skipped.
 // Writes the real-vehicle notes of the Obsidian vault (folder "Decar/Thông số xe") into the
 // catalogue: exterior (body type, dimensions, colours) and, when given, engine. Uses
 // apps/api/.env DATABASE_URL and refuses any database off this machine unless --production.
@@ -55,9 +56,11 @@ async function importNote(prisma, note, dryRun) {
 async function main() {
   const dryRun = process.argv.includes('--dry-run')
   const vault = await findVault()
-  const notes = await readNotes(vault, VEHICLES_DIR)
+  const all = await readNotes(vault, VEHICLES_DIR)
+  // Drafts from pnpm obsidian:todo are skipped until their data is filled and draft is false
+  const notes = all.filter((n) => n.data.draft !== true)
   const { prisma, host } = connect(process.argv.includes('--production'))
-  log(`${notes.length} vehicle notes in ${path.join(vault, VEHICLES_DIR)} -> ${host}${dryRun ? ' (dry run)' : ''}`)
+  log(`${notes.length} vehicle notes (${all.length - notes.length} drafts skipped) in ${path.join(vault, VEHICLES_DIR)} -> ${host}${dryRun ? ' (dry run)' : ''}`)
   try {
     const results = []
     for (const note of notes) results.push(await importNote(prisma, note, dryRun))
