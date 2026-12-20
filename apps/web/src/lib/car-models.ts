@@ -37,6 +37,11 @@ const HEAVY_TRUCKS: Readonly<Record<string, RegExp>> = {
   VOLVO: /^(Cab (Over|Behind) Engine|F\d+ w\/|V[ST]$)/i,
 }
 
+// Restomods and track-only builds that vPIC files as passenger cars of the brand
+const SPECIAL_BUILDS: Readonly<Record<string, RegExp>> = {
+  FORD: /^('34|GT MKII)$/i,
+}
+
 const normalizeMake = (name: string): string => name.trim().toUpperCase()
 
 // Whether a searched make can match a car brand; vPIC and the catalogue both match partly
@@ -49,7 +54,7 @@ export function isCarModel(model: Pick<NHTSAModel, 'Make_Name' | 'Model_Name'>):
   const make = normalizeMake(model.Make_Name)
   const name = model.Model_Name.trim()
   if (!CAR_MAKES.includes(make) || CHASSIS.test(name)) return false
-  return !HEAVY_TRUCKS[make]?.test(name)
+  return ![HEAVY_TRUCKS[make], SPECIAL_BUILDS[make]].some((pattern) => pattern?.test(name))
 }
 
 // A model sold in several types (a Transit is an MPV and a truck) is listed once per type
