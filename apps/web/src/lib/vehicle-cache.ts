@@ -7,11 +7,10 @@
  * 3. If not found, fetch from NHTSA -> save to DB -> return
  */
 
+import { getCarModels } from './car-models'
 import { prisma } from './prisma'
 import {
   getAllMakes as nhtsaGetAllMakes,
-  getModelsForMakeYear,
-  getModelsForMake,
   type NHTSAMake,
   type NHTSAModel,
 } from './nhtsa'
@@ -69,10 +68,7 @@ export async function getCachedModels(
   make: string,
   year?: number,
 ): Promise<NHTSAModel[]> {
-  if (year) {
-    return getModelsForMakeYear(make, year)
-  }
-  return getModelsForMake(make)
+  return getCarModels(make, year)
 }
 
 // -- Search vehicles (local DB first, then NHTSA) --
@@ -150,7 +146,7 @@ export async function searchVehicles(params: {
   if (year === null) {
     return { data: [], total: 0, fromNHTSA: false }
   }
-  const nhtsaModels = await getModelsForMakeYear(params.make, year)
+  const nhtsaModels = await fetchCarModels(params.make, year)
 
   // Filter by model name if specified
   let filtered = nhtsaModels
@@ -205,6 +201,16 @@ export function nhtsaSearchYear(year: number | undefined, now: Date = new Date()
 // The catalogue stores makes in upper case, as vPIC's own make list does
 export function catalogMake(name: string): string {
   return name.trim().toUpperCase()
+}
+
+// vPIC answers 403 when it is called too often; the search then finds nothing instead of failing
+async function fetchCarModels(make: string, year: number): Promise<NHTSAModel[]> {
+  try {
+    return await getCarModels(make, year)
+  } catch (err) {
+    console.error('NHTSA model lookup failed', { make, year, err })
+    return []
+  }
 }
 
 // -- Cache NHTSA models to local DB --
