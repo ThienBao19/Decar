@@ -24,7 +24,7 @@ describe('matchesCarMake', () => {
 
 describe('isCarModel', () => {
   it.each([
-    ['FORD', 'F-150'], ['FORD', 'F-600'], ['FORD', 'Transit'], ['RAM', '3500'],
+    ['FORD', 'F-150'], ['FORD', 'F-600'], ['FORD', 'Transit'], ['FORD', 'GT'], ['FORD', 'Mustang GTD'], ['RAM', '3500'],
     ['TESLA', 'Cybertruck'], ['HYUNDAI', 'Santa Cruz'], ['VOLVO', 'V60'],
     ['CHEVROLET', 'Silverado HD'], ['MERCEDES-BENZ', 'Sprinter'], ['ISUZU', 'Rodeo'],
   ])('returns true for %s %s', (make, name) => {
@@ -36,6 +36,7 @@ describe('isCarModel', () => {
     ['VOLVO', 'VT'], ['FORD', 'F-750'], ['FORD', 'LT9513'], ['FORD', 'Motorhome Chassis'],
     ['TESLA', 'Semi'], ['HYUNDAI', 'Xcient'], ['MERCEDES-BENZ', 'L1113'],
     ['CHEVROLET', 'Bolt Incomplete'], ['ISUZU', 'NPR/NPR-HD'],
+    ['FORD', "'34"], ['FORD', 'GT MKII'],
   ])('returns false for %s %s', (make, name) => {
     expect(isCarModel(model(make, name))).toBe(false)
   })
