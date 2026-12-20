@@ -52,12 +52,17 @@ export async function getAllMakes(): Promise<NHTSAMake[]> {
   return fetchNHTSA<NHTSAMake>('/GetAllMakes')
 }
 
+// vPIC's short names for vehicle types; without one, motorcycles and trailers are listed too
+export type VpicVehicleType = 'car' | 'mpv' | 'truck'
+
 export async function getModelsForMakeYear(
   make: string,
   year: number,
+  vehicleType?: VpicVehicleType,
 ): Promise<NHTSAModel[]> {
+  const typePath = vehicleType ? `/vehicletype/${vehicleType}` : ''
   return fetchNHTSA<NHTSAModel>(
-    `/GetModelsForMakeYear/make/${encodeURIComponent(make)}/modelyear/${year}`,
+    `/GetModelsForMakeYear/make/${encodeURIComponent(make)}/modelyear/${year}${typePath}`,
   )
 }
 

@@ -56,7 +56,7 @@ describe('searchVehicles from NHTSA', () => {
   it('calls the model-year list, never the all-years list, when no year is given', async () => {
     const result = await searchVehicles({ make: 'Cadillac' })
     const year = new Date().getFullYear()
-    expect(nhtsa.getModelsForMakeYear).toHaveBeenCalledWith('Cadillac', year)
+    expect(nhtsa.getModelsForMakeYear).toHaveBeenCalledWith('Cadillac', year, 'car')
     expect(nhtsa.getModelsForMake).not.toHaveBeenCalled()
     expect(result.data[0]).toMatchObject({ make: 'CADILLAC', model: 'Lyriq', year })
   })
@@ -65,6 +65,26 @@ describe('searchVehicles from NHTSA', () => {
     await searchVehicles({ make: 'Cadillac', year: 2025 })
     await vi.waitFor(() => expect(prisma.vehicle.upsert).toHaveBeenCalled())
     expect(prisma.vehicle.upsert.mock.calls[0]![0].create).toMatchObject({ make: 'CADILLAC', year: 2025 })
+  })
+
+  it('returns and caches no model of a make that only contains the searched name', async () => {
+    const mustang = { Make_ID: 460, Make_Name: 'FORD', Model_ID: 1781, Model_Name: 'Mustang' }
+    const restomod = { Make_ID: 9, Make_Name: 'STANFORD CUSTOMS', Model_ID: 3, Model_Name: 'Classic Sedan' }
+    nhtsa.getModelsForMakeYear.mockResolvedValue([mustang, restomod])
+    const result = await searchVehicles({ make: 'ford', year: 2025 })
+    await vi.waitFor(() => expect(prisma.vehicle.upsert).toHaveBeenCalled())
+    expect(result.data.map((v) => v.make)).toEqual(['FORD'])
+    expect(result.total).toBe(1)
+    expect(prisma.vehicle.upsert).toHaveBeenCalledTimes(1)
+  })
+
+  it('returns nothing when NHTSA refuses the lookup', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    nhtsa.getModelsForMakeYear.mockRejectedValue(new Error('NHTSA API 403: Forbidden'))
+    const result = await searchVehicles({ make: 'Cadillac', year: 2025 })
+    expect(result).toMatchObject({ data: [], total: 0 })
+    expect(log).toHaveBeenCalled()
+    log.mockRestore()
   })
 
   it('returns nothing and caches nothing for a year outside the range', async () => {
