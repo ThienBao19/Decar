@@ -240,6 +240,100 @@
         "from": 2021
       }
     },
+    "chevrolet-corvette-c8": {
+      "arPath": "/models/chevrolet-corvette-c8.ar.glb?v=8301ebfb68c5",
+      "credit": {
+        "author": "Haris3D",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/2019-chevrolet-corvette-c8-stingray-790c40ccff6843eab0b7b4bd18421ff8"
+      },
+      "hasBrakes": true,
+      "match": [
+        "chevrolet corvette"
+      ],
+      "original": false,
+      "path": "/models/chevrolet-corvette-c8.glb?v=3a8a9c8e7770",
+      "studio": {
+        "forward": "-z",
+        "lengthM": 4.63,
+        "lights": {
+          "head": [
+            "headlights",
+            "day_lights"
+          ],
+          "tail": [
+            "taillights",
+            "brake_lights"
+          ]
+        },
+        "materials": {
+          "body_color": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.1,
+            "roughness": 0.3
+          },
+          "chrome": {
+            "color": "#d8d8d8",
+            "metalness": 1,
+            "roughness": 0.12
+          },
+          "interior": {
+            "metalness": 0,
+            "roughness": 0.8
+          },
+          "other_glasses": {
+            "metalness": 0,
+            "opacity": 0.3,
+            "roughness": 0.02
+          },
+          "windshield": {
+            "metalness": 0,
+            "opacity": 0.3,
+            "roughness": 0.02
+          }
+        },
+        "paint": {
+          "materials": [
+            "body_color"
+          ],
+          "presets": [
+            {
+              "hex": "#b0101a",
+              "name": "Torch Red"
+            },
+            {
+              "hex": "#f2f2f0",
+              "name": "Arctic White"
+            },
+            {
+              "hex": "#0b0b0d",
+              "name": "Black"
+            },
+            {
+              "hex": "#1c5fbf",
+              "name": "Rapid Blue"
+            },
+            {
+              "hex": "#f2c200",
+              "name": "Accelerate Yellow"
+            },
+            {
+              "hex": "#6f7377",
+              "name": "Hypersonic Gray"
+            },
+            {
+              "hex": "#e0561b",
+              "name": "Amplify Orange"
+            }
+          ]
+        }
+      },
+      "title": "Chevrolet Corvette Stingray (C8)",
+      "years": {
+        "from": 2020
+      }
+    },
     "decar-c1": {
       "arPath": "/models/decar-c1.ar.glb?v=62cda8f4b57a",
       "credit": {

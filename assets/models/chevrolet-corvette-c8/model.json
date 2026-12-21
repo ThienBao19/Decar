@@ -1,0 +1,109 @@
+{
+  "id": "chevrolet-corvette-c8",
+  "title": "Chevrolet Corvette Stingray (C8)",
+  "credit": {
+    "author": "Haris3D",
+    "license": "CC-BY-4.0",
+    "source": "https://sketchfab.com/3d-models/2019-chevrolet-corvette-c8-stingray-790c40ccff6843eab0b7b4bd18421ff8"
+  },
+  "match": [
+    "chevrolet corvette"
+  ],
+  "years": {
+    "from": 2020
+  },
+  "budgetException": {
+    "maxTriangles": 270000,
+    "reason": "Full interior plus the engine visible through the rear glass; 264k triangles as authored."
+  },
+  "parts": {
+    "wheels": [
+      "tire_treads",
+      "tire_sidewall",
+      "=material"
+    ],
+    "brakes": [
+      "brake_disc"
+    ],
+    "glass": [
+      "windshield",
+      "other_glasses"
+    ]
+  },
+  "studio": {
+    "lengthM": 4.63,
+    "forward": "-z",
+    "materials": {
+      "body_color": {
+        "metalness": 0.1,
+        "roughness": 0.3,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.03
+      },
+      "windshield": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.3
+      },
+      "other_glasses": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.3
+      },
+      "chrome": {
+        "color": "#d8d8d8",
+        "metalness": 1,
+        "roughness": 0.12
+      },
+      "interior": {
+        "roughness": 0.8,
+        "metalness": 0
+      }
+    },
+    "paint": {
+      "materials": [
+        "body_color"
+      ],
+      "presets": [
+        {
+          "name": "Torch Red",
+          "hex": "#b0101a"
+        },
+        {
+          "name": "Arctic White",
+          "hex": "#f2f2f0"
+        },
+        {
+          "name": "Black",
+          "hex": "#0b0b0d"
+        },
+        {
+          "name": "Rapid Blue",
+          "hex": "#1c5fbf"
+        },
+        {
+          "name": "Accelerate Yellow",
+          "hex": "#f2c200"
+        },
+        {
+          "name": "Hypersonic Gray",
+          "hex": "#6f7377"
+        },
+        {
+          "name": "Amplify Orange",
+          "hex": "#e0561b"
+        }
+      ]
+    },
+    "lights": {
+      "head": [
+        "headlights",
+        "day_lights"
+      ],
+      "tail": [
+        "taillights",
+        "brake_lights"
+      ]
+    }
+  }
+}
