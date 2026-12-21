@@ -240,6 +240,73 @@
         "from": 2021
       }
     },
+    "chevrolet-camaro-zl1": {
+      "arPath": "/models/chevrolet-camaro-zl1.ar.glb?v=7ba066fbeff8",
+      "credit": {
+        "author": "booth4684",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/chevrolet-camaro-zl1-1le-958fedaf07134d0fa13ca52136c4644b"
+      },
+      "hasBrakes": true,
+      "match": [
+        "chevrolet camaro"
+      ],
+      "original": false,
+      "path": "/models/chevrolet-camaro-zl1.glb?v=2c9d57cd9739",
+      "studio": {
+        "forward": "+z",
+        "lengthM": 4.784,
+        "lights": {
+          "head": [
+            "glow_white"
+          ],
+          "tail": [
+            "glow_red"
+          ]
+        },
+        "materials": {
+          "paintjob": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.04,
+            "metalness": 0.1,
+            "roughness": 0.3
+          }
+        },
+        "noInterior": true,
+        "paint": {
+          "materials": [
+            "paintjob"
+          ],
+          "presets": [
+            {
+              "hex": "#f1f1ef",
+              "name": "Summit White"
+            },
+            {
+              "hex": "#0b0b0d",
+              "name": "Black"
+            },
+            {
+              "hex": "#b0141b",
+              "name": "Red Hot"
+            },
+            {
+              "hex": "#1f4fa0",
+              "name": "Riverside Blue"
+            },
+            {
+              "hex": "#4b4e52",
+              "name": "Shadow Gray"
+            }
+          ]
+        }
+      },
+      "title": "Chevrolet Camaro ZL1 1LE (6th gen)",
+      "years": {
+        "from": 2019,
+        "to": 2024
+      }
+    },
     "chevrolet-corvette-c8": {
       "arPath": "/models/chevrolet-corvette-c8.ar.glb?v=8301ebfb68c5",
       "credit": {
@@ -1265,6 +1332,77 @@
         "from": 2022
       }
     },
+    "honda-cr-v-rs": {
+      "arPath": "/models/honda-cr-v-rs.ar.glb?v=892de3bc7b4c",
+      "credit": {
+        "author": "palma123.jaat",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/2025-honda-cr-v-15-vtec-turbo-cvt-91c6673859444597bf006a0ef8570005"
+      },
+      "hasBrakes": false,
+      "match": [
+        "honda cr-v"
+      ],
+      "original": false,
+      "path": "/models/honda-cr-v-rs.glb?v=aa2f0e581051",
+      "studio": {
+        "forward": "+z",
+        "lengthM": 4.694,
+        "lights": {
+          "head": [
+            "=material"
+          ],
+          "tail": [
+            "redlamp"
+          ]
+        },
+        "materials": {
+          "glassclear": {
+            "metalness": 0,
+            "opacity": 0.35,
+            "roughness": 0.02
+          },
+          "paintblue": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.04,
+            "metalness": 0.1,
+            "roughness": 0.3
+          }
+        },
+        "noInterior": true,
+        "paint": {
+          "materials": [
+            "paintblue"
+          ],
+          "presets": [
+            {
+              "hex": "#26436b",
+              "name": "Canyon River Blue"
+            },
+            {
+              "hex": "#eeeeea",
+              "name": "Platinum White"
+            },
+            {
+              "hex": "#0c0c0e",
+              "name": "Crystal Black"
+            },
+            {
+              "hex": "#55595e",
+              "name": "Meteorite Gray"
+            },
+            {
+              "hex": "#8e1720",
+              "name": "Radiant Red"
+            }
+          ]
+        }
+      },
+      "title": "Honda CR-V (6th gen)",
+      "years": {
+        "from": 2023
+      }
+    },
     "mazda-rx7-fd": {
       "arPath": "/models/mazda-rx7-fd.ar.glb?v=0aed0e814fcc",
       "credit": {
@@ -1540,6 +1678,73 @@
       "years": {
         "from": 2017,
         "to": 2023
+      }
+    },
+    "toyota-gr-corolla": {
+      "arPath": "/models/toyota-gr-corolla.ar.glb?v=4af5772698b7",
+      "credit": {
+        "author": "srineshchethiya",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/2023-toyota-gr-corolla-204283fa663d4ccea7f3bdfd1ba6680e"
+      },
+      "hasBrakes": true,
+      "match": [
+        "toyota gr corolla"
+      ],
+      "original": false,
+      "path": "/models/toyota-gr-corolla.glb?v=73be329958d6",
+      "studio": {
+        "forward": "-x",
+        "lengthM": 4.41,
+        "lights": {
+          "head": [
+            "=lights"
+          ],
+          "tail": [
+            "=tail",
+            "red_glass"
+          ]
+        },
+        "materials": {
+          "paint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.04,
+            "metalness": 0.1,
+            "roughness": 0.3
+          }
+        },
+        "noInterior": true,
+        "paint": {
+          "materials": [
+            "paint"
+          ],
+          "presets": [
+            {
+              "hex": "#b5121b",
+              "name": "Supersonic Red"
+            },
+            {
+              "hex": "#f0f0ee",
+              "name": "Ice Cap"
+            },
+            {
+              "hex": "#0b0b0d",
+              "name": "Black"
+            },
+            {
+              "hex": "#55585c",
+              "name": "Heavy Metal"
+            },
+            {
+              "hex": "#1d4ea6",
+              "name": "Blue Flame"
+            }
+          ]
+        }
+      },
+      "title": "Toyota GR Corolla (2023+)",
+      "years": {
+        "from": 2023
       }
     }
   }
