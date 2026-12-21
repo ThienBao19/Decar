@@ -28,6 +28,16 @@
       "textures": 9,
       "triangles": 206593
     },
+    "chevrolet-camaro-ss": {
+      "arBytes": 476612,
+      "arOutputHash": "d6ae7777f6819c029a2e99a7b1e226524ce6503bd5eb6f37c9bcdea7a7174d6e",
+      "bytes": 476428,
+      "configHash": "7d263a35ff7883a2bdb09446df9323871aa36a3f2eab4620713b3ca08a635215",
+      "outputHash": "c128ad5af7ca33e619c76e3a44d4aa01edfa42d09e6a11b3ddb3b76cd7d03e1c",
+      "sourceHash": "74e2d978fc303ed917d346b711db2238c75d83a456780d2155512c70ad2c7c4e",
+      "textures": 9,
+      "triangles": 111653
+    },
     "chevrolet-camaro-zl1": {
       "arBytes": 1414348,
       "arOutputHash": "7ba066fbeff89915935e2555e212a6220092a7af167505e852d9e8f85f963162",
