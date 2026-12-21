@@ -28,6 +28,16 @@
       "textures": 9,
       "triangles": 206593
     },
+    "chevrolet-corvette-c8": {
+      "arBytes": 1754320,
+      "arOutputHash": "8301ebfb68c5bc5634ec15ce77d5304132a57e357319a8b8f200a385e2804de8",
+      "bytes": 1754092,
+      "configHash": "a250509c014053578a2b92c235c5acdee92f8dbf7faec32ebb429aba503012c2",
+      "outputHash": "3a8a9c8e7770a879ef161a838bbc55466df6a41d11328434dd8f8c279c16ad88",
+      "sourceHash": "74fea2b750138fcfebb6dc8b0f3f6028338e300e5b1c3abf4861ca373e387278",
+      "textures": 24,
+      "triangles": 263683
+    },
     "decar-c1": {
       "arBytes": 290516,
       "arOutputHash": "62cda8f4b57a845ac4a31bc7080a01a624f326fda2dae8f17103974123059d9b",

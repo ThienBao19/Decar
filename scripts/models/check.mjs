@@ -23,8 +23,9 @@ function checkStudioNames(manifest, materialNames, errors) {
   const keys = [
     ...Object.keys(studio.materials ?? {}),
     ...(studio.paint?.materials ?? []),
-    ...(studio.lights?.head ?? []),
-    ...(studio.lights?.tail ?? []),
+    // Light keys are not listed: the build splits lights by the source's material names,
+    // before dedup() may merge identical light materials, and checkGlassAndLights already
+    // proves they matched by finding light_head_* and light_tail_* at the right corners
     ...(studio.builder?.rims ?? []),
     ...(studio.builder?.livery ?? []),
   ]
