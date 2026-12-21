@@ -7,13 +7,13 @@
     "source": "https://sketchfab.com/3d-models/chevrolet-camaro-zl1-1le-958fedaf07134d0fa13ca52136c4644b"
   },
   "match": [
-    "chevrolet camaro"
+    "chevrolet camaro zl1"
   ],
   "years": {
     "from": 2019,
     "to": 2024
   },
-  "notes": "Exterior only: the model has no cabin, so studio.noInterior hides the driver's-seat view.",
+  "notes": "Exterior only: the model has no cabin, so studio.noInterior hides the driver's-seat view. The Camaro SS is the default Camaro model; this one matches only ZL1 names or an admin assignment.",
   "parts": {
     "wheels": [
       "tires",

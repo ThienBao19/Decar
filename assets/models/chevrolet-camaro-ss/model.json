@@ -1,0 +1,16 @@
+{
+  "id": "chevrolet-camaro-ss",
+  "title": "Chevrolet Camaro SS (6th gen)",
+  "credit": { "author": "JC_YTB", "license": "CC-BY-4.0", "source": "https://sketchfab.com/3d-models/chevrolet-camaro-ss-6760772be27b429cb363be2a7759117a" },
+  "match": ["chevrolet camaro"],
+  "years": { "from": 2019, "to": 2024 },
+  "parts": { "wheels": ["pneu", "jante"], "brakes": ["disk"], "glass": ["vitre"] },
+  "studio": {
+    "lengthM": 4.784, "forward": "+z",
+    "materials": { "body": { "metalness": 0.1, "roughness": 0.3, "clearcoat": 1, "clearcoatRoughness": 0.04 } },
+    "paint": { "materials": ["body"], "presets": [
+      { "name": "Red Hot", "hex": "#b0141b" }, { "name": "Summit White", "hex": "#f1f1ef" }, { "name": "Black", "hex": "#0b0b0d" },
+      { "name": "Riverside Blue", "hex": "#1f4fa0" }, { "name": "Shadow Gray", "hex": "#4b4e52" } ] },
+    "lights": { "head": ["phare_led"], "tail": ["feux_rouge"] }
+  }
+}

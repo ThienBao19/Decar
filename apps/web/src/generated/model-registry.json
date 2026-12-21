@@ -240,6 +240,72 @@
         "from": 2021
       }
     },
+    "chevrolet-camaro-ss": {
+      "arPath": "/models/chevrolet-camaro-ss.ar.glb?v=d6ae7777f681",
+      "credit": {
+        "author": "JC_YTB",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/chevrolet-camaro-ss-6760772be27b429cb363be2a7759117a"
+      },
+      "hasBrakes": true,
+      "match": [
+        "chevrolet camaro"
+      ],
+      "original": false,
+      "path": "/models/chevrolet-camaro-ss.glb?v=c128ad5af7ca",
+      "studio": {
+        "forward": "+z",
+        "lengthM": 4.784,
+        "lights": {
+          "head": [
+            "phare_led"
+          ],
+          "tail": [
+            "feux_rouge"
+          ]
+        },
+        "materials": {
+          "body": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.04,
+            "metalness": 0.1,
+            "roughness": 0.3
+          }
+        },
+        "paint": {
+          "materials": [
+            "body"
+          ],
+          "presets": [
+            {
+              "hex": "#b0141b",
+              "name": "Red Hot"
+            },
+            {
+              "hex": "#f1f1ef",
+              "name": "Summit White"
+            },
+            {
+              "hex": "#0b0b0d",
+              "name": "Black"
+            },
+            {
+              "hex": "#1f4fa0",
+              "name": "Riverside Blue"
+            },
+            {
+              "hex": "#4b4e52",
+              "name": "Shadow Gray"
+            }
+          ]
+        }
+      },
+      "title": "Chevrolet Camaro SS (6th gen)",
+      "years": {
+        "from": 2019,
+        "to": 2024
+      }
+    },
     "chevrolet-camaro-zl1": {
       "arPath": "/models/chevrolet-camaro-zl1.ar.glb?v=7ba066fbeff8",
       "credit": {
@@ -249,7 +315,7 @@
       },
       "hasBrakes": true,
       "match": [
-        "chevrolet camaro"
+        "chevrolet camaro zl1"
       ],
       "original": false,
       "path": "/models/chevrolet-camaro-zl1.glb?v=2c9d57cd9739",
