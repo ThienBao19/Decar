@@ -1465,6 +1465,82 @@
       "studio": null,
       "title": "Porsche 911 GT3",
       "years": null
+    },
+    "tesla-model-3": {
+      "arPath": "/models/tesla-model-3.ar.glb?v=6396dbb286a3",
+      "credit": {
+        "author": "wintrez",
+        "license": "CC-BY-4.0",
+        "source": "https://sketchfab.com/3d-models/tesla-m3-model-3a602469d7874d1397efa67182198705"
+      },
+      "hasBrakes": true,
+      "match": [
+        "tesla model 3"
+      ],
+      "original": false,
+      "path": "/models/tesla-model-3.glb?v=48e91a2708a6",
+      "studio": {
+        "forward": "+z",
+        "lengthM": 4.694,
+        "lights": {
+          "head": [
+            "innerlights"
+          ],
+          "tail": [
+            "redlight"
+          ]
+        },
+        "materials": {
+          "carpaint": {
+            "clearcoat": 1,
+            "clearcoatRoughness": 0.03,
+            "metalness": 0.1,
+            "roughness": 0.3
+          },
+          "glassdark": {
+            "metalness": 0,
+            "opacity": 0.35,
+            "roughness": 0.02
+          },
+          "silver": {
+            "metalness": 1,
+            "roughness": 0.2
+          }
+        },
+        "noInterior": true,
+        "paint": {
+          "materials": [
+            "carpaint"
+          ],
+          "presets": [
+            {
+              "hex": "#eceae6",
+              "name": "Pearl White"
+            },
+            {
+              "hex": "#0c0c0e",
+              "name": "Solid Black"
+            },
+            {
+              "hex": "#4a4e54",
+              "name": "Midnight Silver"
+            },
+            {
+              "hex": "#1d3a78",
+              "name": "Deep Blue"
+            },
+            {
+              "hex": "#a3141c",
+              "name": "Red Multi-Coat"
+            }
+          ]
+        }
+      },
+      "title": "Tesla Model 3 (2017–2023)",
+      "years": {
+        "from": 2017,
+        "to": 2023
+      }
     }
   }
 }

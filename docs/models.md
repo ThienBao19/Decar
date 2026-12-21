@@ -183,6 +183,9 @@ budget. Changes to `scripts/models/ar.mjs` must bump `AR_VERSION` in `lib.mjs`.
 
 The interior camera sits at a left-hand-drive driver's eye (a fraction of the body size,
 `EYE` in `components/viewer/studio/views.ts`); check it in the `interior` snapshot.
+A model whose cabin is too plain to show up close (untextured clay) sets `studio.noInterior: true`:
+the viewer then offers no Interior view and `models:snapshot` skips it. Use it only when the
+exterior passes the realism checklist on its own.
 
 ## Delivery and caching
 

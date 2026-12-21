@@ -193,6 +193,16 @@
       "sourceHash": "4c1a9954f331311ffa48604f1d235fa68ce0f3f7bda020b7cbf33ca1f2879802",
       "textures": 0,
       "triangles": 13524
+    },
+    "tesla-model-3": {
+      "arBytes": 678928,
+      "arOutputHash": "6396dbb286a30ae759dac1c285604309a049d9e489481c863723aee704e92078",
+      "bytes": 678752,
+      "configHash": "75ec7decf929c7763f0288b732353b876815478ad6af49fc49cf268526096b73",
+      "outputHash": "48e91a2708a6c1cf1efcc22b4942b430fd2d5705e3f7c1f1535fcd9174fe247b",
+      "sourceHash": "d60c89e6df9d1b8c4f376a6315ce817a437be963e120f239c1b06912bbbd273c",
+      "textures": 0,
+      "triangles": 247356
     }
   }
 }

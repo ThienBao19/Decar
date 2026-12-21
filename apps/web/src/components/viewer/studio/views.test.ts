@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import * as THREE from 'three'
 
-import { INTERIOR_LOOK_M, poseFor } from './views'
+import { INTERIOR_LOOK_M, VIEWS, poseFor, viewsFor } from './views'
 
 // M4-sized body: 1.89 m wide, 1.39 m tall, 4.79 m long, nose toward +z (left is +x)
 const SIZE = new THREE.Vector3(1.89, 1.39, 4.79)
@@ -38,5 +38,17 @@ describe('poseFor interior', () => {
     expect(moved.z).toBeCloseTo(SIZE.z * 0.02)
     expect(moved.y).toBeCloseTo(SIZE.y * 0.7)
     expect(moved.x).toBeCloseTo(base.x)
+  })
+})
+describe('viewsFor', () => {
+  it('returns every view, interior included, by default', () => {
+    expect(viewsFor(null).map((v) => v.name)).toContain('interior')
+    expect(viewsFor({}).length).toBe(VIEWS.length)
+  })
+
+  it('drops only the interior view when studio.noInterior is set', () => {
+    const names = viewsFor({ noInterior: true }).map((v) => v.name)
+    expect(names).not.toContain('interior')
+    expect(names.length).toBe(VIEWS.length - 1)
   })
 })

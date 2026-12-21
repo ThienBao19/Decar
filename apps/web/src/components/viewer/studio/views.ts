@@ -12,6 +12,11 @@ export const VIEWS: { name: ViewName; label: string }[] = [
   { name: 'interior', label: 'Interior' },
 ]
 
+// Views offered for a model: studio.noInterior drops the driver's-seat view
+export function viewsFor(studio: Pick<StudioConfig, 'noInterior'> | null) {
+  return studio?.noInterior ? VIEWS.filter((v) => v.name !== 'interior') : VIEWS
+}
+
 // Driver's eye in a left-hand-drive car, as fractions of the body: a little behind the
 // middle, a fifth of the width left of centre, at four fifths of the roof height
 const EYE = { back: 0.06, left: 0.2, height: 0.8 }
