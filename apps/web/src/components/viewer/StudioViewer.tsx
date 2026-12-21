@@ -19,7 +19,7 @@ import {
   buildStage, createComposer, createRenderer, degradeQuality, detectQuality, disposeScene, loadEnvironment,
 } from './studio/stage'
 import { StudioControls } from './studio/StudioControls'
-import { INTERIOR_LOOK_M, poseFor, stepToward, type CameraPose, type ViewName } from './studio/views'
+import { INTERIOR_LOOK_M, poseFor, stepToward, viewsFor, type CameraPose, type ViewName } from './studio/views'
 
 declare global {
   interface Window {
@@ -107,8 +107,11 @@ function createControls(camera: THREE.PerspectiveCamera, dom: HTMLElement, isSna
   return controls
 }
 
-export function StudioViewer({ model, title, isSnapshot = false, initialView = 'front34', build, initialPaint = null }: Props) {
+export function StudioViewer({ model, title, isSnapshot = false, initialView: requestedView = 'front34', build, initialPaint = null }: Props) {
   const isBuilder = build !== undefined
+  const views = viewsFor(model.studio)
+  // A ?view=interior link to a model without an interior view opens on the default view
+  const initialView = views.some((v) => v.name === requestedView) ? requestedView : 'front34'
   const mountRef = useRef<HTMLDivElement>(null)
   const rigRef = useRef<Rig | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
@@ -359,6 +362,7 @@ export function StudioViewer({ model, title, isSnapshot = false, initialView = '
       )}
       {status === 'ready' && !isSnapshot && (
         <StudioControls
+          views={views}
           view={view}
           onView={handleView}
           presets={isBuilder ? [] : studio?.paint?.presets ?? []}

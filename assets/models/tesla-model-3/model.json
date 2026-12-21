@@ -1,0 +1,87 @@
+{
+  "id": "tesla-model-3",
+  "title": "Tesla Model 3 (2017–2023)",
+  "credit": {
+    "author": "wintrez",
+    "license": "CC-BY-4.0",
+    "source": "https://sketchfab.com/3d-models/tesla-m3-model-3a602469d7874d1397efa67182198705"
+  },
+  "match": [
+    "tesla model 3"
+  ],
+  "years": {
+    "from": 2017,
+    "to": 2023
+  },
+  "parts": {
+    "wheels": [
+      "tirerubber",
+      "tire_rims"
+    ],
+    "brakes": [
+      "breaks"
+    ],
+    "glass": [
+      "=glass",
+      "glassdark"
+    ]
+  },
+  "studio": {
+    "lengthM": 4.694,
+    "forward": "+z",
+    "materials": {
+      "carpaint": {
+        "metalness": 0.1,
+        "roughness": 0.3,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.03
+      },
+      "glassdark": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.35
+      },
+      "silver": {
+        "metalness": 1,
+        "roughness": 0.2
+      }
+    },
+    "paint": {
+      "materials": [
+        "carpaint"
+      ],
+      "presets": [
+        {
+          "name": "Pearl White",
+          "hex": "#eceae6"
+        },
+        {
+          "name": "Solid Black",
+          "hex": "#0c0c0e"
+        },
+        {
+          "name": "Midnight Silver",
+          "hex": "#4a4e54"
+        },
+        {
+          "name": "Deep Blue",
+          "hex": "#1d3a78"
+        },
+        {
+          "name": "Red Multi-Coat",
+          "hex": "#a3141c"
+        }
+      ]
+    },
+    "lights": {
+      "head": [
+        "innerlights"
+      ],
+      "tail": [
+        "redlight"
+      ]
+    },
+    "noInterior": true
+  },
+  "notes": "Exterior only: the cabin is untextured clay, so studio.noInterior hides the driver's-seat view."
+}

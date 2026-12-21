@@ -3,9 +3,10 @@
 import type { PaintPreset } from '@/lib/model-registry'
 
 import { ArButton } from './ArButton'
-import { VIEWS, type ViewName } from './views'
+import type { ViewName } from './views'
 
 interface Props {
+  views: { name: ViewName; label: string }[]
   view: ViewName
   onView: (view: ViewName) => void
   presets: PaintPreset[]
@@ -21,11 +22,11 @@ const CHIP = 'rounded-full border px-3 py-1 text-[11px] backdrop-blur-sm transit
 const chipState = (isActive: boolean) =>
   isActive ? 'border-[#3ecf8e]/60 bg-[#3ecf8e]/15 text-[#3ecf8e]' : 'border-[#2e2e2e] bg-[#0f0f0f]/70 text-[#898989] hover:text-[#fafafa]'
 
-export function StudioControls({ view, onView, presets, paint, onPaint, hasLights, isLightsOn, onLights, ar }: Props) {
+export function StudioControls({ views, view, onView, presets, paint, onPaint, hasLights, isLightsOn, onLights, ar }: Props) {
   return (
     <>
       <div className="absolute left-4 top-4 flex flex-wrap gap-1.5">
-        {VIEWS.map((v) => (
+        {views.map((v) => (
           <button key={v.name} onClick={() => onView(v.name)} className={`${CHIP} ${chipState(view === v.name)}`}>
             {v.label}
           </button>

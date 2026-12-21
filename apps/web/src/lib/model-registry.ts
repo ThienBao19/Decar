@@ -33,6 +33,8 @@ export interface StudioConfig {
   builder?: { rims?: string[]; livery?: string[] }
   // Driver's eye for the interior view, as fractions of the body; omitted keys use the defaults
   eye?: { back?: number; left?: number; height?: number }
+  // The cabin is too plain to show up close (untextured clay): hides the interior view
+  noInterior?: boolean
 }
 
 export interface ModelEntry {

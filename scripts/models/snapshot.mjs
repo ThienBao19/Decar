@@ -32,7 +32,9 @@ async function main() {
       await page.goto(`${BASE_URL}/studio/${id}?snapshot=1&view=${VIEWS[0]}`)
       // Poll on a timer: rAF-based polling stalls while the page renders heavily
       await page.waitForFunction(() => window.__studioReady === true, null, { timeout: 180_000, polling: 1000 })
-      for (const [index, view] of VIEWS.entries()) {
+      // studio.noInterior models have no driver's-seat view to review
+      const views = VIEWS.filter((v) => v !== 'interior' || !registry.models[id].studio.noInterior)
+      for (const [index, view] of views.entries()) {
         if (index > 0) await page.evaluate((next) => window.__studioShowView(next), view)
         const file = path.join(OUT_DIR, id, `${view}.png`)
         // The canvas fills the page and snapshot mode shows no UI, so its pixels are the screenshot

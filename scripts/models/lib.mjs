@@ -74,7 +74,7 @@ function validateCredit(credit, where, errors) {
 }
 
 function validateStudio(studio, where, errors) {
-  checkKeys(studio, ['lengthM', 'forward', 'materials', 'paint', 'lights', 'builder', 'eye'], where, errors)
+  checkKeys(studio, ['lengthM', 'forward', 'materials', 'paint', 'lights', 'builder', 'eye', 'noInterior'], where, errors)
   if (studio.eye) {
     checkKeys(studio.eye, ['back', 'left', 'height'], `${where}.eye`, errors)
     for (const [key, v] of Object.entries(studio.eye)) {
@@ -82,6 +82,7 @@ function validateStudio(studio, where, errors) {
     }
   }
   // Builder 2.0: which materials are the rims (not the tyres) and the livery decals
+  if (studio.noInterior !== undefined && studio.noInterior !== true) errors.push(`${where}.noInterior: set it to true or leave it out`)
   if (studio.builder) {
     checkKeys(studio.builder, ['rims', 'livery'], `${where}.builder`, errors)
     checkStringArray(studio.builder.rims ?? [], `${where}.builder.rims`, errors)
