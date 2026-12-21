@@ -28,6 +28,16 @@
       "textures": 9,
       "triangles": 206593
     },
+    "chevrolet-camaro-zl1": {
+      "arBytes": 1414348,
+      "arOutputHash": "7ba066fbeff89915935e2555e212a6220092a7af167505e852d9e8f85f963162",
+      "bytes": 1414168,
+      "configHash": "4bf76479d2f55d22d0fd77904df7bd6e57cf2b0e1201aa9f1987b1a0054830a2",
+      "outputHash": "2c9d57cd9739ca81d14bcb554e9ae3c3e3cf863d0b9f9d72085bfb4e9b0b1c38",
+      "sourceHash": "2acf9a151897a67d1fa9c6a095dd5d0ff8c914b7398a5ec6854037bdd8a0a5ea",
+      "textures": 11,
+      "triangles": 413367
+    },
     "chevrolet-corvette-c8": {
       "arBytes": 1754320,
       "arOutputHash": "8301ebfb68c5bc5634ec15ce77d5304132a57e357319a8b8f200a385e2804de8",
@@ -158,6 +168,16 @@
       "textures": 1,
       "triangles": 63329
     },
+    "honda-cr-v-rs": {
+      "arBytes": 689488,
+      "arOutputHash": "892de3bc7b4cb779b9376b69d0f4d0af33de019a0a01bf7c5459fa7df8b42ec3",
+      "bytes": 689304,
+      "configHash": "24b69635048e32b7d037b696a5f9de18fd98103fb363bc4c856964bae918fad4",
+      "outputHash": "aa2f0e5810511ea024377073e4cbd30ba3520b09e8e4ebd8819d135854d2ba46",
+      "sourceHash": "02729d4903243ed692ce6db2a04484e910592795546f46c4d73341b5431239a5",
+      "textures": 3,
+      "triangles": 108422
+    },
     "mazda-rx7-fd": {
       "arBytes": 1583344,
       "arOutputHash": "0aed0e814fcc58ba4b6baf2593ad1a0a078dfbd12107f2615860adbdb72725f3",
@@ -203,6 +223,16 @@
       "sourceHash": "d60c89e6df9d1b8c4f376a6315ce817a437be963e120f239c1b06912bbbd273c",
       "textures": 0,
       "triangles": 247356
+    },
+    "toyota-gr-corolla": {
+      "arBytes": 1747752,
+      "arOutputHash": "4af5772698b76f753373a89db59c96a45b1ecd98b82ef2a24cea407bb05cdeb6",
+      "bytes": 1747508,
+      "configHash": "27708e8d8537067a10f1f5c1519301541e749253e1ba41b741b10879a4fa60e9",
+      "outputHash": "73be329958d69849f009592ade0544edd4217d4e63ede7add8eebda1c62227ab",
+      "sourceHash": "e779aad74d3f59618e20d8fb458c1ee3ed45464a474a119d545e7bcc70f2c338",
+      "textures": 3,
+      "triangles": 482036
     }
   }
 }

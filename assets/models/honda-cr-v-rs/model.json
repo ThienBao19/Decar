@@ -1,0 +1,79 @@
+{
+  "id": "honda-cr-v-rs",
+  "title": "Honda CR-V (6th gen)",
+  "credit": {
+    "author": "palma123.jaat",
+    "license": "CC-BY-4.0",
+    "source": "https://sketchfab.com/3d-models/2025-honda-cr-v-15-vtec-turbo-cvt-91c6673859444597bf006a0ef8570005"
+  },
+  "match": [
+    "honda cr-v"
+  ],
+  "years": {
+    "from": 2023
+  },
+  "parts": {
+    "wheels": [
+      "tyre",
+      "blackrim",
+      "chromerim"
+    ],
+    "glass": [
+      "winshield"
+    ]
+  },
+  "studio": {
+    "lengthM": 4.694,
+    "forward": "+z",
+    "materials": {
+      "paintblue": {
+        "metalness": 0.1,
+        "roughness": 0.3,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.04
+      },
+      "glassclear": {
+        "roughness": 0.02,
+        "metalness": 0,
+        "opacity": 0.35
+      }
+    },
+    "paint": {
+      "materials": [
+        "paintblue"
+      ],
+      "presets": [
+        {
+          "name": "Canyon River Blue",
+          "hex": "#26436b"
+        },
+        {
+          "name": "Platinum White",
+          "hex": "#eeeeea"
+        },
+        {
+          "name": "Crystal Black",
+          "hex": "#0c0c0e"
+        },
+        {
+          "name": "Meteorite Gray",
+          "hex": "#55595e"
+        },
+        {
+          "name": "Radiant Red",
+          "hex": "#8e1720"
+        }
+      ]
+    },
+    "lights": {
+      "head": [
+        "=material"
+      ],
+      "tail": [
+        "redlamp"
+      ]
+    },
+    "noInterior": true
+  },
+  "notes": "Exterior only: the cabin is an empty shell, so studio.noInterior hides the driver's-seat view."
+}

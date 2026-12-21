@@ -1,0 +1,83 @@
+{
+  "id": "toyota-gr-corolla",
+  "title": "Toyota GR Corolla (2023+)",
+  "credit": {
+    "author": "srineshchethiya",
+    "license": "CC-BY-4.0",
+    "source": "https://sketchfab.com/3d-models/2023-toyota-gr-corolla-204283fa663d4ccea7f3bdfd1ba6680e"
+  },
+  "match": [
+    "toyota gr corolla"
+  ],
+  "years": {
+    "from": 2023
+  },
+  "parts": {
+    "wheels": [
+      "tyre",
+      "rim_detail",
+      "material_18"
+    ],
+    "brakes": [
+      "disk",
+      "calliper"
+    ],
+    "glass": [
+      "glass_2"
+    ]
+  },
+  "studio": {
+    "lengthM": 4.41,
+    "forward": "-x",
+    "materials": {
+      "paint": {
+        "metalness": 0.1,
+        "roughness": 0.3,
+        "clearcoat": 1,
+        "clearcoatRoughness": 0.04
+      }
+    },
+    "paint": {
+      "materials": [
+        "paint"
+      ],
+      "presets": [
+        {
+          "name": "Supersonic Red",
+          "hex": "#b5121b"
+        },
+        {
+          "name": "Ice Cap",
+          "hex": "#f0f0ee"
+        },
+        {
+          "name": "Black",
+          "hex": "#0b0b0d"
+        },
+        {
+          "name": "Heavy Metal",
+          "hex": "#55585c"
+        },
+        {
+          "name": "Blue Flame",
+          "hex": "#1d4ea6"
+        }
+      ]
+    },
+    "lights": {
+      "head": [
+        "=lights"
+      ],
+      "tail": [
+        "=tail",
+        "red_glass"
+      ]
+    },
+    "noInterior": true
+  },
+  "budgetException": {
+    "maxTriangles": 490000,
+    "reason": "482k as authored; simplifying to 250k crumples the reflections on the body panels."
+  },
+  "notes": "Exterior only: the cabin is plain untextured blocks, so studio.noInterior hides the driver's-seat view."
+}
