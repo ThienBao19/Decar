@@ -250,6 +250,30 @@ path to any design `.json` (what `pnpm car:new` passes).
 Its `match` is empty, so it never stands in for a catalogue vehicle; it is a builder body. Re-run the
 script, then `pnpm models:build`, after changing the design.
 
+### Grafting a Decar cabin into a CC-BY body
+
+A downloaded body with an empty cabin can take the generator's own seats, dash and steering wheel instead of
+hiding its interior view. Keep the untouched download as `upstream.glb` (Git LFS) and describe the graft in
+`graft.json` beside it:
+
+| Key | Meaning |
+|---|---|
+| `upstream` | the downloaded file, never edited |
+| `design`, `cabin` | which generator design and cabin to build: `suv-detail` (`cabin_detail.py`: upholstered seats, layered dash, drawn cluster and screen, three-spoke wheel, door cards) or car.py's plainer `suv`, `sedan`, `coupe` |
+| `headliner` | `suv-detail` only: `z`, `from`, `to`, `halfWidth` of a roof lining in the cabin's frame, kept below the roof and behind the windshield |
+| `forward` | the body's nose direction, as in `studio.forward` |
+| `remove` | name prefixes of stray objects to delete from the body |
+| `offset` | `forward` and `up` shift in metres from the body's centre on the ground; `lateralScale` narrows the cabin |
+
+```powershell
+& "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --background --python scripts/models/generator/graft_cabin.py -- assets/models/honda-cr-v-rs
+```
+
+It writes `source.glb`; then run `pnpm models:build` and check the `side` snapshot (nothing may poke through
+the hood or glass) and the `interior` one. Tune `studio.eye` if the camera sits too close to the wheel.
+CC-BY asks for changes to be indicated, so set `credit.changes` (shown on /credits). `honda-cr-v-rs` is
+the first model done this way.
+
 Classic builder bodies added on 2026-11-30 (CC-BY-4.0, license read from the Sketchfab page and from
 `asset.extras` inside each file):
 

@@ -68,7 +68,9 @@ function checkStringArray(value, where, errors) {
 
 function validateCredit(credit, where, errors) {
   if (!credit || typeof credit !== 'object') return errors.push(`${where}.credit: required`)
-  checkKeys(credit, ['author', 'license', 'source'], `${where}.credit`, errors)
+  checkKeys(credit, ['author', 'license', 'source', 'changes'], `${where}.credit`, errors)
+  // CC-BY asks for the changes to be indicated: what Decar added to or altered in the work
+  if (credit.changes !== undefined && (typeof credit.changes !== 'string' || !credit.changes)) errors.push(`${where}.credit.changes: a short description of what Decar changed`)
   if (!ALLOWED_LICENSES.has(credit.license)) errors.push(`${where}.credit.license: "${credit.license}" is not allowed (NC/ND and unknown licenses are rejected)`)
   if (!credit.author) errors.push(`${where}.credit.author: required`)
 }

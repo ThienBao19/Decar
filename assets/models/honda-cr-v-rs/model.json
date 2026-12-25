@@ -4,7 +4,8 @@
   "credit": {
     "author": "palma123.jaat",
     "license": "CC-BY-4.0",
-    "source": "https://sketchfab.com/3d-models/2025-honda-cr-v-15-vtec-turbo-cvt-91c6673859444597bf006a0ef8570005"
+    "source": "https://sketchfab.com/3d-models/2025-honda-cr-v-15-vtec-turbo-cvt-91c6673859444597bf006a0ef8570005",
+    "changes": "cabin interior (seats, dashboard, steering wheel) added by Decar"
   },
   "match": [
     "honda cr-v"
@@ -73,7 +74,9 @@
         "redlamp"
       ]
     },
-    "noInterior": true
+    "eye": {
+      "back": 0.085
+    }
   },
-  "notes": "Exterior only: the cabin is an empty shell, so studio.noInterior hides the driver's-seat view."
+  "notes": "The body is the original upload with five stray paint swatches removed from the cabin; the seats, dash and steering wheel are Decar's own, from the X1 generator, grafted by scripts/models/generator/graft_cabin.py using graft.json. Edit graft.json and rerun it, never source.glb by hand."
 }

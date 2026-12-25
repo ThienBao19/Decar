@@ -179,14 +179,14 @@
       "triangles": 63329
     },
     "honda-cr-v-rs": {
-      "arBytes": 689488,
-      "arOutputHash": "892de3bc7b4cb779b9376b69d0f4d0af33de019a0a01bf7c5459fa7df8b42ec3",
-      "bytes": 689304,
+      "arBytes": 811632,
+      "arOutputHash": "a276480feff9c3d7799ea905783bccdd6827ed659584df956cf8c31fda3a3e4f",
+      "bytes": 811444,
       "configHash": "24b69635048e32b7d037b696a5f9de18fd98103fb363bc4c856964bae918fad4",
-      "outputHash": "aa2f0e5810511ea024377073e4cbd30ba3520b09e8e4ebd8819d135854d2ba46",
-      "sourceHash": "02729d4903243ed692ce6db2a04484e910592795546f46c4d73341b5431239a5",
+      "outputHash": "3e3aa1f95e8da646adc3ce1be5886b6010427ae193d73c8f9790658f49b16eae",
+      "sourceHash": "9633251d5aa2a440e4498cb4527203489d6e85717c6f23cc475f17dca3ed9dd9",
       "textures": 3,
-      "triangles": 108422
+      "triangles": 147910
     },
     "mazda-rx7-fd": {
       "arBytes": 1583344,

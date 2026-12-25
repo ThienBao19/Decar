@@ -34,6 +34,7 @@ export default function CreditsPage() {
                 {credit.license}
               </a>
               {credit.license === 'CC-BY-4.0' && ' · optimized for the web (textures compressed)'}
+              {credit.changes && ` · ${credit.changes}`}
             </p>
           </li>
         ))}

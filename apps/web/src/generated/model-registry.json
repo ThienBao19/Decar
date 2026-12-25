@@ -1399,9 +1399,10 @@
       }
     },
     "honda-cr-v-rs": {
-      "arPath": "/models/honda-cr-v-rs.ar.glb?v=892de3bc7b4c",
+      "arPath": "/models/honda-cr-v-rs.ar.glb?v=a276480feff9",
       "credit": {
         "author": "palma123.jaat",
+        "changes": "cabin interior (seats, dashboard, steering wheel) added by Decar",
         "license": "CC-BY-4.0",
         "source": "https://sketchfab.com/3d-models/2025-honda-cr-v-15-vtec-turbo-cvt-91c6673859444597bf006a0ef8570005"
       },
@@ -1410,8 +1411,11 @@
         "honda cr-v"
       ],
       "original": false,
-      "path": "/models/honda-cr-v-rs.glb?v=aa2f0e581051",
+      "path": "/models/honda-cr-v-rs.glb?v=3e3aa1f95e8d",
       "studio": {
+        "eye": {
+          "back": 0.085
+        },
         "forward": "+z",
         "lengthM": 4.694,
         "lights": {
@@ -1435,7 +1439,6 @@
             "roughness": 0.3
           }
         },
-        "noInterior": true,
         "paint": {
           "materials": [
             "paintblue"

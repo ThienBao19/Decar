@@ -58,6 +58,11 @@ describe('model-registry', () => {
     expect(titles).toContain('BMW M4 Competition M Package (G82)')
   })
 
+  it('says what Decar changed in a model it modified', () => {
+    const crv = listCredits().find((c) => c.title === 'Honda CR-V (6th gen)')
+    expect(crv?.credit.changes).toMatch(/cabin/i)
+  })
+
   it('returns the automatic match when no admin assignment exists', () => {
     expect(resolveStudioModel({ make: 'BMW', model: 'M4', year: 2024 }, null)?.id).toBe('bmw-m4-g82')
     expect(resolveStudioModel({ make: 'BMW', model: 'M4', year: 2015 }, null)).toBeNull()

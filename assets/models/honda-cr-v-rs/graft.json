@@ -1,0 +1,24 @@
+{
+  "upstream": "upstream.glb",
+  "design": "x1",
+  "cabin": "suv-detail",
+  "forward": "+z",
+  "remove": [
+    "blackPaint",
+    "bluePaint",
+    "greyPaint",
+    "redPaint",
+    "whitePaint"
+  ],
+  "offset": {
+    "forward": -0.04,
+    "up": 0.12,
+    "lateralScale": 0.96
+  },
+  "headliner": {
+    "z": 1.47,
+    "from": -1.45,
+    "to": 0.1,
+    "halfWidth": 0.62
+  }
+}

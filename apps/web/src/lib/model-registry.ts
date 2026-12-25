@@ -6,6 +6,8 @@ export interface Credit {
   author: string | null
   license: string
   source: string | null
+  // What Decar changed beyond web optimization, shown on the credits page
+  changes?: string
 }
 
 export interface MaterialOverride {
