@@ -1,5 +1,5 @@
 # Grafts a Decar cabin into a third-party CC-BY body whose cabin is empty, so its interior view can be
-# shown: car.py's simple cabins, or cabin_detail.py's detailed SUV cabin ("suv-detail").
+# shown: car.py's simple cabins, or cabin_detail.py's detailed one ("detail", shaped by graft.json's layout).
 # Only our own geometry is added: the body stays as authored, apart from the stray objects graft.json removes.
 # blender --background --python scripts/models/generator/graft_cabin.py -- assets/models/<id>
 #   reads <id>/graft.json and <id>/upstream.glb (the untouched download), writes <id>/source.glb
@@ -29,43 +29,52 @@ CABINS = {
     'suv': car.cabin_suv,
     'coupe': car.cabin_coupe,
     'sedan': car.cabin_sedan,
-    'suv-detail': lambda: cabin_detail.cabin_suv_detail(G.get('headliner')),
+    'detail': lambda: cabin_detail.cabin(G.get('layout'), G.get('headliner')),
 }
 
 
-def body_origin():
-    """Plan centre of the imported body at ground level, in Blender coordinates."""
+def body_frame(nose):
+    """Plan centre of the imported body at ground level, in Blender coordinates, and its units per metre:
+    downloads come in any scale, while the cabin is built in metres; the manifest's lengthM is the truth."""
     pts = [o.matrix_world @ Vector(c) for o in bpy.data.objects if o.type == 'MESH' for c in o.bound_box]
-    lo = [min(p[i] for p in pts) for i in range(3)]
-    hi = [max(p[i] for p in pts) for i in range(3)]
-    return Vector(((lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]))
+    lo = Vector([min(p[i] for p in pts) for i in range(3)])
+    hi = Vector([max(p[i] for p in pts) for i in range(3)])
+    with open(os.path.join(FOLDER, 'model.json'), encoding='utf-8') as f:
+        length_m = json.load(f)['studio']['lengthM']
+    return Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z)), abs((hi - lo).dot(nose)) / length_m
 
 
-def remove_objects(prefixes):
-    for obj in [o for o in bpy.data.objects if any(o.name.startswith(p) for p in prefixes)]:
+def remove_objects(names):
+    """Each entry is a name prefix, or an exact name after '=' (as in a manifest's parts keys)."""
+    def hit(name, entry):
+        return name == entry[1:] if entry.startswith('=') else name.startswith(entry)
+    for obj in [o for o in bpy.data.objects if any(hit(o.name, e) for e in names)]:
         bpy.data.objects.remove(obj, do_unlink=True)
 
 
-def place_cabin(origin, offset):
-    """Builds car.py's cabin (x forward, y left, z up, origin at the car's centre on the ground) and moves it
-    into the body: turned to the body's nose, narrowed to its width, then shifted."""
-    nose = FORWARD[G['forward']]
+def place_cabin(nose, origin, units, offset):
+    """Builds a cabin in metres (x forward, y left, z up, origin at the car's centre on the ground) and moves
+    it into the body: narrowed to its width, scaled to its units, turned to its nose, then shifted."""
     before = set(bpy.data.objects)
     CABINS[G['cabin']]()
     # car.py sets location and rotation; matrix_world only follows after a view layer update
     bpy.context.view_layer.update()
     turn = Matrix.Rotation(math.atan2(nose.y, nose.x), 4, 'Z')
     narrow = Matrix.Diagonal((1, offset.get('lateralScale', 1), 1, 1))
-    shift = Matrix.Translation(origin + nose * offset['forward'] + Vector((0, 0, offset['up'])))
+    scale = Matrix.Scale(units, 4)
+    shift = Matrix.Translation(origin + (nose * offset['forward'] + Vector((0, 0, offset['up']))) * units)
     for obj in set(bpy.data.objects) - before:
         obj.name = 'decar_' + obj.name
-        obj.matrix_world = shift @ turn @ narrow @ obj.matrix_world
+        obj.matrix_world = shift @ turn @ scale @ narrow @ obj.matrix_world
 
 
 def main():
     bpy.ops.import_scene.gltf(filepath=os.path.join(FOLDER, G['upstream']))
+    nose = FORWARD[G['forward']]
+    origin, units = body_frame(nose)
     remove_objects(G.get('remove', []))
-    place_cabin(body_origin(), G['offset'])
+    place_cabin(nose, origin, units, G['offset'])
+    print(f'[graft] {units:.4f} body units per metre')
     out = os.path.join(FOLDER, 'source.glb')
     bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_apply=True, export_yup=True)
     print(f'[OK] {out}')

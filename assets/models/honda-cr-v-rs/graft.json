@@ -1,7 +1,7 @@
 {
   "upstream": "upstream.glb",
   "design": "x1",
-  "cabin": "suv-detail",
+  "cabin": "detail",
   "forward": "+z",
   "remove": [
     "blackPaint",

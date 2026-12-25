@@ -1,0 +1,21 @@
+{
+  "upstream": "upstream.glb",
+  "design": "x1",
+  "cabin": "detail",
+  "forward": "+z",
+  "remove": [
+    "=Object_18",
+    "=Object_20",
+    "=Object_22"
+  ],
+  "offset": {
+    "forward": 0,
+    "up": -0.08,
+    "lateralScale": 0.96
+  },
+  "layout": {
+    "seatDown": 0.03,
+    "cluster": false,
+    "rear": "bench"
+  }
+}

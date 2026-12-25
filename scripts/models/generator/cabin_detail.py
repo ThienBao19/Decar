@@ -85,15 +85,23 @@ def torus(bm, R, r_radial, r_axial, n_major=56, n_minor=12):
 
 
 # ---------------------------------------------------------------- seats
-def front_seats():
+def front_seats(bucket=False):
+    """Comfort seats with separate headrests on posts, or sports buckets: deeper bolsters and a headrest
+    moulded into the back."""
     def shells(bm):
         for y in (0.38, -0.38):
             car.box(bm, (-0.20, y, 0.44), (0.52, 0.50, 0.10))
             car.box(bm, (0.04, y, 0.47), (0.06, 0.48, 0.08))
             for s in (1, -1):
-                car.box(bm, (-0.20, y + s * 0.205, 0.515), (0.48, 0.09, 0.08))
-                tilted(bm, (-0.44, y, 0.50), (0.0, s * 0.21, 0.32), (0.15, 0.08, 0.58))
+                if bucket:
+                    car.box(bm, (-0.20, y + s * 0.21, 0.53), (0.48, 0.10, 0.12))
+                    tilted(bm, (-0.44, y, 0.50), (0.02, s * 0.215, 0.32), (0.18, 0.10, 0.64))
+                else:
+                    car.box(bm, (-0.20, y + s * 0.205, 0.515), (0.48, 0.09, 0.08))
+                    tilted(bm, (-0.44, y, 0.50), (0.0, s * 0.21, 0.32), (0.15, 0.08, 0.58))
             tilted(bm, (-0.44, y, 0.50), (-0.02, 0, 0.34), (0.10, 0.50, 0.72))
+            if bucket:
+                tilted(bm, (-0.44, y, 0.50), (-0.03, 0, 0.80), (0.10, 0.30, 0.26))
 
     def inserts(bm):
         for y in (0.38, -0.38):
@@ -115,7 +123,7 @@ def front_seats():
 
     def posts(bm):
         for y in (0.38, -0.38):
-            for s in (1, -1):
+            for s in (1, -1) if not bucket else ():
                 tilted(bm, (-0.44, y, 0.50), (-0.03, s * 0.07, 0.72), (0.012, 0.012, 0.10))
             car.box(bm, (-0.15, y + 0.27, 0.36), (0.50, 0.03, 0.08))
             car.box(bm, (-0.15, y - 0.27, 0.36), (0.50, 0.03, 0.08))
@@ -123,8 +131,36 @@ def front_seats():
     part('seat_shells', 'leather', shells, bevel=0.03, subdiv=1)
     part('seat_inserts', 'insert', inserts, bevel=0.012, subdiv=1)
     part('seat_stitches', 'stitch', stitches)
-    part('seat_headrests', 'leather', headrests, bevel=0.035, subdiv=1)
+    if not bucket:
+        part('seat_headrests', 'leather', headrests, bevel=0.035, subdiv=1)
     part('seat_posts', 'satin', posts, bevel=0.004)
+
+
+def rear_seats(style):
+    if style == 'bench':
+        rear_bench()
+    elif style == 'buckets':
+        rear_buckets()
+
+
+def rear_buckets():
+    """Two small rear seats for a 2+2 coupe, more reclined than a bench."""
+    lean = math.radians(-16)
+
+    def shells(bm):
+        for y in (0.34, -0.34):
+            car.box(bm, (-1.08, y, 0.42), (0.44, 0.42, 0.10))
+            tilted(bm, (-1.28, y, 0.47), (0, 0, 0.28), (0.10, 0.42, 0.58), lean)
+            for s in (1, -1):
+                tilted(bm, (-1.28, y, 0.47), (0.02, s * 0.19, 0.26), (0.14, 0.07, 0.50), lean)
+
+    def inserts(bm):
+        for y in (0.34, -0.34):
+            car.box(bm, (-1.06, y, 0.48), (0.38, 0.26, 0.03))
+            tilted(bm, (-1.28, y, 0.47), (0.055, 0, 0.28), (0.03, 0.26, 0.46), lean)
+
+    part('rear_seat_shells', 'leather', shells, bevel=0.03, subdiv=1)
+    part('rear_seat_inserts', 'insert', inserts, bevel=0.01, subdiv=1)
 
 
 def rear_bench():
@@ -145,11 +181,12 @@ def rear_bench():
 
 
 # ---------------------------------------------------------------- dashboard
-def dashboard():
+def dashboard(cluster=True):
     def pad(bm):
         car.box(bm, (0.76, 0, 0.955), (0.40, 1.64, 0.13))
         car.box(bm, (0.62, 0, 0.70), (0.20, 1.50, 0.28))
-        car.box(bm, (0.64, 0.38, 1.135), (0.12, 0.37, 0.025))
+        if cluster:
+            car.box(bm, (0.64, 0.38, 1.135), (0.12, 0.37, 0.025))
         tilted(bm, (0.42, 0.38, 0.86), (0, 0, 0), (0.24, 0.10, 0.10), math.radians(-22))
 
     def vent_strip(bm):
@@ -189,29 +226,37 @@ def dashboard():
     part('dash_gaps', 'piano', gaps)
 
 
-def screens():
+def screens(cluster=True):
+    """A centre screen, plus a driver's cluster behind the wheel when the cabin has one; without it the centre
+    screen grows wider, as in cars that show everything there."""
+    w = 0.34 if cluster else 0.42
+
     def frames(bm):
-        car.box(bm, (0.595, 0, 1.10), (0.022, 0.34, 0.20))
-        car.box(bm, (0.630, 0.38, 1.07), (0.016, 0.33, 0.11))
+        car.box(bm, (0.595, 0, 1.10), (0.022, w, 0.20))
+        if cluster:
+            car.box(bm, (0.630, 0.38, 1.07), (0.016, 0.33, 0.11))
 
     def faces(bm):
-        car.box(bm, (0.583, 0, 1.10), (0.004, 0.32, 0.18))
-        car.box(bm, (0.621, 0.38, 1.07), (0.004, 0.31, 0.095))
+        car.box(bm, (0.583, 0, 1.10), (0.004, w - 0.02, 0.18))
+        if cluster:
+            car.box(bm, (0.621, 0.38, 1.07), (0.004, 0.31, 0.095))
 
     def graphics(bm):
-        # Cluster: speed and power dials with a centre panel
-        for cy in (0.47, 0.29):
-            annulus(bm, 0.618, cy, 1.065, 0.032, 0.036, math.radians(-40), math.radians(220))
-        car.box(bm, (0.618, 0.38, 1.065), (0.002, 0.05, 0.006))
+        if cluster:
+            # Speed and power dials with a centre panel
+            for cy in (0.47, 0.29):
+                annulus(bm, 0.618, cy, 1.065, 0.032, 0.036, math.radians(-40), math.radians(220))
+            car.box(bm, (0.618, 0.38, 1.065), (0.002, 0.05, 0.006))
         # Centre screen: a status bar and a menu column
-        car.box(bm, (0.5785, 0, 1.183), (0.002, 0.30, 0.004))
+        car.box(bm, (0.5785, 0, 1.183), (0.002, w - 0.04, 0.004))
         for k in range(4):
-            car.box(bm, (0.5785, -0.12, 1.15 - 0.035 * k), (0.002, 0.05, 0.022))
+            car.box(bm, (0.5785, -w * 0.35, 1.15 - 0.035 * k), (0.002, 0.05, 0.022))
 
     def dim(bm):
-        for cy in (0.47, 0.29):
-            annulus(bm, 0.6185, cy, 1.065, 0.036, 0.040, math.radians(-40), math.radians(220))
-        car.box(bm, (0.5805, 0.04, 1.095), (0.002, 0.20, 0.14))
+        if cluster:
+            for cy in (0.47, 0.29):
+                annulus(bm, 0.6185, cy, 1.065, 0.036, 0.040, math.radians(-40), math.radians(220))
+        car.box(bm, (0.5805, w * 0.12, 1.095), (0.002, w * 0.6, 0.14))
 
     part('screen_frames', 'piano', frames, bevel=0.004)
     part('screen_faces', 'display', faces)
@@ -309,11 +354,28 @@ def floor_and_roof(headliner):
     part('cabin_visors', 'headliner', visors, bevel=0.008, subdiv=1)
 
 
-def cabin_suv_detail(headliner=None):
-    front_seats()
-    rear_bench()
-    dashboard()
-    screens()
+def shift(objects, dx=0.0, dz=0.0):
+    for obj in objects:
+        obj.location.x += dx
+        obj.location.z += dz
+
+
+def new_objects(build):
+    before = set(bpy.data.objects)
+    build()
+    return set(bpy.data.objects) - before
+
+
+def cabin(layout=None, headliner=None):
+    """layout (all optional): seatDown lowers the seats for low cars, bucket makes the fronts sports
+    buckets, rear is 'bench', 'buckets' or 'none', rearForward moves the rear seats, cluster False drops
+    the driver's display for a wider centre screen."""
+    lay = layout or {}
+    down = lay.get('seatDown', 0.0)
+    shift(new_objects(lambda: front_seats(lay.get('bucket', False))), dz=-down)
+    shift(new_objects(lambda: rear_seats(lay.get('rear', 'bench'))), dx=lay.get('rearForward', 0.0), dz=-down)
+    dashboard(lay.get('cluster', True))
+    screens(lay.get('cluster', True))
     steering_wheel()
     console()
     doors()
