@@ -87,6 +87,8 @@ def main():
     for box in G.get('cut', []):
         print(f'[graft] cut {body_lining.cut(frame, box)} faces')
     place_cabin(nose, origin, units, G['offset'])
+    if G.get('firewall'):
+        body_lining.firewall(frame, G['firewall'])
     if G.get('lining'):  # after the cabin, which hides part of the shell
         bpy.context.view_layer.update()
         with open(os.path.join(FOLDER, 'model.json'), encoding='utf-8') as f:

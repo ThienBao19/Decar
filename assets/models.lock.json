@@ -39,14 +39,14 @@
       "triangles": 111653
     },
     "chevrolet-camaro-zl1": {
-      "arBytes": 1566816,
-      "arOutputHash": "29cb1bccaf7c9a54645243994509c1ba76557c6071bd4ab66c63dc12f795a56c",
-      "bytes": 1566636,
+      "arBytes": 1567540,
+      "arOutputHash": "b6712042df963adffb38e84943b7ccdc2d264fc3208918a82e55651ed9367809",
+      "bytes": 1567364,
       "configHash": "2856e5ac54b933218e392ad9236ad3734f84ef71f94b3ed02a272c04ceef8772",
-      "outputHash": "6aa52ef15ea5de8e729b32a4a60558013ef64d4e58ab879745bc1707f347a421",
-      "sourceHash": "e8ab1ab2e965f0b784e78ae039c15ba6a7a2b2d5a6b141bc5f930d8294644693",
+      "outputHash": "74d00c6f7610ea756313d0993dc8e84eec2b66869558aa70859f98e9d2181fba",
+      "sourceHash": "b18971d13e33bcafd5cca4d5dcf3e56d541efd4314d08bfeb5ee3366bc4d5b5b",
       "textures": 10,
-      "triangles": 451173
+      "triangles": 451112
     },
     "chevrolet-corvette-c8": {
       "arBytes": 1754320,

@@ -11,6 +11,7 @@ INSET = 0.006  # metres between the body's surface and its lining
 VISIBLE_SLACK = 0.002  # metres; a hit this close to the sampled point is the point itself
 SAMPLE_STEP = 0.015  # metres between visibility samples on a face
 MAX_STEPS = 12
+FIREWALL_DEPTH = 0.01  # metres
 UPPER = car.material('cabin_lining_upper', (0.2, 0.195, 0.19), 0.0, 0.95)
 LOWER = car.material('cabin_lining_lower', (0.03, 0.03, 0.032), 0.0, 0.85)
 
@@ -54,6 +55,20 @@ def driver_eye(frame, studio):
     points = [to_cabin @ o.matrix_world @ Vector(c) for o in bpy.data.objects if o.type == 'MESH' for c in o.bound_box]
     length, width, height = (max(p[i] for p in points) - min(p[i] for p in points) for i in range(3))
     return Vector((-length * at['back'], width * at['left'], height * at['height']))
+
+
+def firewall(frame, spec):
+    """A dark bulkhead behind the dash: gaps around it would show the inside of the painted front fenders."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1)
+    for v in bm.verts:
+        end = int(v.co.z > 0)  # 0 at the bottom, 1 at the top: the body narrows upwards
+        v.co = Vector((spec['x'] + v.co.x * FIREWALL_DEPTH, 2 * v.co.y * spec['halfWidth'][end], spec['z'][end]))
+    mesh = bpy.data.meshes.new('decar_firewall')
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.materials.append(LOWER)
+    car.add_object('decar_firewall', mesh).matrix_world = frame
 
 
 def is_skipped(c, boxes):
