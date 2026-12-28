@@ -265,13 +265,19 @@ hiding its interior view. Keep the untouched download as `upstream.glb` (Git LFS
 | `forward` | the body's nose direction, as in `studio.forward` |
 | `remove` | objects to delete from the body (a plain cabin, stray parts): name prefixes, or `=name` for an exact name |
 | `offset` | `forward` and `up` shift in metres from the body's centre on the ground; `lateralScale` narrows the cabin. The cabin is built in metres and scaled to the body's units through `studio.lengthM` |
+| `cut` | optional boxes (`objects`, `x`, `y`, `z` ranges) whose faces are deleted: leftovers merged into an object that must stay |
+| `lining` | optional trim over the painted shell as seen from the driver's seat (`body_lining.py`), so pillars, roof and door tops do not show the body colour: `materials` (paint names in the download), `x` range (end it before the hood), `halfWidth`, `floor`, `belt` (light trim above, dark below), `skip` (boxes to leave painted, `y` as distance from the centre line: mirror housings, creases the trim would poke through) |
+
+`cut` and `lining` use the cabin's frame: metres, x forward, y left, z up, from the body's centre on the ground.
+The lining is fitted to `studio.eye`, so rerun the graft after changing that.
 
 ```powershell
 & "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --background --python scripts/models/generator/graft_cabin.py -- assets/models/honda-cr-v-rs
 ```
 
 It writes `source.glb`; then run `pnpm models:build` and check the `side` snapshot (nothing may poke through
-the hood or glass) and the `interior` one. Tune `studio.eye` if the camera sits too close to the wheel.
+the hood or glass) and the `interior` one, the latter also with a contrasting paint preset: a white body hides
+leaks. Keep `source.glb` under the model's triangle budget; above it the build simplifies and crumples the panels. Tune `studio.eye` if the camera sits too close to the wheel.
 CC-BY asks for changes to be indicated, so set `credit.changes` (shown on /credits). Done this way: `honda-cr-v-rs`, `tesla-model-3`
 (no cluster, no headliner under its glass roof), `toyota-gr-corolla` and `chevrolet-camaro-zl1` (bucket seats, 2+2).
 Measure the windshield and roof line first so the dash and headrests stay inside the glass.

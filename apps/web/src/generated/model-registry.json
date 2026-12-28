@@ -307,7 +307,7 @@
       }
     },
     "chevrolet-camaro-zl1": {
-      "arPath": "/models/chevrolet-camaro-zl1.ar.glb?v=972e0c331092",
+      "arPath": "/models/chevrolet-camaro-zl1.ar.glb?v=29cb1bccaf7c",
       "credit": {
         "author": "booth4684",
         "changes": "cabin interior (bucket seats, dashboard, screens, steering wheel, headliner) added by Decar in place of the low-poly placeholders",
@@ -319,7 +319,7 @@
         "chevrolet camaro zl1"
       ],
       "original": false,
-      "path": "/models/chevrolet-camaro-zl1.glb?v=6fff9b7c3d08",
+      "path": "/models/chevrolet-camaro-zl1.glb?v=6aa52ef15ea5",
       "studio": {
         "eye": {
           "back": 0.115,
@@ -1409,7 +1409,7 @@
       }
     },
     "honda-cr-v-rs": {
-      "arPath": "/models/honda-cr-v-rs.ar.glb?v=549e72351c7b",
+      "arPath": "/models/honda-cr-v-rs.ar.glb?v=3e87160f07f2",
       "credit": {
         "author": "palma123.jaat",
         "changes": "cabin interior (seats, dashboard, steering wheel) added by Decar",
@@ -1421,7 +1421,7 @@
         "honda cr-v"
       ],
       "original": false,
-      "path": "/models/honda-cr-v-rs.glb?v=263ead54a526",
+      "path": "/models/honda-cr-v-rs.glb?v=d56cbc2b6e09",
       "studio": {
         "eye": {
           "back": 0.085
@@ -1684,7 +1684,7 @@
       "years": null
     },
     "tesla-model-3": {
-      "arPath": "/models/tesla-model-3.ar.glb?v=57e71ce6fad7",
+      "arPath": "/models/tesla-model-3.ar.glb?v=acedfffd7a58",
       "credit": {
         "author": "wintrez",
         "changes": "cabin interior (seats, dashboard, centre screen, steering wheel) added by Decar in place of the plain one",
@@ -1696,7 +1696,7 @@
         "tesla model 3"
       ],
       "original": false,
-      "path": "/models/tesla-model-3.glb?v=e00d3dc3bce2",
+      "path": "/models/tesla-model-3.glb?v=19f83477ff95",
       "studio": {
         "eye": {
           "back": 0.08
@@ -1763,7 +1763,7 @@
       }
     },
     "toyota-gr-corolla": {
-      "arPath": "/models/toyota-gr-corolla.ar.glb?v=19925f89d87e",
+      "arPath": "/models/toyota-gr-corolla.ar.glb?v=adbae5e2715a",
       "credit": {
         "author": "srineshchethiya",
         "changes": "cabin interior (seats, dashboard, screens, steering wheel, headliner) added by Decar in place of the plain one",
@@ -1775,7 +1775,7 @@
         "toyota gr corolla"
       ],
       "original": false,
-      "path": "/models/toyota-gr-corolla.glb?v=96e4b11fc91c",
+      "path": "/models/toyota-gr-corolla.glb?v=9c29c809e112",
       "studio": {
         "eye": {
           "back": 0.08

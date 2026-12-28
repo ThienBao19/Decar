@@ -17,5 +17,25 @@
     "seatDown": 0.03,
     "cluster": false,
     "rear": "bench"
-  }
+  },
+  "cut": [
+    {
+      "objects": [
+        "Object_5",
+        "Object_9"
+      ],
+      "x": [
+        0.45,
+        0.95
+      ],
+      "y": [
+        -0.4,
+        0.4
+      ],
+      "z": [
+        0.6,
+        1.08
+      ]
+    }
+  ]
 }
