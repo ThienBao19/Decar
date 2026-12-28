@@ -22,6 +22,7 @@ sys.dont_write_bytecode = True  # no __pycache__ beside the generator
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 car = importlib.import_module('car')
 cabin_detail = importlib.import_module('cabin_detail')
+body_lining = importlib.import_module('body_lining')
 
 # glTF nose direction in Blender axes (the importer turns glTF +z into Blender -y)
 FORWARD = {'+z': Vector((0, -1, 0)), '-z': Vector((0, 1, 0)), '+x': Vector((1, 0, 0)), '-x': Vector((-1, 0, 0))}
@@ -68,12 +69,29 @@ def place_cabin(nose, origin, units, offset):
         obj.matrix_world = shift @ turn @ scale @ narrow @ obj.matrix_world
 
 
+def reserve_names():
+    """Our materials exist before the body is imported; a shared name such as 'glass' would make Blender
+    rename the body's to 'glass.001', which its manifest's keys no longer match."""
+    for mat in bpy.data.materials:
+        if not mat.name.startswith('cabin_'):
+            mat.name = 'decar_' + mat.name
+
+
 def main():
+    reserve_names()
     bpy.ops.import_scene.gltf(filepath=os.path.join(FOLDER, G['upstream']))
     nose = FORWARD[G['forward']]
     origin, units = body_frame(nose)
     remove_objects(G.get('remove', []))
+    frame = body_lining.body_matrix(nose, origin, units)
+    for box in G.get('cut', []):
+        print(f'[graft] cut {body_lining.cut(frame, box)} faces')
     place_cabin(nose, origin, units, G['offset'])
+    if G.get('lining'):  # after the cabin, which hides part of the shell
+        bpy.context.view_layer.update()
+        with open(os.path.join(FOLDER, 'model.json'), encoding='utf-8') as f:
+            eye = body_lining.driver_eye(frame, json.load(f)['studio'])
+        print(f"[graft] lining {body_lining.lining(frame, G['lining'], eye)} faces")
     print(f'[graft] {units:.4f} body units per metre')
     out = os.path.join(FOLDER, 'source.glb')
     bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_apply=True, export_yup=True)
