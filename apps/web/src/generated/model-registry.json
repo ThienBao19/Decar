@@ -307,7 +307,7 @@
       }
     },
     "chevrolet-camaro-zl1": {
-      "arPath": "/models/chevrolet-camaro-zl1.ar.glb?v=29cb1bccaf7c",
+      "arPath": "/models/chevrolet-camaro-zl1.ar.glb?v=b6712042df96",
       "credit": {
         "author": "booth4684",
         "changes": "cabin interior (bucket seats, dashboard, screens, steering wheel, headliner) added by Decar in place of the low-poly placeholders",
@@ -319,7 +319,7 @@
         "chevrolet camaro zl1"
       ],
       "original": false,
-      "path": "/models/chevrolet-camaro-zl1.glb?v=6aa52ef15ea5",
+      "path": "/models/chevrolet-camaro-zl1.glb?v=74d00c6f7610",
       "studio": {
         "eye": {
           "back": 0.115,

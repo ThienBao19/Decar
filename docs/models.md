@@ -267,8 +267,9 @@ hiding its interior view. Keep the untouched download as `upstream.glb` (Git LFS
 | `offset` | `forward` and `up` shift in metres from the body's centre on the ground; `lateralScale` narrows the cabin. The cabin is built in metres and scaled to the body's units through `studio.lengthM` |
 | `cut` | optional boxes (`objects`, `x`, `y`, `z` ranges) whose faces are deleted: leftovers merged into an object that must stay |
 | `lining` | optional trim over the painted shell as seen from the driver's seat (`body_lining.py`), so pillars, roof and door tops do not show the body colour: `materials` (paint names in the download), `x` range (end it before the hood), `halfWidth`, `floor`, `belt` (light trim above, dark below), `skip` (boxes to leave painted, `y` as distance from the centre line: mirror housings, creases the trim would poke through) |
+| `firewall` | optional dark bulkhead behind the dash (`x`, and `halfWidth` and `z` as [bottom, top]), where gaps around the dash show the painted fenders |
 
-`cut` and `lining` use the cabin's frame: metres, x forward, y left, z up, from the body's centre on the ground.
+`cut`, `lining` and `firewall` use the cabin's frame: metres, x forward, y left, z up, from the body's centre on the ground.
 The lining is fitted to `studio.eye`, so rerun the graft after changing that.
 
 ```powershell
