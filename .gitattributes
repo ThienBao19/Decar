@@ -1,3 +1,4 @@
 # 3D model sources are large binaries; keep them in Git LFS
 assets/models/*/source.* filter=lfs diff=lfs merge=lfs -text
 assets/environments/*/source.* filter=lfs diff=lfs merge=lfs -text
+assets/models/*/upstream.* filter=lfs diff=lfs merge=lfs -text

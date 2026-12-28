@@ -86,8 +86,12 @@ function checkParts(manifest, json, errors) {
   })
   checkGlassAndLights(manifest, byName, roots, mid, axes, errors)
   const wheelbase = Math.hypot(...[0, 1, 2].map((k) => centers[0][k] - centers[2][k]))
-  const pos = json.accessors[json.meshes[wheels[0].mesh].primitives[0].attributes.POSITION]
-  const diameter = Math.max(...pos.max.map((v, k) => v - pos.min[k]))
+  // The widest primitive is the tyre: primitive order is not stable (a Blender round trip reorders them)
+  const extents = json.meshes[wheels[0].mesh].primitives.map(({ attributes }) => {
+    const pos = json.accessors[attributes.POSITION]
+    return Math.max(...pos.max.map((v, k) => v - pos.min[k]))
+  })
+  const diameter = Math.max(...extents)
   const ratio = diameter / wheelbase
   if (ratio < WHEEL_TO_WHEELBASE[0] || ratio > WHEEL_TO_WHEELBASE[1]) {
     errors.push(`${id}: wheel diameter is ${ratio.toFixed(2)} x wheelbase, expected ${WHEEL_TO_WHEELBASE.join('..')}`)

@@ -4,7 +4,8 @@
   "credit": {
     "author": "booth4684",
     "license": "CC-BY-4.0",
-    "source": "https://sketchfab.com/3d-models/chevrolet-camaro-zl1-1le-958fedaf07134d0fa13ca52136c4644b"
+    "source": "https://sketchfab.com/3d-models/chevrolet-camaro-zl1-1le-958fedaf07134d0fa13ca52136c4644b",
+    "changes": "cabin interior (bucket seats, dashboard, screens, steering wheel, headliner) added by Decar in place of the low-poly placeholders"
   },
   "match": [
     "chevrolet camaro zl1"
@@ -13,7 +14,7 @@
     "from": 2019,
     "to": 2024
   },
-  "notes": "Exterior only: the model has no cabin, so studio.noInterior hides the driver's-seat view. The Camaro SS is the default Camaro model; this one matches only ZL1 names or an admin assignment.",
+  "notes": "The body is booth4684's; its low-poly placeholder seats, dash and wheel are replaced by Decar's own 2+2 cabin, grafted by scripts/models/generator/graft_cabin.py from graft.json.",
   "parts": {
     "wheels": [
       "tires",
@@ -30,13 +31,18 @@
   "studio": {
     "lengthM": 4.784,
     "forward": "+z",
-    "noInterior": true,
     "materials": {
       "paintjob": {
         "metalness": 0.1,
         "roughness": 0.3,
         "clearcoat": 1,
         "clearcoatRoughness": 0.04
+      },
+      "windows": {
+        "color": "#16191d",
+        "roughness": 0.03,
+        "metalness": 0,
+        "opacity": 0.45
       }
     },
     "paint": {
@@ -73,10 +79,14 @@
       "tail": [
         "glow_red"
       ]
+    },
+    "eye": {
+      "back": 0.115,
+      "height": 0.78
     }
   },
   "budgetException": {
-    "maxTriangles": 420000,
-    "reason": "413k as authored, most of it in the 1LE rims; simplifying facets the body panels."
+    "maxTriangles": 455000,
+    "reason": "413k as authored, most of it in the 1LE rims, plus ~30k for Decar's grafted cabin; simplifying facets the body panels."
   }
 }

@@ -39,14 +39,14 @@
       "triangles": 111653
     },
     "chevrolet-camaro-zl1": {
-      "arBytes": 1414348,
-      "arOutputHash": "7ba066fbeff89915935e2555e212a6220092a7af167505e852d9e8f85f963162",
-      "bytes": 1414168,
-      "configHash": "4bf76479d2f55d22d0fd77904df7bd6e57cf2b0e1201aa9f1987b1a0054830a2",
-      "outputHash": "2c9d57cd9739ca81d14bcb554e9ae3c3e3cf863d0b9f9d72085bfb4e9b0b1c38",
-      "sourceHash": "2acf9a151897a67d1fa9c6a095dd5d0ff8c914b7398a5ec6854037bdd8a0a5ea",
-      "textures": 11,
-      "triangles": 413367
+      "arBytes": 1552028,
+      "arOutputHash": "972e0c3310927b1ab42abd97cfec7df6081d39e19e390e8f0aafb64942871181",
+      "bytes": 1551852,
+      "configHash": "2856e5ac54b933218e392ad9236ad3734f84ef71f94b3ed02a272c04ceef8772",
+      "outputHash": "6fff9b7c3d088d8d115426e8667ab9faf9174fabaab428378bbe8e1bba8faaeb",
+      "sourceHash": "53a2b81e2359baf67631b52791ff627c3921237fe0fc3ad88b4faf00f7f58b48",
+      "textures": 10,
+      "triangles": 447066
     },
     "chevrolet-corvette-c8": {
       "arBytes": 1754320,
@@ -179,14 +179,14 @@
       "triangles": 63329
     },
     "honda-cr-v-rs": {
-      "arBytes": 689488,
-      "arOutputHash": "892de3bc7b4cb779b9376b69d0f4d0af33de019a0a01bf7c5459fa7df8b42ec3",
-      "bytes": 689304,
+      "arBytes": 812524,
+      "arOutputHash": "549e72351c7b4aee81fb957617f0001e8497a3904818708e9ef038acb5152106",
+      "bytes": 812340,
       "configHash": "24b69635048e32b7d037b696a5f9de18fd98103fb363bc4c856964bae918fad4",
-      "outputHash": "aa2f0e5810511ea024377073e4cbd30ba3520b09e8e4ebd8819d135854d2ba46",
-      "sourceHash": "02729d4903243ed692ce6db2a04484e910592795546f46c4d73341b5431239a5",
+      "outputHash": "263ead54a526806c196f412e707c8c575ee54bc51418dae4554577fb1958f7a1",
+      "sourceHash": "d6ad002110008a2708288e70bf6c1f96e47ff995ef4185a27abe8443b23a25c8",
       "textures": 3,
-      "triangles": 108422
+      "triangles": 147910
     },
     "mazda-rx7-fd": {
       "arBytes": 1583344,
@@ -225,24 +225,24 @@
       "triangles": 13524
     },
     "tesla-model-3": {
-      "arBytes": 678928,
-      "arOutputHash": "6396dbb286a30ae759dac1c285604309a049d9e489481c863723aee704e92078",
-      "bytes": 678752,
+      "arBytes": 677396,
+      "arOutputHash": "57e71ce6fad7c48a45c3066bc769985fbdd092f55014264a78ab04f5a9f396c9",
+      "bytes": 677212,
       "configHash": "75ec7decf929c7763f0288b732353b876815478ad6af49fc49cf268526096b73",
-      "outputHash": "48e91a2708a6c1cf1efcc22b4942b430fd2d5705e3f7c1f1535fcd9174fe247b",
-      "sourceHash": "d60c89e6df9d1b8c4f376a6315ce817a437be963e120f239c1b06912bbbd273c",
+      "outputHash": "e00d3dc3bce2784831dd81c8ef23efedbbc475d40201e073406dd6b1e7194016",
+      "sourceHash": "514149e34aeddb9729c0b95d3297be76e2c95cc7097cc6337f8195e26514fff3",
       "textures": 0,
-      "triangles": 247356
+      "triangles": 218585
     },
     "toyota-gr-corolla": {
-      "arBytes": 1747752,
-      "arOutputHash": "4af5772698b76f753373a89db59c96a45b1ecd98b82ef2a24cea407bb05cdeb6",
-      "bytes": 1747508,
-      "configHash": "27708e8d8537067a10f1f5c1519301541e749253e1ba41b741b10879a4fa60e9",
-      "outputHash": "73be329958d69849f009592ade0544edd4217d4e63ede7add8eebda1c62227ab",
-      "sourceHash": "e779aad74d3f59618e20d8fb458c1ee3ed45464a474a119d545e7bcc70f2c338",
+      "arBytes": 1928812,
+      "arOutputHash": "19925f89d87e415750bbdde7f28a3797cf620eaf06db4f2e276dafe5fb7f8347",
+      "bytes": 1928572,
+      "configHash": "ae35f32885e1da4035424db68779d0541667f46ebcf2caa89d80dd0da8ed9457",
+      "outputHash": "96e4b11fc91c504ab4b8f44c6b6eeb88291e44d9262a1e0de90436611d447afe",
+      "sourceHash": "934b3ef57c26df66ef3d71aef16b134eb4f166d376e4497cd9c1f91a2126b67c",
       "textures": 3,
-      "triangles": 482036
+      "triangles": 513469
     }
   }
 }

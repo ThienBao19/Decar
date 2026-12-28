@@ -307,9 +307,10 @@
       }
     },
     "chevrolet-camaro-zl1": {
-      "arPath": "/models/chevrolet-camaro-zl1.ar.glb?v=7ba066fbeff8",
+      "arPath": "/models/chevrolet-camaro-zl1.ar.glb?v=972e0c331092",
       "credit": {
         "author": "booth4684",
+        "changes": "cabin interior (bucket seats, dashboard, screens, steering wheel, headliner) added by Decar in place of the low-poly placeholders",
         "license": "CC-BY-4.0",
         "source": "https://sketchfab.com/3d-models/chevrolet-camaro-zl1-1le-958fedaf07134d0fa13ca52136c4644b"
       },
@@ -318,8 +319,12 @@
         "chevrolet camaro zl1"
       ],
       "original": false,
-      "path": "/models/chevrolet-camaro-zl1.glb?v=2c9d57cd9739",
+      "path": "/models/chevrolet-camaro-zl1.glb?v=6fff9b7c3d08",
       "studio": {
+        "eye": {
+          "back": 0.115,
+          "height": 0.78
+        },
         "forward": "+z",
         "lengthM": 4.784,
         "lights": {
@@ -336,9 +341,14 @@
             "clearcoatRoughness": 0.04,
             "metalness": 0.1,
             "roughness": 0.3
+          },
+          "windows": {
+            "color": "#16191d",
+            "metalness": 0,
+            "opacity": 0.45,
+            "roughness": 0.03
           }
         },
-        "noInterior": true,
         "paint": {
           "materials": [
             "paintjob"
@@ -1399,9 +1409,10 @@
       }
     },
     "honda-cr-v-rs": {
-      "arPath": "/models/honda-cr-v-rs.ar.glb?v=892de3bc7b4c",
+      "arPath": "/models/honda-cr-v-rs.ar.glb?v=549e72351c7b",
       "credit": {
         "author": "palma123.jaat",
+        "changes": "cabin interior (seats, dashboard, steering wheel) added by Decar",
         "license": "CC-BY-4.0",
         "source": "https://sketchfab.com/3d-models/2025-honda-cr-v-15-vtec-turbo-cvt-91c6673859444597bf006a0ef8570005"
       },
@@ -1410,8 +1421,11 @@
         "honda cr-v"
       ],
       "original": false,
-      "path": "/models/honda-cr-v-rs.glb?v=aa2f0e581051",
+      "path": "/models/honda-cr-v-rs.glb?v=263ead54a526",
       "studio": {
+        "eye": {
+          "back": 0.085
+        },
         "forward": "+z",
         "lengthM": 4.694,
         "lights": {
@@ -1435,7 +1449,6 @@
             "roughness": 0.3
           }
         },
-        "noInterior": true,
         "paint": {
           "materials": [
             "paintblue"
@@ -1671,9 +1684,10 @@
       "years": null
     },
     "tesla-model-3": {
-      "arPath": "/models/tesla-model-3.ar.glb?v=6396dbb286a3",
+      "arPath": "/models/tesla-model-3.ar.glb?v=57e71ce6fad7",
       "credit": {
         "author": "wintrez",
+        "changes": "cabin interior (seats, dashboard, centre screen, steering wheel) added by Decar in place of the plain one",
         "license": "CC-BY-4.0",
         "source": "https://sketchfab.com/3d-models/tesla-m3-model-3a602469d7874d1397efa67182198705"
       },
@@ -1682,8 +1696,11 @@
         "tesla model 3"
       ],
       "original": false,
-      "path": "/models/tesla-model-3.glb?v=48e91a2708a6",
+      "path": "/models/tesla-model-3.glb?v=e00d3dc3bce2",
       "studio": {
+        "eye": {
+          "back": 0.08
+        },
         "forward": "+z",
         "lengthM": 4.694,
         "lights": {
@@ -1711,7 +1728,6 @@
             "roughness": 0.2
           }
         },
-        "noInterior": true,
         "paint": {
           "materials": [
             "carpaint"
@@ -1747,9 +1763,10 @@
       }
     },
     "toyota-gr-corolla": {
-      "arPath": "/models/toyota-gr-corolla.ar.glb?v=4af5772698b7",
+      "arPath": "/models/toyota-gr-corolla.ar.glb?v=19925f89d87e",
       "credit": {
         "author": "srineshchethiya",
+        "changes": "cabin interior (seats, dashboard, screens, steering wheel, headliner) added by Decar in place of the plain one",
         "license": "CC-BY-4.0",
         "source": "https://sketchfab.com/3d-models/2023-toyota-gr-corolla-204283fa663d4ccea7f3bdfd1ba6680e"
       },
@@ -1758,8 +1775,11 @@
         "toyota gr corolla"
       ],
       "original": false,
-      "path": "/models/toyota-gr-corolla.glb?v=73be329958d6",
+      "path": "/models/toyota-gr-corolla.glb?v=96e4b11fc91c",
       "studio": {
+        "eye": {
+          "back": 0.08
+        },
         "forward": "-x",
         "lengthM": 4.41,
         "lights": {
@@ -1779,7 +1799,6 @@
             "roughness": 0.3
           }
         },
-        "noInterior": true,
         "paint": {
           "materials": [
             "paint"

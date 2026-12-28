@@ -1,0 +1,25 @@
+{
+  "upstream": "upstream.glb",
+  "design": "x1",
+  "cabin": "detail",
+  "forward": "-x",
+  "remove": [
+    "=Object_33",
+    "=Object_34"
+  ],
+  "offset": {
+    "forward": 0,
+    "up": -0.04,
+    "lateralScale": 0.96
+  },
+  "layout": {
+    "seatDown": 0.04,
+    "rear": "bench"
+  },
+  "headliner": {
+    "z": 1.43,
+    "from": -1.15,
+    "to": 0.15,
+    "halfWidth": 0.6
+  }
+}

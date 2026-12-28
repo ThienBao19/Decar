@@ -4,7 +4,8 @@
   "credit": {
     "author": "srineshchethiya",
     "license": "CC-BY-4.0",
-    "source": "https://sketchfab.com/3d-models/2023-toyota-gr-corolla-204283fa663d4ccea7f3bdfd1ba6680e"
+    "source": "https://sketchfab.com/3d-models/2023-toyota-gr-corolla-204283fa663d4ccea7f3bdfd1ba6680e",
+    "changes": "cabin interior (seats, dashboard, screens, steering wheel, headliner) added by Decar in place of the plain one"
   },
   "match": [
     "toyota gr corolla"
@@ -73,11 +74,13 @@
         "red_glass"
       ]
     },
-    "noInterior": true
+    "eye": {
+      "back": 0.08
+    }
   },
   "budgetException": {
-    "maxTriangles": 490000,
-    "reason": "482k as authored; simplifying to 250k crumples the reflections on the body panels."
+    "maxTriangles": 520000,
+    "reason": "482k as authored plus ~30k for Decar's grafted cabin; simplifying to 250k crumples the reflections on the body panels."
   },
-  "notes": "Exterior only: the cabin is plain untextured blocks, so studio.noInterior hides the driver's-seat view."
+  "notes": "The body is srineshchethiya's; its crude clay cabin is replaced by Decar's own (seats, dash, screens, wheel, headliner), grafted by scripts/models/generator/graft_cabin.py from graft.json."
 }

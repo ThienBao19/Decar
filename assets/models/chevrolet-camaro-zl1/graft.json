@@ -1,0 +1,30 @@
+{
+  "upstream": "upstream.glb",
+  "design": "x1",
+  "cabin": "detail",
+  "forward": "+z",
+  "remove": [
+    "console_grill",
+    "FrontDash_extras",
+    "pc_seats_extras",
+    "pc_swheel",
+    "swheel_shaft"
+  ],
+  "offset": {
+    "forward": -0.22,
+    "up": -0.1,
+    "lateralScale": 0.95
+  },
+  "layout": {
+    "seatDown": 0.1,
+    "bucket": true,
+    "rear": "buckets",
+    "rearForward": 0.22
+  },
+  "headliner": {
+    "z": 1.33,
+    "from": -0.88,
+    "to": 0.37,
+    "halfWidth": 0.58
+  }
+}

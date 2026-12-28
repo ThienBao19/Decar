@@ -939,4 +939,6 @@ def main():
     print(f'[OK] {out} objects={len(bpy.data.objects)} materials={len(bpy.data.materials)} tris~{tris}')
 
 
-main()
+# Blender runs a --python script as __main__; graft_cabin.py imports this file for its cabins
+if __name__ == '__main__':
+    main()

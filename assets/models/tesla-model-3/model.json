@@ -4,7 +4,8 @@
   "credit": {
     "author": "wintrez",
     "license": "CC-BY-4.0",
-    "source": "https://sketchfab.com/3d-models/tesla-m3-model-3a602469d7874d1397efa67182198705"
+    "source": "https://sketchfab.com/3d-models/tesla-m3-model-3a602469d7874d1397efa67182198705",
+    "changes": "cabin interior (seats, dashboard, centre screen, steering wheel) added by Decar in place of the plain one"
   },
   "match": [
     "tesla model 3"
@@ -81,7 +82,9 @@
         "redlight"
       ]
     },
-    "noInterior": true
+    "eye": {
+      "back": 0.08
+    }
   },
-  "notes": "Exterior only: the cabin is untextured clay, so studio.noInterior hides the driver's-seat view."
+  "notes": "The body is wintrez's; its plain glossy seats, grey cabin tub and wood strip are replaced by Decar's own cabin (no cluster, wide centre screen, no headliner under the glass roof), grafted by scripts/models/generator/graft_cabin.py from graft.json."
 }
