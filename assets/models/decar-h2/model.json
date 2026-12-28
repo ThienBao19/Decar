@@ -27,6 +27,9 @@
       ]
     },
     "forward": "+x",
+    "eye": {
+      "back": 0.1
+    },
     "lengthM": 4.25,
     "lights": {
       "head": [

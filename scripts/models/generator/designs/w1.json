@@ -209,7 +209,7 @@
   "haunch": 0.012,
   "front_dz": 0.0,
   "rear_dz": 0.0,
-  "cabin_dz": -0.04,
+  "cabin_dz": 0.035,
   "door_top": 0.935,
   "sill": 0.3,
   "b_split_x": 0.03,

@@ -2,6 +2,7 @@
 # blender --background --python scripts/models/generator/car.py -- <design> <out.glb>
 #   design: a name in designs/ (s1 sedan, x1 SUV, c1 coupe, w1 wagon, h1 hatchback, v1 van, p1 pickup)
 #   or a path to a design .json file
+import importlib
 import json
 import math
 import os
@@ -169,17 +170,12 @@ MAT = {
     'head_housing': material('lamp_housing', (0.02, 0.02, 0.025), 0.6, 0.25),
     'lens': material('lamp_lens', (0.9, 0.9, 0.92), 0.0, 0.02),
     'cell': material('grille_cell', (0.02, 0.02, 0.022), 0.6, 0.28),
-    # Interior red accent: not 'taillight', so the studio never treats it as a lamp
-    'accent': material('accent_red', (0.45, 0.02, 0.03), 0.0, 0.5),
     'tail': material('taillight', (0.45, 0.01, 0.015), 0.0, 0.12, emit=(0.6, 0.0, 0.0)),
     'grille': material('grille', (0.012, 0.012, 0.014), 0.2, 0.45),
     'chrome': material('chrome', (0.8, 0.8, 0.82), 1.0, 0.08),
     'gap': material('panel_gap', (0.005, 0.005, 0.006), 0.0, 0.95),
     'plate': material('plate', (0.85, 0.85, 0.82), 0.0, 0.5),
     'interior': material('interior', (0.045, 0.045, 0.048), 0.0, 0.8, double=True),
-    'seat': material('seat_leather', (0.035, 0.033, 0.032), 0.0, 0.6),
-    'dash': material('dashboard', (0.03, 0.03, 0.032), 0.0, 0.7),
-    'screen': material('screen', (0.01, 0.015, 0.03), 0.0, 0.1, emit=(0.05, 0.1, 0.2)),
 }
 
 
@@ -724,200 +720,6 @@ def wheel(x, side):
     caliper.rotation_euler = (0, -ang, 0)
 
 
-# ---------------------------------------------------------------- interior
-def interior(body):
-    before = set(bpy.data.objects)
-    # Inner trim: the opaque shell offset inward and flipped, so the cabin is not see-through
-    src = body.data
-    bm = bmesh.new()
-    bm.from_mesh(src)
-    skip = [i for i, m in enumerate(src.materials) if m and m.name in ('glass', 'wheel_liner')]
-    # Only the passenger cell needs lining; the nose and tail caps have no clean inward normal
-    x0, x1 = u_to_x(max(RG0 - 0.06, 0.06)), u_to_x(WS0 + 0.06)
-    if D.get('bed'):
-        x0 = max(x0, u_to_x(D['bed'][1]) + 0.05)
-    outside = [f for f in bm.faces if f.material_index in skip or not x0 < f.calc_center_median().x < x1]
-    bmesh.ops.delete(bm, geom=outside, context='FACES')
-    bm.normal_update()
-    for v in bm.verts:
-        v.co -= v.normal * 0.03
-    for f in bm.faces:
-        f.material_index = 0
-    bmesh.ops.reverse_faces(bm, faces=bm.faces)
-    trim = bpy.data.meshes.new('cabin_trim')
-    bm.to_mesh(trim)
-    bm.free()
-    trim.materials.clear()
-    use_materials(trim, ['interior'])
-    add_object('cabin_trim', trim)
-    {'suv': cabin_suv, 'coupe': cabin_coupe}.get(D['cabin'], cabin_sedan)()
-    for obj in set(bpy.data.objects) - before:
-        if obj.name != 'cabin_trim':
-            obj.location.z += CZ
-            obj.location.x += CABIN_DX
-
-
-def cabin_sedan():
-    seats_sedan()
-    cockpit_sedan()
-
-
-def seats_sedan():
-    bm = bmesh.new()
-    seat_x = -0.42
-    for y in (0.38, -0.38):
-        box(bm, (seat_x + 0.20, y, 0.42), (0.50, 0.50, 0.12))
-        box(bm, (seat_x - 0.02, y, 0.78), (0.12, 0.48, 0.66), rot=math.radians(-14))
-        box(bm, (seat_x - 0.08, y, 1.16), (0.10, 0.26, 0.20), rot=math.radians(-14))
-        for bolster in (0.22, -0.22):
-            box(bm, (seat_x + 0.02, y + bolster, 0.74), (0.16, 0.07, 0.52), rot=math.radians(-14))
-            box(bm, (seat_x + 0.20, y + bolster, 0.47), (0.46, 0.07, 0.08))
-    box(bm, (-1.10, 0, 0.42), (0.46, 1.42, 0.12))
-    box(bm, (-1.30, 0, 0.75), (0.12, 1.42, 0.56), rot=math.radians(-20))
-    mesh_from(bm, 'seats', 'seat', bevel=0.025)
-
-
-def cockpit_sedan():
-    bm = bmesh.new()
-    box(bm, (0.72, 0, 0.88), (0.46, 1.56, 0.20))
-    box(bm, (0.55, 0, 0.66), (0.20, 1.44, 0.30))
-    box(bm, (0.20, 0, 0.45), (0.80, 0.20, 0.14))
-    box(bm, (-0.2, 0, 0.27), (2.6, 1.6, 0.04))
-    mesh_from(bm, 'dash', 'dash', bevel=0.015)
-    bm = bmesh.new()
-    box(bm, (0.64, 0.0, 1.0), (0.02, 0.30, 0.14))
-    box(bm, (0.60, 0.38, 0.98), (0.02, 0.26, 0.10))
-    mesh_from(bm, 'screens', 'screen')
-    bm = bmesh.new()
-    box(bm, (0.60, 0.38, 1.04), (0.14, 0.32, 0.03), rot=math.radians(10))
-    for y in (-0.12, 0.12):
-        box(bm, (0.74, y, 0.95), (0.03, 0.16, 0.05))
-    box(bm, (0.55, 0, 0.72), (0.30, 0.24, 0.22))
-    for y in (0.86, -0.86):
-        box(bm, (-0.1, y, 0.68), (1.7, 0.05, 0.42))
-        box(bm, (-0.1, y * 0.97, 0.80), (1.2, 0.07, 0.05))
-    mesh_from(bm, 'dash_detail', 'dash', bevel=0.008)
-    bm = bmesh.new()
-    for y in (-0.12, 0.12):
-        for k in range(4):
-            box(bm, (0.756, y, 0.932 + 0.011 * k), (0.006, 0.14, 0.004))
-    for y, x in ((0.835, 0.15), (0.835, -0.85), (-0.835, 0.15), (-0.835, -0.85)):
-        box(bm, (x, y, 0.88), (0.10, 0.02, 0.025))
-    mesh_from(bm, 'trim_chrome', 'chrome', bevel=0.002)
-    bm = bmesh.new()
-    r = bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=0.022, radius2=0.018, depth=0.06)
-    bmesh.ops.translate(bm, vec=(0.42, 0, 0.86), verts=r['verts'])
-    for y, x in ((0.835, 0.30), (0.835, -0.70), (-0.835, 0.30), (-0.835, -0.70)):
-        r = bmesh.ops.create_cone(bm, cap_ends=True, segments=20, radius1=0.07, radius2=0.07, depth=0.01)
-        bmesh.ops.rotate(bm, verts=r['verts'], cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, 'X'))
-        bmesh.ops.translate(bm, vec=(x, y, 0.56), verts=r['verts'])
-    mesh_from(bm, 'speakers_selector', 'trim')
-    tube = [(0.185 + 0.016 * math.cos(2 * math.pi * k / 12), 0.016 * math.sin(2 * math.pi * k / 12)) for k in range(13)]
-    sw = add_object('steering', revolve('steering', tube, 48, 'dash'))
-    sw.location = (0.20, 0.38, 0.98)
-    sw.rotation_euler = (0, math.radians(-24), math.radians(90))
-
-
-def cabin_coupe():
-    seats_coupe()
-    cockpit_sedan()
-
-
-def seats_coupe():
-    """Bucket seats: tall bolsters, a more reclined back, an integrated headrest and a red centre stripe;
-    two small rear buckets (2+2)."""
-    bm = bmesh.new()
-    seat_x, lean = -0.42, math.radians(-16)
-    for y in (0.38, -0.38):
-        box(bm, (seat_x + 0.20, y, 0.40), (0.50, 0.46, 0.10))
-        box(bm, (seat_x - 0.03, y, 0.80), (0.10, 0.44, 0.70), rot=lean)
-        box(bm, (seat_x - 0.10, y, 1.20), (0.08, 0.28, 0.22), rot=lean)
-        for b in (0.22, -0.22):
-            box(bm, (seat_x + 0.20, y + b, 0.47), (0.46, 0.08, 0.13))
-            box(bm, (seat_x, y + b, 0.82), (0.16, 0.09, 0.62), rot=lean)
-    for y in (0.34, -0.34):
-        box(bm, (-1.08, y, 0.42), (0.42, 0.44, 0.10))
-        box(bm, (-1.28, y, 0.74), (0.10, 0.42, 0.56), rot=math.radians(-20))
-        for b in (0.20, -0.20):
-            box(bm, (-1.26, y + b, 0.74), (0.12, 0.07, 0.48), rot=math.radians(-20))
-    mesh_from(bm, 'seats', 'seat', bevel=0.022)
-    bm = bmesh.new()
-    for y in (0.38, -0.38):
-        box(bm, (seat_x + 0.025, y, 0.82), (0.012, 0.06, 0.56), rot=lean)
-    mesh_from(bm, 'seat_stripes', 'accent', bevel=0.003)
-
-
-def cabin_suv():
-    """Upright seats on a higher hip point, a 60/40 rear bench, a horizontal slab dash with a metal strip,
-    a floating centre screen, a bridge console with a gear dial, and a cargo bay with a cover."""
-    bm = bmesh.new()
-    seat_x = -0.40
-    for y in (0.38, -0.38):
-        box(bm, (seat_x + 0.20, y, 0.46), (0.50, 0.52, 0.13))
-        box(bm, (seat_x - 0.03, y, 0.84), (0.12, 0.50, 0.74), rot=math.radians(-8))
-        box(bm, (seat_x - 0.06, y, 1.26), (0.10, 0.30, 0.16), rot=math.radians(-8))
-        for bolster in (0.23, -0.23):
-            box(bm, (seat_x, y + bolster, 0.80), (0.16, 0.07, 0.56), rot=math.radians(-8))
-            box(bm, (seat_x + 0.20, y + bolster, 0.51), (0.46, 0.07, 0.08))
-    for y, width in ((-0.27, 0.86), (0.45, 0.50)):
-        box(bm, (-1.08, y, 0.45), (0.48, width - 0.02, 0.13))
-        box(bm, (-1.30, y, 0.80), (0.12, width - 0.02, 0.64), rot=math.radians(-12))
-    for y in (-0.50, 0.0, 0.50):
-        box(bm, (-1.36, y, 1.17), (0.09, 0.26, 0.15), rot=math.radians(-12))
-    mesh_from(bm, 'seats', 'seat', bevel=0.025)
-    bm = bmesh.new()
-    box(bm, (0.74, 0, 0.94), (0.40, 1.62, 0.16))
-    box(bm, (0.56, 0, 0.70), (0.22, 1.50, 0.32))
-    box(bm, (0.15, 0, 0.58), (0.70, 0.24, 0.10))
-    box(bm, (0.45, 0, 0.68), (0.10, 0.22, 0.24))
-    box(bm, (0.62, 0, 1.00), (0.04, 0.06, 0.08))
-    box(bm, (-0.2, 0, 0.27), (2.6, 1.6, 0.04))
-    for y in (0.86, -0.86):
-        box(bm, (-0.1, y, 0.70), (1.7, 0.05, 0.44))
-        box(bm, (-0.1, y * 0.97, 0.84), (1.2, 0.07, 0.05))
-    mesh_from(bm, 'dash', 'dash', bevel=0.015)
-    bm = bmesh.new()
-    box(bm, (0.538, 0, 0.88), (0.006, 1.58, 0.025))
-    for y, x in ((0.835, 0.15), (0.835, -0.85), (-0.835, 0.15), (-0.835, -0.85)):
-        box(bm, (x, y, 0.92), (0.10, 0.02, 0.025))
-    r = bmesh.ops.create_cone(bm, cap_ends=True, segments=24, radius1=0.035, radius2=0.032, depth=0.03)
-    bmesh.ops.translate(bm, vec=(0.22, 0, 0.645), verts=r['verts'])
-    mesh_from(bm, 'trim_chrome', 'chrome', bevel=0.002)
-    bm = bmesh.new()
-    box(bm, (0.60, 0.0, 1.08), (0.02, 0.36, 0.22), rot=math.radians(-10))
-    box(bm, (0.58, 0.38, 1.03), (0.02, 0.30, 0.11), rot=math.radians(-10))
-    mesh_from(bm, 'screens', 'screen')
-    bm = bmesh.new()
-    for y in (0.05, -0.05):
-        r = bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=0.035, radius2=0.035, depth=0.02)
-        bmesh.ops.translate(bm, vec=(0.02, y * 1.6, 0.635), verts=r['verts'])
-    for y, x in ((0.835, 0.30), (0.835, -0.70), (-0.835, 0.30), (-0.835, -0.70)):
-        r = bmesh.ops.create_cone(bm, cap_ends=True, segments=20, radius1=0.07, radius2=0.07, depth=0.01)
-        bmesh.ops.rotate(bm, verts=r['verts'], cent=(0, 0, 0), matrix=Matrix.Rotation(math.pi / 2, 3, 'X'))
-        bmesh.ops.translate(bm, vec=(x, y, 0.60), verts=r['verts'])
-    mesh_from(bm, 'cupholders_speakers', 'gap')
-    # Cargo bay: a carpeted floor and a cover behind the rear seats (a pickup has its bed instead)
-    if D.get('cargo', True):
-        bm = bmesh.new()
-        box(bm, (-1.80, 0, 0.40), (0.70, 1.40, 0.03))
-        mesh_from(bm, 'cargo_floor', 'interior')
-        bm = bmesh.new()
-        box(bm, (-1.82, 0, 0.88), (0.66, 1.36, 0.012))
-        mesh_from(bm, 'cargo_cover', 'trim')
-    # Steering wheel with a hub and three spokes
-    tube = [(0.185 + 0.016 * math.cos(2 * math.pi * k / 12), 0.016 * math.sin(2 * math.pi * k / 12)) for k in range(13)]
-    sw = add_object('steering', revolve('steering', tube, 48, 'dash'))
-    sw.location = (0.20, 0.38, 1.00)
-    sw.rotation_euler = (0, math.radians(-20), math.radians(90))
-    # Hub and spokes built straight in the wheel's plane (normal along x): two across, one down
-    bm = bmesh.new()
-    box(bm, (0, 0, 0), (0.05, 0.09, 0.09))
-    for centre, size in (((0, 0.10, 0), (0.02, 0.12, 0.03)), ((0, -0.10, 0), (0.02, 0.12, 0.03)), ((0, 0, -0.10), (0.02, 0.03, 0.12))):
-        box(bm, centre, size)
-    hub = mesh_from(bm, 'steering_hub', 'dash', bevel=0.008)
-    hub.location = (0.20, 0.38, 1.00)
-
-
 # ---------------------------------------------------------------- main
 def main():
     out = OUT
@@ -933,12 +735,16 @@ def main():
     for x in AXLES:
         for side in (1, -1):
             wheel(x, side)
-    interior(body)
+    # The cabin modules build on this one, which runs as __main__ here
+    sys.dont_write_bytecode = True  # no __pycache__ beside the generator
+    sys.modules.setdefault('car', sys.modules[__name__])
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    importlib.import_module('original_cabin').interior(body)
     bpy.ops.export_scene.gltf(filepath=out, export_format='GLB', export_apply=True, export_yup=True)
     tris = sum(len(p.vertices) - 2 for o in bpy.data.objects if o.type == 'MESH' for p in o.data.polygons)
     print(f'[OK] {out} objects={len(bpy.data.objects)} materials={len(bpy.data.materials)} tris~{tris}')
 
 
-# Blender runs a --python script as __main__; graft_cabin.py imports this file for its cabins
+# Blender runs a --python script as __main__; cabin_detail.py and graft_cabin.py import this file's helpers
 if __name__ == '__main__':
     main()

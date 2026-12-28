@@ -13,9 +13,10 @@
   "generatedBy": "scripts/models/build.mjs — edit assets/*/ manifests, then run pnpm models:build",
   "models": {
     "bmw-m3-e30": {
-      "arPath": "/models/bmw-m3-e30.ar.glb?v=e0b5712f7b2a",
+      "arPath": "/models/bmw-m3-e30.ar.glb?v=6da963f9999d",
       "credit": {
         "author": "Martin Trafas (TinoD2)",
+        "changes": "cabin interior (seats, dashboard, dials, steering wheel) added by Decar in place of the plain one",
         "license": "CC-BY-4.0",
         "source": "https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422"
       },
@@ -24,12 +25,15 @@
         "bmw m3"
       ],
       "original": false,
-      "path": "/models/bmw-m3-e30.glb?v=3fd9565ea3a9",
+      "path": "/models/bmw-m3-e30.glb?v=12e042741ad3",
       "studio": {
         "builder": {
           "rims": [
             "e30_m3_rim"
           ]
+        },
+        "eye": {
+          "back": 0.1
         },
         "forward": "+z",
         "lengthM": 4.345,
@@ -478,7 +482,7 @@
       }
     },
     "decar-c1": {
-      "arPath": "/models/decar-c1.ar.glb?v=62cda8f4b57a",
+      "arPath": "/models/decar-c1.ar.glb?v=0c061a73c1c2",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -487,7 +491,7 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-c1.glb?v=d016d651bb9b",
+      "path": "/models/decar-c1.glb?v=b15821d244f3",
       "studio": {
         "builder": {
           "rims": [
@@ -556,7 +560,7 @@
       }
     },
     "decar-h1": {
-      "arPath": "/models/decar-h1.ar.glb?v=ce63a279f152",
+      "arPath": "/models/decar-h1.ar.glb?v=5e673a1a4fe0",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -565,12 +569,15 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-h1.glb?v=27abf11aed6a",
+      "path": "/models/decar-h1.glb?v=350b85f02b6f",
       "studio": {
         "builder": {
           "rims": [
             "rim"
           ]
+        },
+        "eye": {
+          "back": 0.1
         },
         "forward": "+x",
         "lengthM": 4.3,
@@ -634,7 +641,7 @@
       }
     },
     "decar-h2": {
-      "arPath": "/models/decar-h2.ar.glb?v=9c5961c75fdc",
+      "arPath": "/models/decar-h2.ar.glb?v=5087744cc86f",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -643,12 +650,15 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-h2.glb?v=e629bb4f7c62",
+      "path": "/models/decar-h2.glb?v=24074ac91909",
       "studio": {
         "builder": {
           "rims": [
             "rim"
           ]
+        },
+        "eye": {
+          "back": 0.1
         },
         "forward": "+x",
         "lengthM": 4.25,
@@ -704,7 +714,7 @@
       }
     },
     "decar-p1": {
-      "arPath": "/models/decar-p1.ar.glb?v=d3a59b56432f",
+      "arPath": "/models/decar-p1.ar.glb?v=c7740271c392",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -713,7 +723,7 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-p1.glb?v=aa46367e3c6f",
+      "path": "/models/decar-p1.glb?v=3cd9d2007a52",
       "studio": {
         "builder": {
           "rims": [
@@ -786,7 +796,7 @@
       }
     },
     "decar-s1": {
-      "arPath": "/models/decar-s1.ar.glb?v=ec6508e8da7e",
+      "arPath": "/models/decar-s1.ar.glb?v=2789afb10ef7",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -795,7 +805,7 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-s1.glb?v=7372a0773865",
+      "path": "/models/decar-s1.glb?v=14f664fcf517",
       "studio": {
         "builder": {
           "rims": [
@@ -860,7 +870,7 @@
       }
     },
     "decar-s2": {
-      "arPath": "/models/decar-s2.ar.glb?v=9b75eb0060ad",
+      "arPath": "/models/decar-s2.ar.glb?v=c9a721ff8123",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -869,7 +879,7 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-s2.glb?v=3620938f38cb",
+      "path": "/models/decar-s2.glb?v=c7b562f27adb",
       "studio": {
         "builder": {
           "rims": [
@@ -934,7 +944,7 @@
       }
     },
     "decar-v1": {
-      "arPath": "/models/decar-v1.ar.glb?v=b065ce069525",
+      "arPath": "/models/decar-v1.ar.glb?v=4ee8f5f1515d",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -943,7 +953,7 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-v1.glb?v=8b3f3af8ab72",
+      "path": "/models/decar-v1.glb?v=d022f21b2b42",
       "studio": {
         "builder": {
           "rims": [
@@ -1016,7 +1026,7 @@
       }
     },
     "decar-w1": {
-      "arPath": "/models/decar-w1.ar.glb?v=9694aa5c139c",
+      "arPath": "/models/decar-w1.ar.glb?v=92cffe136bf0",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -1025,7 +1035,7 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-w1.glb?v=256f22b4a873",
+      "path": "/models/decar-w1.glb?v=a360f95110e0",
       "studio": {
         "builder": {
           "rims": [
@@ -1094,7 +1104,7 @@
       }
     },
     "decar-x1": {
-      "arPath": "/models/decar-x1.ar.glb?v=127615c74ed4",
+      "arPath": "/models/decar-x1.ar.glb?v=63f15002ece5",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -1103,7 +1113,7 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-x1.glb?v=8515b5fd695b",
+      "path": "/models/decar-x1.glb?v=e8ecea9a0b0c",
       "studio": {
         "builder": {
           "rims": [
@@ -1172,7 +1182,7 @@
       }
     },
     "decar-x2": {
-      "arPath": "/models/decar-x2.ar.glb?v=090642161e96",
+      "arPath": "/models/decar-x2.ar.glb?v=a2341f0571f9",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -1181,7 +1191,7 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-x2.glb?v=80be0823536e",
+      "path": "/models/decar-x2.glb?v=dff8ddc27caa",
       "studio": {
         "builder": {
           "rims": [
@@ -1246,7 +1256,7 @@
       }
     },
     "decar-x3": {
-      "arPath": "/models/decar-x3.ar.glb?v=652ddaffab96",
+      "arPath": "/models/decar-x3.ar.glb?v=296e536d0ee1",
       "credit": {
         "author": "Decar (procedural generator)",
         "license": "Proprietary",
@@ -1255,7 +1265,7 @@
       "hasBrakes": true,
       "match": [],
       "original": true,
-      "path": "/models/decar-x3.glb?v=1ab479ce9cc3",
+      "path": "/models/decar-x3.glb?v=19241e310a8c",
       "studio": {
         "builder": {
           "rims": [
@@ -1320,9 +1330,10 @@
       }
     },
     "honda-civic-fe": {
-      "arPath": "/models/honda-civic-fe.ar.glb?v=d79c209a081f",
+      "arPath": "/models/honda-civic-fe.ar.glb?v=3999e2420700",
       "credit": {
         "author": "Ricy (ngon_3d)",
+        "changes": "cabin interior (seats, dashboard, screens, steering wheel) added by Decar in place of the plain one",
         "license": "CC-BY-4.0",
         "source": "https://sketchfab.com/3d-models/honda-civic-2022-free-download-d5ca29a5d2f341b691118ffb5560b19b"
       },
@@ -1331,12 +1342,15 @@
         "honda civic"
       ],
       "original": false,
-      "path": "/models/honda-civic-fe.glb?v=5edf9c3c81c3",
+      "path": "/models/honda-civic-fe.glb?v=2b24628e2c39",
       "studio": {
         "builder": {
           "rims": [
             "carpaint_simple_onyx"
           ]
+        },
+        "eye": {
+          "back": 0.115
         },
         "forward": "+z",
         "lengthM": 4.674,
@@ -1409,7 +1423,7 @@
       }
     },
     "honda-cr-v-rs": {
-      "arPath": "/models/honda-cr-v-rs.ar.glb?v=3e87160f07f2",
+      "arPath": "/models/honda-cr-v-rs.ar.glb?v=04fd7b28efab",
       "credit": {
         "author": "palma123.jaat",
         "changes": "cabin interior (seats, dashboard, steering wheel) added by Decar",
@@ -1421,7 +1435,7 @@
         "honda cr-v"
       ],
       "original": false,
-      "path": "/models/honda-cr-v-rs.glb?v=d56cbc2b6e09",
+      "path": "/models/honda-cr-v-rs.glb?v=7664b0275a03",
       "studio": {
         "eye": {
           "back": 0.085
@@ -1483,9 +1497,10 @@
       }
     },
     "mazda-rx7-fd": {
-      "arPath": "/models/mazda-rx7-fd.ar.glb?v=0aed0e814fcc",
+      "arPath": "/models/mazda-rx7-fd.ar.glb?v=f66c8100a3f8",
       "credit": {
         "author": "wallon (realwallon)",
+        "changes": "right-hand-drive cabin interior (seats, dashboard, dials, steering wheel) added by Decar in place of the plain one",
         "license": "CC-BY-4.0",
         "source": "https://sketchfab.com/3d-models/mazda-rx-7-45cb02e634ed477a9a04bb19813443f2"
       },
@@ -1495,8 +1510,12 @@
         "mazda rx7"
       ],
       "original": false,
-      "path": "/models/mazda-rx7-fd.glb?v=fe4460c6606c",
+      "path": "/models/mazda-rx7-fd.glb?v=2c24692b9793",
       "studio": {
+        "eye": {
+          "back": 0.135,
+          "left": -0.2
+        },
         "forward": "+z",
         "lengthM": 4.295,
         "lights": {
@@ -1564,9 +1583,10 @@
       }
     },
     "nissan-skyline-c110": {
-      "arPath": "/models/nissan-skyline-c110.ar.glb?v=7ad7c555f1fa",
+      "arPath": "/models/nissan-skyline-c110.ar.glb?v=296488b651ba",
       "credit": {
         "author": "Martin Trafas (TinoD2)",
+        "changes": "right-hand-drive cabin interior (seats, dashboard, dials, steering wheel) added by Decar; ground shadow removed",
         "license": "CC-BY-4.0",
         "source": "https://sketchfab.com/3d-models/nissan-skyline-gt-r-c110-kenmeri-73-1a950b81ee274a0eb8014bd84ba047f5"
       },
@@ -1576,12 +1596,16 @@
         "nissan skyline"
       ],
       "original": false,
-      "path": "/models/nissan-skyline-c110.glb?v=f84573076c48",
+      "path": "/models/nissan-skyline-c110.glb?v=6ce893c87b19",
       "studio": {
         "builder": {
           "rims": [
             "primary_color"
           ]
+        },
+        "eye": {
+          "back": 0.135,
+          "left": -0.2
         },
         "forward": "-z",
         "lengthM": 4.46,
@@ -1763,7 +1787,7 @@
       }
     },
     "toyota-gr-corolla": {
-      "arPath": "/models/toyota-gr-corolla.ar.glb?v=adbae5e2715a",
+      "arPath": "/models/toyota-gr-corolla.ar.glb?v=21aac3a95e2c",
       "credit": {
         "author": "srineshchethiya",
         "changes": "cabin interior (seats, dashboard, screens, steering wheel, headliner) added by Decar in place of the plain one",
@@ -1775,7 +1799,7 @@
         "toyota gr corolla"
       ],
       "original": false,
-      "path": "/models/toyota-gr-corolla.glb?v=9c29c809e112",
+      "path": "/models/toyota-gr-corolla.glb?v=b43a297f4152",
       "studio": {
         "eye": {
           "back": 0.08

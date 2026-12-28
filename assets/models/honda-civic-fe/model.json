@@ -4,7 +4,8 @@
   "credit": {
     "author": "Ricy (ngon_3d)",
     "license": "CC-BY-4.0",
-    "source": "https://sketchfab.com/3d-models/honda-civic-2022-free-download-d5ca29a5d2f341b691118ffb5560b19b"
+    "source": "https://sketchfab.com/3d-models/honda-civic-2022-free-download-d5ca29a5d2f341b691118ffb5560b19b",
+    "changes": "cabin interior (seats, dashboard, screens, steering wheel) added by Decar in place of the plain one"
   },
   "match": [
     "honda civic"
@@ -26,6 +27,9 @@
   "studio": {
     "lengthM": 4.674,
     "forward": "+z",
+    "eye": {
+      "back": 0.115
+    },
     "materials": {
       "carpaint_flakes": {
         "metalness": 0.1,

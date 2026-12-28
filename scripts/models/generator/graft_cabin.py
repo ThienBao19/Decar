@@ -1,5 +1,5 @@
 # Grafts a Decar cabin into a third-party CC-BY body whose cabin is empty, so its interior view can be
-# shown: car.py's simple cabins, or cabin_detail.py's detailed one ("detail", shaped by graft.json's layout).
+# shown: cabin_detail.py's ("detail"), shaped by graft.json's layout.
 # Only our own geometry is added: the body stays as authored, apart from the stray objects graft.json removes.
 # blender --background --python scripts/models/generator/graft_cabin.py -- assets/models/<id>
 #   reads <id>/graft.json and <id>/upstream.glb (the untouched download), writes <id>/source.glb
@@ -27,10 +27,7 @@ body_lining = importlib.import_module('body_lining')
 # glTF nose direction in Blender axes (the importer turns glTF +z into Blender -y)
 FORWARD = {'+z': Vector((0, -1, 0)), '-z': Vector((0, 1, 0)), '+x': Vector((1, 0, 0)), '-x': Vector((-1, 0, 0))}
 CABINS = {
-    'suv': car.cabin_suv,
-    'coupe': car.cabin_coupe,
-    'sedan': car.cabin_sedan,
-    'detail': lambda: cabin_detail.cabin(G.get('layout'), G.get('headliner')),
+    'detail': lambda: cabin_detail.cabin(G.get('layout'), G.get('headliner'), G['offset'].get('lateralScale', 1)),
 }
 
 
@@ -53,6 +50,14 @@ def remove_objects(names):
         bpy.data.objects.remove(obj, do_unlink=True)
 
 
+def mirror_cabin(objects):
+    """Right-hand drive: the cabin mirrored in its own meshes, as a negative scale would turn them inside out."""
+    for obj in objects:
+        obj.data.transform(Matrix.Diagonal((1, -1, 1, 1)) @ obj.matrix_world)
+        obj.data.flip_normals()
+        obj.matrix_world = Matrix.Identity(4)
+
+
 def place_cabin(nose, origin, units, offset):
     """Builds a cabin in metres (x forward, y left, z up, origin at the car's centre on the ground) and moves
     it into the body: narrowed to its width, scaled to its units, turned to its nose, then shifted."""
@@ -60,6 +65,8 @@ def place_cabin(nose, origin, units, offset):
     CABINS[G['cabin']]()
     # car.py sets location and rotation; matrix_world only follows after a view layer update
     bpy.context.view_layer.update()
+    if G.get('rightHandDrive'):
+        mirror_cabin(set(bpy.data.objects) - before)
     turn = Matrix.Rotation(math.atan2(nose.y, nose.x), 4, 'Z')
     narrow = Matrix.Diagonal((1, offset.get('lateralScale', 1), 1, 1))
     scale = Matrix.Scale(units, 4)
@@ -81,8 +88,8 @@ def main():
     reserve_names()
     bpy.ops.import_scene.gltf(filepath=os.path.join(FOLDER, G['upstream']))
     nose = FORWARD[G['forward']]
+    remove_objects(G.get('remove', []))  # first: a shadow plane would count as part of the body
     origin, units = body_frame(nose)
-    remove_objects(G.get('remove', []))
     frame = body_lining.body_matrix(nose, origin, units)
     for box in G.get('cut', []):
         print(f'[graft] cut {body_lining.cut(frame, box)} faces')

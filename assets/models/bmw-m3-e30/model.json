@@ -4,7 +4,8 @@
   "credit": {
     "author": "Martin Trafas (TinoD2)",
     "license": "CC-BY-4.0",
-    "source": "https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422"
+    "source": "https://sketchfab.com/3d-models/free-bmw-m3-e30-ac3c7013434e403e8faff87948caf422",
+    "changes": "cabin interior (seats, dashboard, dials, steering wheel) added by Decar in place of the plain one"
   },
   "match": [
     "bmw m3"
@@ -30,6 +31,9 @@
   "studio": {
     "lengthM": 4.345,
     "forward": "+z",
+    "eye": {
+      "back": 0.1
+    },
     "materials": {
       "e30_m3_paint": {
         "metalness": 0.1,

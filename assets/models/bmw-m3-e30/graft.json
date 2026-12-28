@@ -1,0 +1,115 @@
+{
+  "upstream": "upstream.glb",
+  "design": "x1",
+  "cabin": "detail",
+  "forward": "+z",
+  "offset": {
+    "forward": -0.14,
+    "up": -0.08,
+    "lateralScale": 0.8
+  },
+  "layout": {
+    "classic": true,
+    "bucket": true,
+    "seatHeight": 0.88,
+    "seatDown": 0.02,
+    "rear": "buckets",
+    "rearForward": 0.12,
+    "cargo": false
+  },
+  "cut": [
+    {
+      "objects": [
+        "Object_5",
+        "Object_8"
+      ],
+      "x": [
+        -1.6,
+        0.3
+      ],
+      "y": [
+        -0.64,
+        0.64
+      ],
+      "z": [
+        0.2,
+        1.15
+      ]
+    },
+    {
+      "objects": [
+        "Object_5",
+        "Object_8"
+      ],
+      "x": [
+        0.2,
+        0.85
+      ],
+      "y": [
+        -0.64,
+        0.64
+      ],
+      "z": [
+        0.2,
+        1
+      ]
+    },
+    {
+      "objects": [
+        "Object_8"
+      ],
+      "x": [
+        -1.6,
+        0.95
+      ],
+      "y": [
+        -0.8,
+        0.8
+      ],
+      "z": [
+        0.16,
+        0.8
+      ]
+    }
+  ],
+  "lining": {
+    "materials": [
+      "BMW_E30_M3_PAINT"
+    ],
+    "x": [
+      -1.5,
+      0.85
+    ],
+    "halfWidth": 0.84,
+    "floor": 0.1,
+    "belt": 0.9,
+    "skip": [
+      {
+        "x": [
+          0.3,
+          0.75
+        ],
+        "y": [
+          0.7,
+          1.1
+        ],
+        "z": [
+          0.84,
+          1.05
+        ]
+      }
+    ],
+    "dark": true
+  },
+  "firewall": {
+    "x": 0.62,
+    "halfWidth": [
+      0.74,
+      0.7
+    ],
+    "z": [
+      0.16,
+      0.86
+    ]
+  }
+}

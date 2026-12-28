@@ -27,6 +27,9 @@
   "studio": {
     "lengthM": 4.3,
     "forward": "+x",
+    "eye": {
+      "back": 0.1
+    },
     "materials": {
       "glass": {
         "roughness": 0.02,

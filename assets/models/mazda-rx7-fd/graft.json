@@ -1,0 +1,65 @@
+{
+  "upstream": "upstream.glb",
+  "design": "x1",
+  "cabin": "detail",
+  "forward": "+z",
+  "rightHandDrive": true,
+  "remove": [
+    "Cube.003",
+    "Cube.004",
+    "Torus"
+  ],
+  "offset": {
+    "forward": -0.31,
+    "up": -0.18,
+    "lateralScale": 0.77
+  },
+  "layout": {
+    "classic": true,
+    "bucket": true,
+    "seatHeight": 0.8,
+    "seatDown": -0.05,
+    "rear": "none",
+    "cargo": false,
+    "floorUp": 0.12
+  },
+  "lining": {
+    "materials": [
+      "Car_body"
+    ],
+    "x": [
+      -1.5,
+      0.8
+    ],
+    "halfWidth": 0.9,
+    "floor": 0.25,
+    "belt": 0.86,
+    "skip": [
+      {
+        "x": [
+          0.05,
+          0.42
+        ],
+        "y": [
+          0.74,
+          1.1
+        ],
+        "z": [
+          0.75,
+          1
+        ]
+      }
+    ]
+  },
+  "firewall": {
+    "x": 0.44,
+    "halfWidth": [
+      0.84,
+      0.76
+    ],
+    "z": [
+      0.24,
+      0.8
+    ]
+  }
+}

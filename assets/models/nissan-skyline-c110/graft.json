@@ -1,0 +1,67 @@
+{
+  "upstream": "upstream.glb",
+  "design": "x1",
+  "cabin": "detail",
+  "forward": "-z",
+  "rightHandDrive": true,
+  "remove": [
+    "Shadow"
+  ],
+  "offset": {
+    "forward": -0.32,
+    "up": -0.1,
+    "lateralScale": 0.78
+  },
+  "layout": {
+    "classic": true,
+    "seatHeight": 0.85,
+    "seatDown": 0.02,
+    "rear": "bench",
+    "rearHeadrests": false,
+    "rearForward": 0.36,
+    "cargo": false
+  },
+  "cut": [
+    {
+      "objects": [
+        "Inside_InsideMaterial_0"
+      ],
+      "x": [
+        -1.07,
+        0.7
+      ],
+      "y": [
+        -0.76,
+        0.76
+      ],
+      "z": [
+        0.2,
+        0.97
+      ]
+    }
+  ],
+  "lining": {
+    "materials": [
+      "Paint"
+    ],
+    "x": [
+      -1.6,
+      0.75
+    ],
+    "halfWidth": 0.9,
+    "floor": 0.1,
+    "belt": 0.9,
+    "dark": true
+  },
+  "firewall": {
+    "x": 0.38,
+    "halfWidth": [
+      0.68,
+      0.7
+    ],
+    "z": [
+      0.16,
+      0.84
+    ]
+  }
+}
