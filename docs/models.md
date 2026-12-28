@@ -244,6 +244,9 @@ headless Blender, from dimensions only, with no external meshes or textures:
 & "C:\Program Files\Blender Foundation\Blender 5.1\blender.exe" --background --python scripts/models/generator/car.py -- s1 assets/models/decar-s1/source.glb
 ```
 
+The cabin is the same detailed one: `original_cabin.py` lines the shell, shifts `cabin_detail.py`'s cabin under the
+windshield and fits the seats to the design's roof, rear window or cab wall.
+
 The hand-tuned designs live in `scripts/models/generator/designs/<name>.json`; `car.py` also accepts a
 path to any design `.json` (what `pnpm car:new` passes).
 
@@ -259,14 +262,15 @@ hiding its interior view. Keep the untouched download as `upstream.glb` (Git LFS
 | Key | Meaning |
 |---|---|
 | `upstream` | the downloaded file, never edited |
-| `design`, `cabin` | which cabin to build: `detail` (`cabin_detail.py`: upholstered seats, layered dash, drawn cluster and screen, three-spoke wheel, door cards) or car.py's plainer `suv`, `sedan`, `coupe` (from `design`) |
-| `layout` | `detail` only, all optional: `seatDown` (m, for low cars), `bucket` (sports front seats), `rear` (`bench`, `buckets` or `none`), `rearForward` (m), `cluster` (false: no driver display, a wider centre screen) |
-| `headliner` | `detail` only: `z`, `from`, `to`, `halfWidth` of a roof lining in the cabin's frame, kept below the roof and behind the windshield |
+| `design`, `cabin` | always `detail`: `cabin_detail.py`'s upholstered seats, layered dash, drawn cluster and screen, three-spoke wheel and door cards. `design` is only the generator's starting design (`x1`) |
+| `rightHandDrive` | true mirrors the cabin; also set `studio.eye.left` to a negative value so the view sits on the right |
+| `layout` | all optional: `classic` (`cabin_classic.py`: round dials, a radio, a metal-spoked wheel and a gear lever, for cars older than centre screens), `seatHeight` (scales the front seats' height under a low roof), `rearHeadrests`, `floorUp` (m, raises the carpet over a low sill), `cargo` (where the load floor ends, or false), `seatDown` (m, for low cars), `bucket` (sports front seats), `rear` (`bench`, `buckets` or `none`), `rearForward` (m), `cluster` (false: no driver display, a wider centre screen) |
+| `headliner` | `z`, `from`, `to`, `halfWidth` of a roof lining in the cabin's frame, kept below the roof and behind the windshield |
 | `forward` | the body's nose direction, as in `studio.forward` |
 | `remove` | objects to delete from the body (a plain cabin, stray parts): name prefixes, or `=name` for an exact name |
 | `offset` | `forward` and `up` shift in metres from the body's centre on the ground; `lateralScale` narrows the cabin. The cabin is built in metres and scaled to the body's units through `studio.lengthM` |
 | `cut` | optional boxes (`objects`, `x`, `y`, `z` ranges) whose faces are deleted: leftovers merged into an object that must stay |
-| `lining` | optional trim over the painted shell as seen from the driver's seat (`body_lining.py`), so pillars, roof and door tops do not show the body colour: `materials` (paint names in the download), `x` range (end it before the hood), `halfWidth`, `floor`, `belt` (light trim above, dark below), `skip` (boxes to leave painted, `y` as distance from the centre line: mirror housings, creases the trim would poke through) |
+| `lining` | optional trim over the painted shell as seen from the driver's seat (`body_lining.py`), so pillars, roof and door tops do not show the body colour: `materials` (paint names in the download), `x` range (end it before the hood), `halfWidth`, `floor`, `belt` (light trim above, dark below), `dark` (dark trim everywhere, for a black headliner), `skip` (boxes to leave painted, `y` as distance from the centre line: mirror housings, creases the trim would poke through) |
 | `firewall` | optional dark bulkhead behind the dash (`x`, and `halfWidth` and `z` as [bottom, top]), where gaps around the dash show the painted fenders |
 
 `cut`, `lining` and `firewall` use the cabin's frame: metres, x forward, y left, z up, from the body's centre on the ground.
@@ -280,7 +284,8 @@ It writes `source.glb`; then run `pnpm models:build` and check the `side` snapsh
 the hood or glass) and the `interior` one, the latter also with a contrasting paint preset: a white body hides
 leaks. Keep `source.glb` under the model's triangle budget; above it the build simplifies and crumples the panels. Tune `studio.eye` if the camera sits too close to the wheel.
 CC-BY asks for changes to be indicated, so set `credit.changes` (shown on /credits). Done this way: `honda-cr-v-rs`, `tesla-model-3`
-(no cluster, no headliner under its glass roof), `toyota-gr-corolla` and `chevrolet-camaro-zl1` (bucket seats, 2+2).
+(no cluster, no headliner under its glass roof), `toyota-gr-corolla`, `chevrolet-camaro-zl1` (bucket seats, 2+2), `honda-civic-fe`, `bmw-m3-e30` (`classic`),
+`mazda-rx7-fd` and `nissan-skyline-c110` (`classic`, right-hand drive like the Japanese bodies).
 Measure the windshield and roof line first so the dash and headrests stay inside the glass.
 
 Classic builder bodies added on 2026-11-30 (CC-BY-4.0, license read from the Sketchfab page and from

@@ -4,7 +4,8 @@
   "credit": {
     "author": "Martin Trafas (TinoD2)",
     "license": "CC-BY-4.0",
-    "source": "https://sketchfab.com/3d-models/nissan-skyline-gt-r-c110-kenmeri-73-1a950b81ee274a0eb8014bd84ba047f5"
+    "source": "https://sketchfab.com/3d-models/nissan-skyline-gt-r-c110-kenmeri-73-1a950b81ee274a0eb8014bd84ba047f5",
+    "changes": "right-hand-drive cabin interior (seats, dashboard, dials, steering wheel) added by Decar; ground shadow removed"
   },
   "match": [
     "nissan skyline gt-r",
@@ -25,14 +26,19 @@
     ],
     "glass": [
       "windows"
-    ],
-    "remove": [
-      "shadow"
     ]
+  },
+  "budgetException": {
+    "maxTriangles": 300000,
+    "reason": "The painted body takes 99k and the chrome trim 40k triangles; simplifying them for the added cabin would crumple the panels"
   },
   "studio": {
     "lengthM": 4.46,
     "forward": "-z",
+    "eye": {
+      "back": 0.135,
+      "left": -0.2
+    },
     "materials": {
       "paint": {
         "metalness": 0.1,

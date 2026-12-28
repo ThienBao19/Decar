@@ -1,7 +1,8 @@
-# A detailed SUV cabin for graft_cabin.py: soft rounded seats with stitched inserts, a layered dashboard
+# The detailed cabin of the Decar originals (car.py) and of the grafted bodies (graft_cabin.py): soft rounded seats with stitched inserts, a layered dashboard
 # with vents, a drawn instrument cluster and centre screen, a three-spoke steering wheel, a bridge console,
 # door cards and a headliner. Built only from primitives (no external meshes or textures), in car.py's
 # frame: x forward, y left, z up, origin at the car's centre on the ground, driver on the left.
+import importlib
 import math
 
 import bmesh
@@ -19,11 +20,13 @@ M = {
     'satin': car.material('cabin_satin_metal', (0.55, 0.55, 0.57), 1.0, 0.35),
     'carpet': car.material('cabin_carpet', (0.018, 0.018, 0.02), 0.0, 1.0),
     'headliner': car.material('cabin_headliner', (0.26, 0.25, 0.24), 0.0, 0.95, double=True),
+    'lining': car.material('cabin_lining', (0.2, 0.195, 0.19), 0.0, 0.95),
     'display': car.material('cabin_display', (0.004, 0.006, 0.012), 0.0, 0.15, emit=(0.0, 0.004, 0.01)),
     'ui': car.material('cabin_ui', (0.4, 0.65, 0.9), 0.0, 0.3, emit=(0.45, 0.75, 1.0)),
     'ui_dim': car.material('cabin_ui_dim', (0.05, 0.1, 0.16), 0.0, 0.3, emit=(0.06, 0.12, 0.2)),
 }
 SEAT_TILT = math.radians(-10)
+FLOOR_Z = 0.29
 
 
 def part(name, key, build, bevel=0.0, subdiv=0):
@@ -136,9 +139,9 @@ def front_seats(bucket=False):
     part('seat_posts', 'satin', posts, bevel=0.004)
 
 
-def rear_seats(style):
+def rear_seats(style, headrests=True):
     if style == 'bench':
-        rear_bench()
+        rear_bench(headrests)
     elif style == 'buckets':
         rear_buckets()
 
@@ -163,12 +166,12 @@ def rear_buckets():
     part('rear_seat_inserts', 'insert', inserts, bevel=0.01, subdiv=1)
 
 
-def rear_bench():
+def rear_bench(headrests):
     def shells(bm):
         for y, w in ((-0.27, 0.84), (0.45, 0.48)):
             car.box(bm, (-1.08, y, 0.45), (0.50, w, 0.12))
             tilted(bm, (-1.30, y, 0.50), (0, 0, 0.30), (0.12, w, 0.64), math.radians(-12))
-        for y in (-0.50, 0.0, 0.50):
+        for y in (-0.50, 0.0, 0.50) if headrests else ():
             tilted(bm, (-1.30, y, 0.50), (-0.03, 0, 0.72), (0.09, 0.25, 0.15), math.radians(-12))
 
     def inserts(bm):
@@ -206,6 +209,8 @@ def dashboard(cluster=True):
     def slats(bm):
         for z in (0.852, 0.865, 0.878):
             car.box(bm, (0.524, 0, z), (0.004, 1.52, 0.003))
+        # Closes the slit between the pad and the vent strip
+        car.box(bm, (0.59, 0, 0.888), (0.08, 1.50, 0.07))
 
     def gaps(bm):
         # Glovebox outline on the passenger side
@@ -294,7 +299,7 @@ def steering_wheel():
 
 
 # ---------------------------------------------------------------- console, doors, floor, roof
-def console():
+def console(classic=False):
     def body(bm):
         car.box(bm, (0.12, 0, 0.50), (0.78, 0.26, 0.20))
         car.box(bm, (-0.24, 0, 0.64), (0.32, 0.24, 0.08))
@@ -311,7 +316,8 @@ def console():
 
     part('console_body', 'soft', body, bevel=0.02, subdiv=1)
     part('console_tray', 'piano', tray, bevel=0.003)
-    part('console_selector', 'satin', selector, bevel=0.003)
+    if not classic:
+        part('console_selector', 'satin', selector, bevel=0.003)
 
 
 def doors():
@@ -332,10 +338,11 @@ def doors():
     part('door_trim', 'satin', trim, bevel=0.002)
 
 
-def floor_and_roof(headliner):
+def floor_and_roof(headliner, cargo, floor_up):
     def carpet(bm):
-        car.box(bm, (-0.2, 0, 0.27), (2.6, 1.6, 0.04))
-        car.box(bm, (-1.80, 0, 0.40), (0.70, 1.40, 0.03))
+        car.box(bm, (-0.2, 0, 0.27 + floor_up), (2.6, 1.6, 0.04))
+        if cargo:
+            car.box(bm, ((cargo - 1.45) / 2, 0, 0.40), (-1.45 - cargo, 1.40, 0.03))
 
     part('cabin_carpet', 'carpet', carpet)
     if not headliner:
@@ -366,17 +373,32 @@ def new_objects(build):
     return set(bpy.data.objects) - before
 
 
-def cabin(layout=None, headliner=None):
-    """layout (all optional): seatDown lowers the seats for low cars, bucket makes the fronts sports
-    buckets, rear is 'bench', 'buckets' or 'none', rearForward moves the rear seats, cluster False drops
-    the driver's display for a wider centre screen."""
+def cabin(layout=None, headliner=None, lateral_scale=1.0):
+    """layout (all optional): seatDown lowers the seats for low cars, seatHeight
+    scales the fronts' height above the floor, bucket makes the fronts sports
+    buckets, rear is 'bench', 'buckets' or 'none', rearForward moves the rear seats, rearHeadrests False
+    drops the bench's headrests under a sloping rear window, cluster False drops
+    the driver's display for a wider centre screen, classic swaps the screens for dials and a
+    radio, the wheel for metal spokes and the selector for a gear lever, floorUp raises the carpet over a low
+    sill, cargo is where the load floor ends, or False for none (pickups)."""
     lay = layout or {}
+    widen = 1 / lateral_scale  # keeps wheel and dials round in a narrowed cabin
     down = lay.get('seatDown', 0.0)
-    shift(new_objects(lambda: front_seats(lay.get('bucket', False))), dz=-down)
-    shift(new_objects(lambda: rear_seats(lay.get('rear', 'bench'))), dx=lay.get('rearForward', 0.0), dz=-down)
+    fronts = new_objects(lambda: front_seats(lay.get('bucket', False)))
+    height = lay.get('seatHeight', 1.0)
+    for obj in fronts:
+        obj.scale.z = height
+    shift(fronts, dz=FLOOR_Z * (1 - height) - down)
+    shift(new_objects(lambda: rear_seats(lay.get('rear', 'bench'), lay.get('rearHeadrests', True))), dx=lay.get('rearForward', 0.0), dz=-down)
+    classic = lay.get('classic', False)
     dashboard(lay.get('cluster', True))
-    screens(lay.get('cluster', True))
-    steering_wheel()
-    console()
+    console(classic)
+    if classic:
+        importlib.import_module('cabin_classic').build(widen)
+    else:
+        screens(lay.get('cluster', True))
+        steering_wheel()
+    for obj in [o for o in bpy.data.objects if o.name.startswith('steering_')]:
+        obj.scale.y = widen
     doors()
-    floor_and_roof(headliner)
+    floor_and_roof(headliner, lay.get('cargo', -2.15), lay.get('floorUp', 0.0))

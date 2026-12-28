@@ -164,7 +164,7 @@ def lining(frame, spec, eye):
     mesh = bpy.data.meshes.new('decar_lining')
     bm.to_mesh(mesh)
     bm.free()
-    mesh.materials.append(UPPER)
+    mesh.materials.append(LOWER if spec.get('dark') else UPPER)
     mesh.materials.append(LOWER)
     car.smooth(mesh)
     obj = car.add_object('decar_lining', mesh)

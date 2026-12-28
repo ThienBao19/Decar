@@ -9,14 +9,14 @@
   },
   "models": {
     "bmw-m3-e30": {
-      "arBytes": 2740660,
-      "arOutputHash": "e0b5712f7b2a906e20c2797603ca0758e4d0ebfa1953b65eb0ec846ce651c371",
-      "bytes": 2740500,
+      "arBytes": 2819244,
+      "arOutputHash": "6da963f9999d5544463e9e394b8f4bc5f54aebe9853bc1e64777355c0133c6a9",
+      "bytes": 2819080,
       "configHash": "3a29d0d123f025cb3343e7feb9de55e9a64cf4af6aa8452e914d11785f0ca9c6",
-      "outputHash": "3fd9565ea3a975e5a45b04531e096a72b2a59d468fd50f342e60cdf94680fad4",
-      "sourceHash": "4dac0a0c4614fd4085fa97e336d3a84162d8ab69f87e51da2eb2b88eb7d97c97",
+      "outputHash": "12e042741ad3c0e044a0f675041187b2197c0a3f38b10414f3fc5329bedf796f",
+      "sourceHash": "ba4e3418af7117295a42e6cd8803f7752de7a5fbdeeaf0efc297198b384d49c7",
       "textures": 18,
-      "triangles": 117261
+      "triangles": 158017
     },
     "bmw-m4-g82": {
       "arBytes": 2024692,
@@ -59,154 +59,154 @@
       "triangles": 263683
     },
     "decar-c1": {
-      "arBytes": 290516,
-      "arOutputHash": "62cda8f4b57a845ac4a31bc7080a01a624f326fda2dae8f17103974123059d9b",
-      "bytes": 290296,
+      "arBytes": 380520,
+      "arOutputHash": "0c061a73c1c2e9621611b4f9827750819689481da4f79bd5ab82bed63eaee579",
+      "bytes": 380300,
       "configHash": "c32cfaaae4fbaa61aaf3b1cc9e76212816873cf076fec61b338582a181898a16",
-      "outputHash": "d016d651bb9b740ce89922573439710e5a19a99cd0afc9004ad0a70bdb204dfb",
-      "sourceHash": "22338d2ac60571c9b1730a1a4776f0ffc707ea6cae5e2e8444c7807f98db6a94",
+      "outputHash": "b15821d244f3f5ebab46924601dab3e2a720164c43082452904a29707e5a719d",
+      "sourceHash": "b2d70d00ec6d075ceaddf79a08b4da70a9ec4444e97a89e60568079f108cffb3",
       "textures": 0,
-      "triangles": 112137
+      "triangles": 139869
     },
     "decar-h1": {
-      "arBytes": 310404,
-      "arOutputHash": "ce63a279f1527d602093eea41ef95cbd25974f8e156e90ef497af88eb6dacf5d",
-      "bytes": 310188,
+      "arBytes": 408052,
+      "arOutputHash": "5e673a1a4fe02fc34a27dcae9f4577f23081c562ec4f301d2fd255603bef5c5b",
+      "bytes": 407836,
       "configHash": "52138e2aebfbefdcb968b2f1f24a2661b8c1f74c4141fa4b885fb901cf89a1b8",
-      "outputHash": "27abf11aed6a9c475f515e55423cc5637ca762bd2faf3f1a72615b225d127a00",
-      "sourceHash": "785731b84a5de9b4e5d405284a5dfa48f8b34dbceb5891a75b3b6e617f84cc9a",
+      "outputHash": "350b85f02b6f8b76d08e3ee0c2a927a669e352430817dff2688ac52292a346f2",
+      "sourceHash": "fe9a07ab22456860da2d4015f52a47f1c36f21ce0c1a38f5388ce6b80bf4e518",
       "textures": 0,
-      "triangles": 117768
+      "triangles": 147868
     },
     "decar-h2": {
-      "arBytes": 313944,
-      "arOutputHash": "9c5961c75fdc2606b2ab977f08a8d007c7a9a752325a5a9300f6e76ec139a0c7",
-      "bytes": 313724,
+      "arBytes": 411740,
+      "arOutputHash": "5087744cc86f2f10fd039ede1a3558b265163aca3b6bca1725e4847ebe123cdb",
+      "bytes": 411516,
       "configHash": "83311c2913c8bb53b5edf7c4fa366bf50f5b4e3ae61afa78db886429baf9bedd",
-      "outputHash": "e629bb4f7c627a296eeb677227a2726dcde1e1a8daafc8254ef1b67aecfa8f73",
-      "sourceHash": "a195009013c9080c7ead3078f264f92b801802a5a45f4df072063788187a057d",
+      "outputHash": "24074ac919098b8307039fcda8946252d45fb00cb1e3bd317fcc4bb658900092",
+      "sourceHash": "21b0634380a2329ec4a28d793999870cc3e334b8e2957583ac7d92335382cd33",
       "textures": 0,
-      "triangles": 117860
+      "triangles": 147960
     },
     "decar-p1": {
-      "arBytes": 291664,
-      "arOutputHash": "d3a59b56432fc3e095487657e8901b29d65e731341350e8577954de8fccc76b4",
-      "bytes": 291440,
+      "arBytes": 384600,
+      "arOutputHash": "c7740271c3923cc2a3bfc218aae413ac61495cea4952d6e2538b8abbfa5bd7b7",
+      "bytes": 384376,
       "configHash": "b3df858a365835ffc9bfc9e035d5e61a09cf2abae6ab31217946d48799aafb76",
-      "outputHash": "aa46367e3c6f96c7057650eef00d7597c0347f0b9071ffe770dcfd583225e6cb",
-      "sourceHash": "273a964c73b2de22d8820b3851204fbb2236c5c31fd8ee58af3562cfc086ad69",
+      "outputHash": "3cd9d2007a528a66e4f396b94d5331790758bfe50a2eb0db23cce165fcb9f4a7",
+      "sourceHash": "43abf8e1d903ba9da52b8f7315017225c595eb707956f64bb2b5e2a7e306adfc",
       "textures": 0,
-      "triangles": 120702
+      "triangles": 149074
     },
     "decar-s1": {
-      "arBytes": 303560,
-      "arOutputHash": "ec6508e8da7e2b0a4fea0b7d6ae6fe4f354eb441ab36aae46a6abd841293606d",
-      "bytes": 303340,
+      "arBytes": 398416,
+      "arOutputHash": "2789afb10ef729f4aefa378589d4956bb16dd4b5c064af4f9a174107aee71eaa",
+      "bytes": 398196,
       "configHash": "7a6496d3500f51be6031585a8acf0e5de7f9d2f6174c1ce4e1a61a767deff982",
-      "outputHash": "7372a0773865ac59e831fcc615b0c3399f610830567a63db62b3f19bc370cd84",
-      "sourceHash": "2942180a49e27faa7b01368656f368e0cd46755295f0a293ca7a691c30257e99",
+      "outputHash": "14f664fcf517d980fcc0bf2ee5e8276bba903bc96a360147ef4a11b5f5302792",
+      "sourceHash": "246c06733f163a760c2afe11e5595a5202a4fc91c3d05d11f9cf819b8a2d40e4",
       "textures": 0,
-      "triangles": 116138
+      "triangles": 144942
     },
     "decar-s2": {
-      "arBytes": 302916,
-      "arOutputHash": "9b75eb0060ad55553a72b5a89d81efc0f93ff8b694307b8067a741a7a12bdb71",
-      "bytes": 302696,
+      "arBytes": 397504,
+      "arOutputHash": "c9a721ff8123366da56d9bdffab7ec93dcefa120938798225e6c100c3b9c3579",
+      "bytes": 397284,
       "configHash": "2fe866a742a6cbcb58c77261e7a568b51facdce4fd92481750c3663e63699a8d",
-      "outputHash": "3620938f38cb865dd468ab269daba460e952aaec30b6253cf9146719a433f835",
-      "sourceHash": "dd1d6e6a2c18014a8e98fea480d21c43531e50e791de8181b52c378a7725cd8e",
+      "outputHash": "c7b562f27adb4e8ad2274fd567a3cfd4149bdb19fdecd919abd295b638f128df",
+      "sourceHash": "a6066bd122c2d7179efd8243d63e63d924ee05b54f8e11cb85bf16fa6316b3bc",
       "textures": 0,
-      "triangles": 116064
+      "triangles": 144868
     },
     "decar-v1": {
-      "arBytes": 316936,
-      "arOutputHash": "b065ce069525f802878a06b277a8bd3a8392c676239d8e9fadc4836539d4e0d0",
-      "bytes": 316712,
+      "arBytes": 409796,
+      "arOutputHash": "4ee8f5f1515dd36670f44a618ef93c98d9502d88dd59d376d21b24d4c5e1e729",
+      "bytes": 409576,
       "configHash": "60782adacbd102062316e5ec82413d28dcafbfbef078b96a90b370a73305830c",
-      "outputHash": "8b3f3af8ab726ba46c242aa7d4b49fe3bf03eb2fba26a76137a1b1e59a8da169",
-      "sourceHash": "14bac2bccfdd9ea3f0aea6c0713f219ab4e695d80e4f4a0a40f0b377f3bfe84c",
+      "outputHash": "d022f21b2b4277959a07f5324039063601f7016ba66cbee5c2b02724959942e2",
+      "sourceHash": "21d37558de959faccd42a371bc549985f2e7f07d8106bc500d110c353ddd0132",
       "textures": 0,
-      "triangles": 126460
+      "triangles": 155140
     },
     "decar-w1": {
-      "arBytes": 329068,
-      "arOutputHash": "9694aa5c139cd25a0dcec0b63660b3d8dafe3258a020275891117453fd49cf25",
-      "bytes": 328848,
+      "arBytes": 421532,
+      "arOutputHash": "92cffe136bf0abbc0c58f24787991b9755e30715adc02006fa6bbd8ae8e77670",
+      "bytes": 421312,
       "configHash": "7a6496d3500f51be6031585a8acf0e5de7f9d2f6174c1ce4e1a61a767deff982",
-      "outputHash": "256f22b4a87354e758e85dfeb559c45e6af579e9ef8c75d26755fcff28b707ca",
-      "sourceHash": "52eeabe58dae3b432d2f7f2063cb64b0d879b3d8ab208e17444ed7b291e7eda0",
+      "outputHash": "a360f95110e0e255869b6cf2204d6523dbbc8cedee36f6a4dc10309db3f5852a",
+      "sourceHash": "e2b69ccbe6ec1c9e487c8ae326dca368e29e2743721691d71fbbb0432729ef77",
       "textures": 0,
-      "triangles": 125254
+      "triangles": 153934
     },
     "decar-x1": {
-      "arBytes": 322892,
-      "arOutputHash": "127615c74ed4658a07937d341a55318841305d7c7a13a6f2266097dc13688f59",
-      "bytes": 322668,
+      "arBytes": 415532,
+      "arOutputHash": "63f15002ece582807c9ef5d61aaa896796dfbd95edfb48c06206144e55ea8472",
+      "bytes": 415312,
       "configHash": "7189f3a00eed3fd65bc8bdc8726a810afb9f6788880bc282360d9ddc369bb099",
-      "outputHash": "8515b5fd695b5dc1cd02cf78edb538a0d2ca6c6de66ad93aad434f0ca7e95c9c",
-      "sourceHash": "817303b6f6003c0b4d8de48055aa953fe5db25f39930540c2f3b6dddaa7a44b9",
+      "outputHash": "e8ecea9a0b0c3f8cdfd3a29e8fb5fbe299697add4f06273ddd0f3b0faf186fc3",
+      "sourceHash": "b75b7427df84518d8b121bab519366c0b8bccb5c0ca63da6e9fda641db81daea",
       "textures": 0,
-      "triangles": 123784
+      "triangles": 152464
     },
     "decar-x2": {
-      "arBytes": 315400,
-      "arOutputHash": "090642161e96def221c15357eea056b7ddc18f2dad64bb8902f1f1707ce2f7e9",
-      "bytes": 315180,
+      "arBytes": 408232,
+      "arOutputHash": "a2341f0571f9eb132ef383796c6f7e1ec5ad5653d90065a70133a724bd989275",
+      "bytes": 408008,
       "configHash": "70cdc93307a4962eaa32d39271ae732428de8ed4fdd2268499c74c86f83432c9",
-      "outputHash": "80be0823536eaf8f67b268fccdf103d5500e387f72ef77ba21a975510321dbce",
-      "sourceHash": "5a4058274d791cad68046c7433d2f272d30f0db908a6f32b678d415fd0b51f24",
+      "outputHash": "dff8ddc27caa6d08118de30e8f0b4513f6f3344e5181dbe6b02d756b6e0ebae7",
+      "sourceHash": "9a9e4fa8334e5de4120a0bc16234c64a921ca861b5de811742bde1c44499157b",
       "textures": 0,
-      "triangles": 124882
+      "triangles": 153562
     },
     "decar-x3": {
-      "arBytes": 300856,
-      "arOutputHash": "652ddaffab96217427728b8126620fe8d655595831e77442f80f34e6342b57da",
-      "bytes": 300636,
+      "arBytes": 393740,
+      "arOutputHash": "296e536d0ee1698d9720372e8a2e81660f7aa0c34839710f750742a72f849947",
+      "bytes": 393520,
       "configHash": "ace9ea0549d8985ad3d7a5a4b58896b6cd5cd0d594f05ce488197d31680b012b",
-      "outputHash": "1ab479ce9cc3a0762c40dda581bda6057a955b1f89f0a8b868cc455802cce66c",
-      "sourceHash": "a7ffb03636305effd3aaee9f92462c79a02766edc28dede735c3c4cf310a7a38",
+      "outputHash": "19241e310a8c0c9ffeb1c7cb20e76d9ea01ec4c2e02bdc13bff5105f3dd1670f",
+      "sourceHash": "cbd031b012872878c201f160c25756f9ad0ea4e4684acdbc708a85d27635b7b8",
       "textures": 0,
-      "triangles": 118048
+      "triangles": 146728
     },
     "honda-civic-fe": {
-      "arBytes": 372184,
-      "arOutputHash": "d79c209a081fc544ab97881b587820d6fb72c5671481cbf5f3e76bffb799fbdb",
-      "bytes": 372000,
+      "arBytes": 470712,
+      "arOutputHash": "3999e2420700fc28516938f13759f15edc21beee4a551c6ee2f469af3526d665",
+      "bytes": 470528,
       "configHash": "1859f2a5411d2188609751805b802a2e833fe634e3cb4377dc02c39a38a0d8ed",
-      "outputHash": "5edf9c3c81c3c734d388dead80bba8983e403bc07e8c99405934547640787ae7",
-      "sourceHash": "dd598b961062536b1b7538ccb11509669d827596d5ce9caf747a48c54671a87d",
+      "outputHash": "2b24628e2c39ac14ab5674a662715fccb2f7571f39bee54318a3cef24590f2ba",
+      "sourceHash": "d4c208b7a7de44d28ca0573a49ba0d13b1cf7ff2eeb83cb1b1f9e4de978e8349",
       "textures": 1,
-      "triangles": 63329
+      "triangles": 95992
     },
     "honda-cr-v-rs": {
-      "arBytes": 833648,
-      "arOutputHash": "3e87160f07f243a2383003f2e2de9c8c781b4e5cc8ff54d443af969cc7633413",
-      "bytes": 833460,
+      "arBytes": 833620,
+      "arOutputHash": "04fd7b28efabff196018cbf47b961340578c0a751cd58bf61b4f6d7e447ab021",
+      "bytes": 833432,
       "configHash": "24b69635048e32b7d037b696a5f9de18fd98103fb363bc4c856964bae918fad4",
-      "outputHash": "d56cbc2b6e09cfc5d299b28d25fb4b1dbbe7c388fa79a27ed4d7fec12cdd3fb3",
-      "sourceHash": "924dc5d6110a263c12b94833dbb9b8f813acdcec72bf8914717d372d4282470b",
+      "outputHash": "7664b0275a03f8f2cb6a601dc7d2b8bb10d679139a30a3e0646168d262a1e2d0",
+      "sourceHash": "cea9a3bbd6dd231a0c59d1d4e0506b4d1a6b844923b777b4cb33db8eeea849eb",
       "textures": 3,
-      "triangles": 152968
+      "triangles": 152962
     },
     "mazda-rx7-fd": {
-      "arBytes": 1583344,
-      "arOutputHash": "0aed0e814fcc58ba4b6baf2593ad1a0a078dfbd12107f2615860adbdb72725f3",
-      "bytes": 1583184,
-      "configHash": "ed787bafd0abd8b84e81d83511bc6be69b2a39db7debb54227b6860a5060b91c",
-      "outputHash": "fe4460c6606ca5b5d44cef58636e9549dc8a1d5b1b3bc8878e04a7f0ae01c467",
-      "sourceHash": "dd8a943f196de17134f61ffcae66f714960cc15fa7543e723ff21d20998f51a7",
+      "arBytes": 1514716,
+      "arOutputHash": "f66c8100a3f88683473aec6e7123b6e2d98c806dcdc16df7eaa32b21144deda6",
+      "bytes": 1514552,
+      "configHash": "7fc1c65b8ac7df9057cdb27190548382c1fdf600a9a21560d71c313301c8c509",
+      "outputHash": "2c24692b97933d23d59f6d44836d83c883acac18b9abece7d1457f4886bdafb0",
+      "sourceHash": "2c2d6a3c8a9bb365799ca0e38722280128e5aee78f521203ed426d0e531485ed",
       "textures": 7,
-      "triangles": 238521
+      "triangles": 285898
     },
     "nissan-skyline-c110": {
-      "arBytes": 1935072,
-      "arOutputHash": "7ad7c555f1fabe327ec13ac59642c9724dcb18d5e6645406dd2c3810f1824775",
-      "bytes": 1934844,
-      "configHash": "b5ed9d2845612edc0c537d90acb35115c1c8192a0be4d23fe7f915d808f19738",
-      "outputHash": "f84573076c48ee9a0a3296a3dc624c81d993c15cb845bd8697ca3ac87b718b3c",
-      "sourceHash": "3c319356818f53ddf662ffa0c720b8db719c9846be701793c4c485c3e6574f48",
+      "arBytes": 1913504,
+      "arOutputHash": "296488b651ba869fa7df37bb046564f6e256de0c13cdad67192ef3329a87d341",
+      "bytes": 1913276,
+      "configHash": "b459607d65022b254d678bcfd3ea19a8506780961732ad7b3ea756551b85ff64",
+      "outputHash": "6ce893c87b19299ac402f698bf0e36e745bd3a7ad1e5dfe24532686e90875163",
+      "sourceHash": "1c62648bbc1039d64dd6e6d4db8a99bdd8277f0333f4cae03067e70fc72ceeb7",
       "textures": 25,
-      "triangles": 237887
+      "triangles": 285481
     },
     "porsche-911-992": {
       "bytes": 332360,
@@ -235,14 +235,14 @@
       "triangles": 218105
     },
     "toyota-gr-corolla": {
-      "arBytes": 1948120,
-      "arOutputHash": "adbae5e2715a6a61ce07cbd32f253e6f6d399deca30fdd4bf4869ef324ad2149",
-      "bytes": 1947880,
+      "arBytes": 1949784,
+      "arOutputHash": "21aac3a95e2c1d03e4c5a2447e39816720549ce567fc729bbd6d90637933e05f",
+      "bytes": 1949540,
       "configHash": "ae35f32885e1da4035424db68779d0541667f46ebcf2caa89d80dd0da8ed9457",
-      "outputHash": "9c29c809e11221c03f4a29b83f941a0f87eb0065b3cc28008025648a45d8b8d2",
-      "sourceHash": "3fadd086f5843d251eccbc82074078cc2587d7461a8eb73d9efc65ee2cfb37ee",
+      "outputHash": "b43a297f415235cdcf514f21b85c8cdfc6c53eacf1a6e8fd1713cbd15820612e",
+      "sourceHash": "ffd11c9c8120c406cf19a891d694a75b1eb9efb455e8a0a04e52d5add0383358",
       "textures": 3,
-      "triangles": 517756
+      "triangles": 518046
     }
   }
 }

@@ -4,7 +4,8 @@
   "credit": {
     "author": "wallon (realwallon)",
     "license": "CC-BY-4.0",
-    "source": "https://sketchfab.com/3d-models/mazda-rx-7-45cb02e634ed477a9a04bb19813443f2"
+    "source": "https://sketchfab.com/3d-models/mazda-rx-7-45cb02e634ed477a9a04bb19813443f2",
+    "changes": "right-hand-drive cabin interior (seats, dashboard, dials, steering wheel) added by Decar in place of the plain one"
   },
   "match": [
     "mazda rx-7",
@@ -22,9 +23,17 @@
       "glasswindow"
     ]
   },
+  "budgetException": {
+    "maxTriangles": 300000,
+    "reason": "The detailed wheels take 143k triangles; simplifying the rest for the added cabin would crumple the panels"
+  },
   "studio": {
     "lengthM": 4.295,
     "forward": "+z",
+    "eye": {
+      "back": 0.135,
+      "left": -0.2
+    },
     "materials": {
       "car_body": {
         "metalness": 0.1,

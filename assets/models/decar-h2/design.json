@@ -222,7 +222,7 @@
   "haunch": 0.02,
   "front_dz": -0.0203,
   "rear_dz": -0.0243,
-  "cabin_dz": -0.027,
+  "cabin_dz": 0.0168,
   "dx": -0.15,
   "mirror_dx": -0.03,
   "hood_x": 1.006,

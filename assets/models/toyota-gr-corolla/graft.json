@@ -10,7 +10,7 @@
   "offset": {
     "forward": 0,
     "up": -0.04,
-    "lateralScale": 0.96
+    "lateralScale": 0.9
   },
   "layout": {
     "seatDown": 0.04,
@@ -34,5 +34,16 @@
     "halfWidth": 0.93,
     "floor": 0.3,
     "belt": 1
+  },
+  "firewall": {
+    "x": 0.8,
+    "halfWidth": [
+      0.86,
+      0.84
+    ],
+    "z": [
+      0.24,
+      0.6
+    ]
   }
 }

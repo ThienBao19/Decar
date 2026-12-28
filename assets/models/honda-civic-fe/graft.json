@@ -1,0 +1,59 @@
+{
+  "upstream": "upstream.glb",
+  "design": "x1",
+  "cabin": "detail",
+  "forward": "+z",
+  "remove": [
+    "int",
+    "dashj1",
+    "headrest",
+    "seat0",
+    "seat_",
+    "blkin_",
+    "logo006",
+    "steeringwheel",
+    "st0",
+    "st_",
+    "rearseats"
+  ],
+  "offset": {
+    "forward": -0.12,
+    "up": -0.115,
+    "lateralScale": 0.84
+  },
+  "layout": {
+    "seatDown": 0.02,
+    "seatHeight": 0.96,
+    "rearForward": 0.1,
+    "rearHeadrests": false,
+    "cargo": -1.7
+  },
+  "lining": {
+    "materials": [
+      "Carpaint_Flakes_Blue"
+    ],
+    "x": [
+      -1.6,
+      0.95
+    ],
+    "halfWidth": 0.84,
+    "floor": 0.3,
+    "belt": 0.95,
+    "skip": [
+      {
+        "x": [
+          0.4,
+          0.62
+        ],
+        "y": [
+          0.7,
+          1
+        ],
+        "z": [
+          0.9,
+          1.06
+        ]
+      }
+    ]
+  }
+}
